@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · Yarned</title>
+<meta name="description" content="How the Yarned app and getyarned.com handle your information.">
+<link rel="canonical" href="https://getyarned.com/privacy/">
+<meta name="theme-color" content="#fffbf2">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/apple-touch-icon.png" alt="" width="40" height="40">Yarned</a>
+    <nav aria-label="Main"><a href="/#how">How it works</a><a href="/support/">Support</a></nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="article">
+<h1>Privacy Policy</h1>
+<p class="meta">Yarned · Effective December 10, 2026</p>
+
+<p>Yarned is an iPhone app that turns a photo of your pet into a crochet color guide. It is made by Clockstoppers LLC ("we", "us"). This policy explains what the app collects, who helps us run it, and the choices you have. The short version: your projects stay on your phone, we don't keep your pet photos, we don't show ads, and we don't track you or sell or share your personal information.</p>
+
+<h2>What stays on your phone</h2>
+<p>Your projects, row counts, stash, notes, settings and any photos you add to a saved project are stored only on your device. We don't receive them. Deleting the app deletes them.</p>
+
+<h2>Pet photos you match</h2>
+<p>When you ask Yarned to match a pet photo, the app shrinks the photo and sends it over an encrypted connection to our photo service, which runs on Cloudflare. The service asks an AI vision model to describe your pet's coat colors and sends the colors back to the app.</p>
+<ul>
+  <li><strong>Google Gemini API</strong> reads the photo first. We use Google's paid API service, under which Google does not use your photo or its answer to train or improve its models. Google keeps a record of requests for a limited time only to detect abuse and meet legal obligations.</li>
+  <li><strong>OpenAI API</strong> is a backup used only when Gemini is unavailable. OpenAI does not train its models on data sent through its API by default, and may keep it for up to 30 days to detect abuse, then deletes it.</li>
+  <li><strong>We don't store the photo.</strong> Our service keeps a short log entry for each match: a one-way fingerprint of the photo (it cannot be turned back into the picture), which model answered, how long it took and whether it worked. We use this to keep the service working and to spot problems.</li>
+</ul>
+<p>Please only send photos of your pets. Don't send photos of people or anything you'd consider sensitive.</p>
+
+<h2>Fair-use limits</h2>
+<p>Each photo match costs us money, so the service limits how many photos one phone and one network can match per day. To do that, the app makes a random ID the first time you match a photo (it isn't tied to your name, Apple Account or advertising ID), and the service counts requests against that ID and a scrambled (hashed) form of your IP address. These counts are deleted automatically after two days. Cloudflare, which hosts the service, also briefly processes your IP address and keeps routine operational logs for a few days.</p>
+
+<h2>Purchases</h2>
+<p>Apple handles all payments; we never see your card or Apple Account details. We use <strong>RevenueCat</strong> to check which purchases are active on your phone. RevenueCat receives the App Store receipt, an anonymous app user ID it creates, and basic device details such as model, iOS version, app version and App Store country. We use this only to unlock what you bought and keep your subscription status current.</p>
+<p>You can manage or cancel a subscription at any time in iOS Settings → your name → Subscriptions, or from Yarned's Settings → Manage subscription.</p>
+
+<h2>Shopping links</h2>
+<p>The yarn shopping list links to Amazon. As an Amazon Associate, Clockstoppers LLC earns from qualifying purchases. Tapping a link opens Amazon, and Amazon's own privacy notice applies there. We don't send Amazon any personal information from the app.</p>
+
+<h2>Email</h2>
+<p>If you give us your email address, for example to hear when a new pattern is ready, or by writing to us, we use it only for that purpose. Product emails are sent through <strong>Loops</strong>. Every email has an unsubscribe link.</p>
+
+<h2>This website</h2>
+<p>getyarned.com is hosted on GitHub Pages. Like any web host, GitHub processes your IP address and basic request details to deliver the pages and keep them secure. The site sets no cookies and uses no analytics or ads. If you join the waitlist, your email address goes to <strong>Loops</strong> and is used only for Yarned launch and product emails.</p>
+
+<h2>What we don't do</h2>
+<ul>
+  <li>No advertising, no ad networks and no advertising ID.</li>
+  <li>No tracking across other companies' apps or websites.</li>
+  <li>No selling or sharing of personal information, as those terms are used in California law.</li>
+  <li>We don't use your photos to train AI models, and our providers don't either under the terms described above.</li>
+</ul>
+
+<h2>Service providers</h2>
+<table>
+  <tr><th>Provider</th><th>What it does</th><th>What it receives</th></tr>
+  <tr><td>Cloudflare</td><td>Hosts the photo service</td><td>Photo in transit, IP address, request logs</td></tr>
+  <tr><td>Google (Gemini API)</td><td>Reads pet coat colors</td><td>The resized photo</td></tr>
+  <tr><td>OpenAI (API)</td><td>Backup for Gemini</td><td>The resized photo, only when used</td></tr>
+  <tr><td>RevenueCat</td><td>Checks purchases</td><td>Receipt, anonymous user ID, device details</td></tr>
+  <tr><td>Apple</td><td>App Store and payments</td><td>Covered by Apple's privacy policy</td></tr>
+  <tr><td>Loops</td><td>Sends email</td><td>Your email address, only if you give it</td></tr>
+  <tr><td>GitHub (Pages)</td><td>Hosts this website</td><td>IP address and request logs</td></tr>
+</table>
+<p>These providers are based in the United States and process data there.</p>
+
+<h2>How long we keep things</h2>
+<ul>
+  <li>Pet photos: not stored by us. Providers' limited abuse-monitoring windows apply (see above).</li>
+  <li>Photo-match log entries: up to 30 days.</li>
+  <li>Daily limit counts: deleted after 2 days.</li>
+  <li>Purchase records: as long as you have an active purchase, and as required for tax and accounting.</li>
+  <li>Emails: until you unsubscribe or ask us to delete them.</li>
+</ul>
+
+<h2>Your choices and rights</h2>
+<p>You can use most of Yarned without matching a photo. You can delete all on-device data by deleting the app. Depending on where you live (for example California, the EU or the UK), you may have the right to ask what personal information we hold about you, to correct or delete it, or to object to how we use it. Email us and we'll respond within 30 days. We won't treat you differently for asking. If you're in the EU or UK, we rely on providing the service you asked for and on our legitimate interest in keeping it running and preventing abuse, and you can complain to your local data protection authority.</p>
+
+<h2>Children</h2>
+<p>Yarned is made for adult crafters and is not directed to children. We don't knowingly collect personal information from children under 13. If you think a child has sent us information, email us and we'll delete it.</p>
+
+<h2>Changes</h2>
+<p>If we change this policy, we'll update the date at the top, and for important changes we'll tell you in the app.</p>
+
+<h2>Contact</h2>
+<p>Clockstoppers LLC · <a href="mailto:support@yarned.app">support@yarned.app</a></p>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Clockstoppers LLC</span>
+    <nav aria-label="Policies"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a><a href="mailto:support@yarned.app">support@yarned.app</a></nav>
+  </div>
+</footer>
+</body>
+</html>
