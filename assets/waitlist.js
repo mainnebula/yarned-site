@@ -26,6 +26,8 @@
             localStorage.setItem("yarned-waitlist", email);
             form.reset();
             say("You're on the list! We'll email you on launch day.", "ok");
+            // Analytics: sends only a signup count, never the email.
+            if (window.umami) window.umami.track("waitlist-signup");
           } else if (r.res.status === 429) {
             say("Too many tries. Please wait a minute and try again.", "err");
           } else {
