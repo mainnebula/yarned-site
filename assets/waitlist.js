@@ -1,6 +1,6 @@
 // Waitlist signup -> Loops newsletter form endpoint (no API key needed; safe for a static site).
 (function () {
-  var FORM_ID = "LOOPS_FORM_ID"; // Loops > Forms > (form) > Settings > Form endpoint
+  var FORM_ID = "cmxdt1q0200920kyfn8jl9too"; // Loops > Forms > Simple form > Settings > Form ID
   var ENDPOINT = "https://app.loops.so/api/newsletter-form/" + FORM_ID;
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
