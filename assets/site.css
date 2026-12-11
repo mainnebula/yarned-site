@@ -38,7 +38,7 @@ h1 em { font-style: normal; color: var(--plum); }
 .lead { font-size: clamp(1.1rem, 2vw, 1.3rem); color: var(--muted); max-width: 36ch; margin: 0 0 26px; }
 .stage { position: relative; aspect-ratio: 1 / .92; background: var(--pink-soft); border: 3px solid var(--ink); border-radius: 28px; box-shadow: var(--hard); overflow: hidden; }
 .stage::before { content: ""; position: absolute; inset: auto -10% -38% -10%; height: 62%; background: var(--honey-soft); border-top: 3px solid var(--ink); border-radius: 50% 50% 0 0; }
-.stage .loaf { position: absolute; width: 74%; left: 18%; bottom: 14%; }
+.stage .loaf { position: absolute; width: 56%; left: 30%; bottom: 12%; }
 .stage .sheep { position: absolute; width: 34%; left: 3%; bottom: 6%; }
 .stage .tag { position: absolute; top: 7%; right: 6%; background: #fff; border: 3px solid var(--ink); border-radius: 18px; box-shadow: var(--hard-sm); padding: 10px 16px; font: 700 1.05rem/1.2 var(--accent); transform: rotate(3deg); }
 
