@@ -106,3 +106,5 @@ h1 em { font-style: normal; color: var(--plum); }
   .stage .loaf { animation: bob 3.2s ease-in-out infinite; }
   @keyframes bob { 50% { transform: translateY(-6px); } }
 }
+
+.lead-note { font: 700 1.05rem/1.4 var(--accent); color: var(--plum-text); margin: -12px 0 24px; }
