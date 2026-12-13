@@ -39,3 +39,16 @@
     });
   });
 })();
+
+// Mobile sticky CTA: hide while any signup form is on screen.
+(function () {
+  var cta = document.querySelector(".sticky-cta");
+  if (!cta || !("IntersectionObserver" in window)) return;
+  var visible = new Set();
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { e.isIntersecting ? visible.add(e.target) : visible.delete(e.target); });
+    cta.classList.toggle("hide", visible.size > 0);
+  });
+  document.querySelectorAll("form[data-loops-form]").forEach(function (f) { io.observe(f); });
+  cta.addEventListener("click", function () { if (window.umami) window.umami.track("sticky-cta-click"); });
+})();
