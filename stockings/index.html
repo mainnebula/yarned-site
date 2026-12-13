@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design a crochet Christmas stocking · Yarned</title>
+<meta name="description" content="Add a name, choose a motif and download a free 35 × 37 crochet colorwork chart. Join the waitlist for the full stocking pattern.">
+<link rel="canonical" href="https://getyarned.com/stockings/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://getyarned.com/stockings/">
+<meta property="og:title" content="Put their name on a Christmas stocking · Yarned">
+<meta property="og:description" content="Design your own crochet stocking and save the free colorwork chart. No app needed.">
+<meta property="og:image" content="https://getyarned.com/stockings/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two personalized crochet stocking previews with a tree and a snowflake">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fffbf2">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=20261213b">
+<link rel="stylesheet" href="./stockings.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="6751c84b-943f-4e46-bd33-19cda2b29039" data-domains="getyarned.com"></script>
+<script type="module" src="./studio.js"></script>
+</head>
+<body>
+<a href="#name" class="skip">Skip to the designer</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/apple-touch-icon.png" alt="" width="40" height="40">Yarned</a>
+    <nav aria-label="Main"><a href="/">Pet loaves</a><a class="jump" href="#join">Waitlist <span aria-hidden="true">↓</span></a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="studio">
+    <div class="intro">
+      <h1>Design a <em>Christmas stocking.</em></h1>
+      <p>Pick a name and a motif. Download a free crochet chart for the front panel.</p>
+    </div>
+    <figure class="preview">
+      <div class="switch" role="group" aria-label="Preview mode">
+        <button type="button" id="showSock" aria-pressed="true">Stocking</button>
+        <button type="button" id="showGrid" aria-pressed="false">Stitch chart</button>
+      </div>
+      <div class="art">
+        <svg class="snow" viewBox="0 0 480 470" aria-hidden="true">
+          <defs>
+            <path id="spark" d="M0 -23 Q3 -4 16 0 Q3 4 0 23 Q-3 4 -16 0 Q-3 -4 0 -23Z" fill="var(--honey)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+            <path id="cross" d="M-7 0H7 M0 -7V7 M-5 -5L5 5 M5 -5L-5 5" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          </defs>
+          <use href="#spark" transform="translate(77 133) rotate(-10)"/>
+          <use href="#spark" transform="translate(433 359) rotate(8) scale(1.12)"/>
+          <use href="#spark" transform="translate(128 178) scale(.54)"/>
+          <use href="#spark" transform="translate(446 301) scale(.58)"/>
+          <use href="#cross" x="406" y="52"/><use href="#cross" x="56" y="246"/><use href="#cross" x="312" y="439"/>
+          <g fill="#fff">
+            <circle cx="109" cy="90" r="4"/><circle cx="170" cy="39" r="3"/><circle cx="409" cy="206" r="5"/>
+            <circle cx="441" cy="161" r="3"/><circle cx="140" cy="233" r="4"/><circle cx="333" cy="392" r="4"/>
+            <circle cx="81" cy="424" r="3"/><circle cx="49" cy="66" r="3"/><circle cx="425" cy="407" r="3"/>
+          </g>
+        </svg>
+        <canvas width="1500" height="1580" id="sock" role="img" aria-label="Stocking mockup"></canvas>
+        <canvas id="grid" hidden role="img" aria-label="Front panel chart. Written rows are available below."></canvas>
+      </div>
+      <figcaption id="caption">Digital preview</figcaption>
+    </figure>
+    <section class="controls" aria-label="Design your stocking">
+      <noscript>Turn on JavaScript to design and download a chart.</noscript>
+      <div class="label"><label for="name">Name or word</label><span id="hint">Up to 8 letters</span></div>
+      <input id="name" maxlength="8" value="Holly" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="hint nameNote" placeholder="Add a name">
+      <p id="nameNote" role="status"></p>
+      <fieldset><legend>Motif</legend><div class="motifs" id="motifs"></div></fieldset>
+      <fieldset><legend>Yarn colors <span id="colorName"></span></legend><div class="colors" id="colors"></div></fieldset>
+      <button class="btn save" id="download" disabled type="button">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M3 16v4h18v-4"/></svg>
+        Download free chart
+      </button>
+      <a class="rowlink" href="#rows">See the written rows <span aria-hidden="true">↓</span></a>
+    </section>
+  </div>
+  <section class="invite" id="join" aria-labelledby="waittitle">
+    <div>
+      <h2 id="waittitle">Want the full stocking pattern?</h2>
+      <p>We’ll email you when the full crochet pattern is ready, including the heel, toe and finishing steps.</p>
+    </div>
+    <form class="signup" id="signup" method="post" action="https://app.loops.so/api/newsletter-form/cmxdt1q0200920kyfn8jl9too" novalidate>
+      <label for="email" class="sr">Email address</label>
+      <label class="volunteer"><input type="checkbox" id="tester"> I’d also like to test crochet the pattern.</label>
+      <div class="row">
+        <input id="email" type="email" autocomplete="email" name="email" required inputmode="email" maxlength="254" placeholder="Your email address">
+        <button type="submit" class="btn">Join the waitlist</button>
+      </div>
+      <input type="hidden" name="source" value="getyarned.com/stockings">
+      <input type="hidden" name="userGroup" value="Stockings">
+      <label class="trap" aria-hidden="true">Leave blank<input name="company" tabindex="-1" autocomplete="off"></label>
+      <p class="status" role="status" aria-live="polite"></p>
+      <p class="fine">Your design stays on this device. Unsubscribe anytime. <a href="/privacy/">Privacy</a></p>
+    </form>
+  </section>
+  <section id="rows" aria-labelledby="rowtitle">
+    <div class="details">
+      <h2 id="rowtitle">Work the front panel</h2>
+      <p>35 stitches × 37 rows · US single crochet</p>
+      <p>This chart covers the name and motif. Work it flat as a swatch or fit it into a stocking pattern you already use. Check your gauge first. The full stocking still needs a test make.</p>
+      <fieldset><legend>Which hand holds your hook?</legend>
+        <div class="hands">
+          <label><input type="radio" name="hand" value="right" checked> Right</label>
+          <label><input type="radio" name="hand" value="left"> Left</label>
+        </div>
+      </fieldset>
+      <p id="instructions"></p>
+      <div class="key" id="key"></div>
+    </div>
+    <div class="work">
+      <canvas id="workGrid" role="img" aria-label="Colorwork panel for the current design"></canvas>
+      <details id="written">
+        <summary>Written color changes</summary>
+        <p>Each number tells you how many single crochets to work in that color. Follow the list in order.</p>
+        <ol id="lines"></ol>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap"><span>© 2026 Clockstoppers LLC</span><nav aria-label="Policies"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a></nav></div></footer>
+</body>
+</html>
