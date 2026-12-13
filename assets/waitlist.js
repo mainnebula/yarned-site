@@ -14,7 +14,7 @@
       var email = (form.email.value || "").trim();
       if (form.company && form.company.value) { say("You're on the list!", "ok"); return; } // bot trap
       if (!EMAIL.test(email)) { say("Please enter a complete email address.", "err"); form.email.focus(); return; }
-      if (localStorage.getItem("yarned-waitlist") === email) { say("You're already on the list. See you on launch day!", "ok"); return; }
+      if (localStorage.getItem("yarned-waitlist") === email) { say("You're already on the tester list!", "ok"); return; }
 
       button.disabled = true;
       say("Adding you…");
@@ -25,7 +25,7 @@
           if (r.res.ok && r.data.success !== false) {
             localStorage.setItem("yarned-waitlist", email);
             form.reset();
-            say("You're on the list! We'll email you on launch day.", "ok");
+            say("You're on the tester list! Watch your inbox for an invite.", "ok");
             // Analytics: sends only a signup count, never the email.
             if (window.umami) window.umami.track("waitlist-signup");
           } else if (r.res.status === 429) {
@@ -38,17 +38,4 @@
         .then(function () { button.disabled = false; });
     });
   });
-})();
-
-// Mobile sticky CTA: hide while any signup form is on screen.
-(function () {
-  var cta = document.querySelector(".sticky-cta");
-  if (!cta || !("IntersectionObserver" in window)) return;
-  var visible = new Set();
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { e.isIntersecting ? visible.add(e.target) : visible.delete(e.target); });
-    cta.classList.toggle("hide", visible.size > 0);
-  });
-  document.querySelectorAll("form[data-loops-form]").forEach(function (f) { io.observe(f); });
-  cta.addEventListener("click", function () { if (window.umami) window.umami.track("sticky-cta-click"); });
 })();

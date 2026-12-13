@@ -20,7 +20,7 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=20261213">
+<link rel="stylesheet" href="/assets/site.css?v=20261213b">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="6751c84b-943f-4e46-bd33-19cda2b29039" data-domains="getyarned.com"></script>
 </head>
 <body>
@@ -32,43 +32,32 @@
 </header>
 
 <main>
-  <section class="wrap hero hero-v2">
-    <div class="hero-head">
-      <span class="kicker">For pet people who crochet</span>
-      <h1>Turn your pet into a <em>crochet plush.</em></h1>
+  <section class="wrap hero hero-v3">
+    <h1>Turn your pet into a <em>crochet plush.</em></h1>
+    <div class="hv">
+      <figure class="hv-card">
+        <img src="/assets/img/gnudi-face.jpg" alt="Photo of Gnudi, a blue heeler" width="640" height="640">
+        <figcaption>Your pup</figcaption>
+      </figure>
+      <span class="hv-arrow" aria-hidden="true">&rarr;</span>
+      <figure class="hv-card hv-after">
+        <img src="/assets/img/heeler-plush-ai.jpg" alt="Mockup of Gnudi as a crocheted loaf plush" width="900" height="900">
+        <figcaption>Your loaf! <small>(mockup)</small></figcaption>
+      </figure>
     </div>
-    <div class="hero-visual">
-      <div class="hv">
-        <figure class="hv-card">
-          <img src="/assets/img/heeler-photo.jpg" alt="Photo of a blue heeler dog" width="900" height="675">
-          <figcaption><span class="ba-tag">Before</span> Your puppy</figcaption>
-        </figure>
-        <span class="hv-arrow" aria-hidden="true">&rarr;</span>
-        <figure class="hv-card hv-after">
-          <img src="/assets/img/heeler-plush-ai.jpg" alt="Mockup of the blue heeler as a crocheted loaf plush" width="900" height="900">
-          <figcaption><span class="ba-tag ba-tag-after">After</span> Your loaf!</figcaption>
-        </figure>
-      </div>
-      <p class="hv-note">Plush shown is a mockup built on the real pattern's shape.</p>
-    </div>
-    <div class="hero-body">
-      <p class="lead">Snap a photo of your dog or cat. Yarned matches the yarn colors and gives you a step-by-step loaf pattern to crochet.</p>
-      <ul class="checks">
-        <li>Real patterns by a crochet designer, not made up by AI</li>
-        <li>Yarn colors matched to your pet's photo</li>
-        <li>Every round and stitch count in the app, with a row counter</li>
-      </ul>
-      <form class="signup" id="join" data-loops-form novalidate>
-        <label for="email-top">Get it first when it launches on iPhone</label>
-        <div class="row">
-          <input id="email-top" name="email" type="email" required autocomplete="email" placeholder="you@example.com" maxlength="254">
-          <button class="btn" type="submit">Get early access</button>
-        </div>
-        <label class="trap" aria-hidden="true">Leave blank<input name="company" tabindex="-1" autocomplete="off"></label>
-        <p class="status" role="status" aria-live="polite"></p>
-        <p class="fine">One email on launch day, then the occasional new pattern. Unsubscribe anytime. <a href="/privacy/">Privacy</a></p>
-      </form>
-    </div>
+    <form class="signup signup-hero" id="join" data-loops-form novalidate>
+      <label class="sr" for="email-top">Email address</label>
+      <input id="email-top" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="Your email" maxlength="254">
+      <button class="btn btn-big" type="submit">Become an early tester</button>
+      <label class="trap" aria-hidden="true">Leave blank<input name="company" tabindex="-1" autocomplete="off"></label>
+      <p class="status" role="status" aria-live="polite"></p>
+      <p class="fine">We'll email you an invite to try Yarned on iPhone before launch. <a href="/privacy/">Privacy</a></p>
+    </form>
+    <ul class="chips">
+      <li>Real designer patterns</li>
+      <li>Colors from your photo</li>
+      <li>Dogs &amp; cats</li>
+    </ul>
   </section>
 
   <section class="section" id="how">
@@ -96,13 +85,13 @@
     <div class="wrap cta">
       <img src="/assets/img/loaf-golden.png" alt="Mockup of a golden dog as a crocheted loaf plush" width="538" height="560" loading="lazy">
       <div>
-        <h2>Be first in line.</h2>
-        <p class="lead">We'll send one email when Yarned lands on the App Store.</p>
+        <h2>Want to try it first?</h2>
+        <p class="lead">Join the early testers and we'll email you an invite before launch.</p>
         <form class="signup" data-loops-form novalidate>
           <label for="email-bottom">Email address</label>
           <div class="row">
             <input id="email-bottom" name="email" type="email" required autocomplete="email" placeholder="you@example.com" maxlength="254">
-            <button class="btn" type="submit">Join the waitlist</button>
+            <button class="btn" type="submit">Become an early tester</button>
           </div>
           <label class="trap" aria-hidden="true">Leave blank<input name="company" tabindex="-1" autocomplete="off"></label>
           <p class="status" role="status" aria-live="polite"></p>
@@ -111,7 +100,6 @@
     </div>
   </section>
 </main>
-<a class="sticky-cta" href="#join">Get early access</a>
 
 <footer class="site-footer">
   <div class="wrap">
