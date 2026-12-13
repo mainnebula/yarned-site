@@ -1,9 +1,10 @@
-import {panel,motifs,palettes,rows,lettering} from './chart.js';
-import {stocking,graph,usedColors} from './render.js';
+import {panel,motifs,palettes,lettering} from './chart.js';
+import {stocking} from './render.js?v=mail1';
+import {delivery} from './delivery.js';
 
 const el = id => document.getElementById(id);
 const nameField=el('name');
-let design, motif='Tree', palette=palettes[0], left=false, frame;
+let motif='Tree', palette=palettes[0];
 const visited=new Set();
 function eventOnce(event) {
   if(visited.has(event)) return;
@@ -47,86 +48,61 @@ for(const p of palettes) {
   b.append(stripe);
 }
 function render(){
-  cancelAnimationFrame(frame);
+  if (status?.classList.contains('ok')) say('');
   const word=lettering(nameField.value);
   el('nameNote').textContent=word!==nameField.value.toUpperCase().trim()?
     'Block letters use A–Z, spaces, hyphens and apostrophes. '+(word?'The chart reads '+word+'.':'The name band is blank.'):'';
-  design=panel(word,motifs[motif]);
+  const design=panel(word,motifs[motif]);
   el('colorName').textContent=palette.name;
   el('sock').setAttribute('aria-label',palette.name+' stocking with a '+motif.toLowerCase()+(word?' and the name '+word:''));
-  if(!el('sock').hidden) stocking(el('sock'),design,palette.colors);
-  if(!el('grid').hidden) graph(el('grid'),design,palette,left);
-  frame=requestAnimationFrame(()=>{
-    graph(el('workGrid'),design,palette,left);
-    el('instructions').textContent='Start at the bottom '+(left?'left':'right')+' with the front facing you. Each square is one single crochet. Start each row at its number and turn at the end. Keep turning chains outside the 35 stitches.';
-    el('key').replaceChildren(...usedColors(design).map(i=>{
-      const item=document.createElement('span'),dot=document.createElement('i');
-      dot.style.background=palette.colors[i];item.append(dot,'ABCD'[i]+' · '+palette.yarns[i]);return item;
-    }));
-    el('lines').replaceChildren(...rows(design,left).map(({number,fromRight,runs})=>{
-      const line=document.createElement('li'),heading=document.createElement('strong');
-      heading.textContent='Row '+number+(fromRight?' ←  ':' →  ');
-      heading.setAttribute('aria-label','Row '+number+' from the '+(fromRight?'right':'left'));
-      line.append(heading,runs.map(({count,id})=>count+' '+palette.yarns[id]).join(', '));return line;
-    }));
-  });
+  stocking(el('sock'),design,palette.colors);
 }
-function mode(chart){
-  el('grid').hidden=!chart;el('sock').hidden=chart;
-  el('showGrid').setAttribute('aria-pressed',String(chart));
-  el('showSock').setAttribute('aria-pressed',String(!chart));
-  el('caption').textContent=chart?'Front panel · 35 stitches × 37 rows':'Digital preview';
-  if(chart) eventOnce('chart-view');
-  render();
-}
-el('showGrid').onclick=()=>mode(true);
-el('showSock').onclick=()=>mode(false);
+
+const form=el('join'),status=form.querySelector('.status'),submit=form.querySelector('button');
+const updates=el('updates'),tester=el('tester'),emailField=el('email');
+function say(msg,kind=''){ status.textContent=msg;status.className='status '+kind; }
 nameField.addEventListener('input',()=>{render();eventOnce('customize');});
 nameField.addEventListener('focus',()=>nameField.select());
-for (const input of document.querySelectorAll('input[name=hand]')) {
-  input.addEventListener('change',()=>{left=input.value==='left'; render();});
-}
-document.querySelector('.rowlink').addEventListener('click',()=>{el('written').open=true;});
-el('written').ontoggle=()=>{if(el('written').open) eventOnce('written-rows');};
-el('download').onclick=()=>{
-  const out=document.createElement('canvas');
-  graph(out,design,palette,left,true,lettering(nameField.value));
-  const link=document.createElement('a');
-  link.href=out.toDataURL('image/png');
-  link.download='yarned-'+motif.toLowerCase()+'-chart.png';
-  document.body.append(link); link.click(); link.remove();
-  eventOnce('download');
+updates.onchange=()=>{
+  el('offer').hidden=!updates.checked;
+  if(!updates.checked) tester.checked=false;
 };
+updates.onchange();
+emailField.oninput=()=>say('');
 render();
-el('download').disabled=false;
+submit.disabled=false;
 
-const form=el('signup'),status=form.querySelector('.status'),submit=form.querySelector('button');
-function say(msg,kind=''){ status.textContent=msg;status.className='status '+kind; }
 form.addEventListener('submit',async e=>{
   e.preventDefault();
-  if(submit.disabled) return;
-  const email=form.elements.email.value.trim();
-  if(form.elements.company.value){say('Thank you.');return;}
-  if(!form.elements.email.validity.valid||!/^\S+@[^\s@]+\.[^\s@]+$/.test(email)){
-    say('Please enter a complete email address.','err');form.elements.email.focus();return;
+  if(submit.disabled||form.elements.company.value) return;
+  const email=emailField.value.trim();
+  if(!emailField.validity.valid||!/^\S+@[^\s@]+\.[^\s@]+$/.test(email)){
+    say('Please enter a complete email address.','err');emailField.focus();return;
   }
-  submit.disabled=true;
-  say('Joining…');
-  const tester=el('tester').checked;
-  const userGroup=tester?'Stocking testers':form.elements.userGroup.value;
-  const body=new URLSearchParams({email,source:form.elements.source.value,userGroup});
+  const payload={email,word:lettering(nameField.value),motif,color:palettes.indexOf(palette),
+    updates:updates.checked,tester:updates.checked&&tester.checked,company:''};
+  if(nameField.value.trim()&&!payload.word){
+    say('Use A–Z for your name, or clear it for a blank band.','err');nameField.focus();return;
+  }
+  const inputs=document.querySelectorAll('.controls input, .controls button');
+  inputs.forEach(i=>i.disabled=true);
+  submit.textContent='Sending…';
+  say('Preparing your private link…');
   const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),15000);
+  const timer=setTimeout(()=>controller.abort(),30000);
   try {
-    const res=await fetch(form.action,{method:'POST',body,signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+    const res=await fetch(delivery+'/request',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload),signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
     const data=await res.json().catch(()=>null);
-    if(res.ok && data?.success===true) {
-      form.reset();
-      say('You’re on the stocking list! Check your inbox in case you need to confirm.','ok');
-      eventOnce('signup');
-      if(tester) eventOnce('tester');
-    } else if(res.status===429) say('Please wait a minute before trying again.','err');
-    else say('We couldn’t confirm your signup. Try again or email support@yarned.app.','err');
-  } catch {say('Couldn’t reach the waitlist. Check your connection and try again.','err');}
-  finally { clearTimeout(timer); submit.disabled=false; }
+    if(res.ok && data?.ok===true) {
+      let msg=data.recent?'We sent this chart recently. Check your inbox or spam folder.':'Check your inbox for your chart link. It may take a few minutes.';
+      if(payload.updates&&!data.signup) msg+=' We couldn’t save your waitlist preference.';
+      say(msg,'ok'); eventOnce('chart-request');
+      if(data.signup) eventOnce('signup');
+      if(data.signup&&payload.tester) eventOnce('tester');
+    } else if(res.status===429) say('Please wait a minute before requesting another chart.','err');
+    else if(res.status===400) say('Check your email and design, then try again.','err');
+    else say('We couldn’t send your chart. Please try again or contact support@yarned.app.','err');
+  } catch {say('We couldn’t confirm delivery. Check your inbox before trying again.','err');}
+  finally {clearTimeout(timer);inputs.forEach(i=>i.disabled=false);submit.textContent='Email my free chart';}
 });

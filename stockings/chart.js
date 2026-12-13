@@ -103,18 +103,3 @@ export function panel(input,motif) {
   motif.forEach((row,y)=>row.forEach((id,x)=>{g[14+y][8+x]=id;}));
   return g;
 }
-
-// Work from the lower edge, turning after every row. Keep the chart face
-// stationary and reverse the order of color changes on alternate passes.
-export function rows(grid,left=false) {
-  return grid.slice().reverse().map((line,i)=>{
-    const fromRight=(i%2===0)!==left;
-    const runs=[];
-    for(const id of (fromRight?line.slice().reverse():line)) {
-      const last=runs.at(-1);
-      if(last?.id===id) last.count++;
-      else runs.push({id,count:1});
-    }
-    return {number:i+1,fromRight,runs};
-  });
-}
