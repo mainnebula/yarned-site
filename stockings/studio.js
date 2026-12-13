@@ -1,5 +1,5 @@
-import {panel,motifs,palettes,lettering} from './chart.js';
-import {stocking} from './render.js?v=mail1';
+import {panel,motifs,palettes,lettering} from './chart.js?v=foot1';
+import {stocking} from './render.js?v=foot1';
 import {delivery} from './delivery.js';
 
 const el = id => document.getElementById(id);

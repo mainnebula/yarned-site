@@ -1,6 +1,22 @@
 // A right-side view. Each array cell is one US single crochet.
 // The preview, counted rows and downloadable graph share this one panel.
 export const width = 35, height = 37;
+
+// The foot hangs below the panel. Each entry is one row, top to bottom:
+// [first column, last column], counted from the panel's left edge. Odd rows
+// start at the toe and even rows at the heel, so a row never grows by more
+// than a few chains at its start or by one stitch at its end.
+export const foot = [
+  [0,34],[0,34],[0,34],[-1,34],[-1,34],[-2,34],[-3,35],[-4,35],[-7,35],[-8,35],
+  [-11,35],[-12,35],[-16,35],[-17,35],[-19,36],[-20,36],[-21,36],[-22,36],
+  [-23,36],[-23,36],[-23,36],[-24,36],[-24,36],[-24,36],[-24,36],[-24,36],
+  [-23,36],[-23,35],[-23,35],[-22,34],[-22,34],[-21,33],[-19,31],[-16,28]
+];
+// Contrast toe and heel caps, measured on the preview's 20 by 18 stitch.
+export function footColor(x,i) {
+  const px=(x+.5)*20, py=(i+.5)*18, base=foot.length*18;
+  return Math.hypot(px-420,py-base+190)>690 || Math.hypot(px-770,py-base-40)<330 ? 1 : 0;
+}
 export const palettes = [
   {name: 'Cranberry', yarns: ['Cranberry', 'Ivory', 'Pine', 'Gold'], colors: ['#ba203d','#fff4db','#126048','#f7b932']},
   {name: 'Evergreen', yarns: ['Pine', 'Ivory', 'Cranberry', 'Gold'], colors: ['#126048','#fff4db','#ba203d','#f7b932']},

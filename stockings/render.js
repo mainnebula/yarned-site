@@ -1,4 +1,4 @@
-import {height} from './chart.js';
+import {height,foot,footColor} from './chart.js?v=foot1';
 
 function surface(w,h) {
   const dst=document.createElement('canvas');
@@ -54,7 +54,7 @@ export function stocking(canvas,grid,colors) {
   c.clearRect(0,0,canvas.width,canvas.height);
   c.save();
   c.scale(canvas.width/1500,canvas.height/1580);
-  c.translate(890,795);c.rotate(-.145);c.translate(-350,-560);
+  c.translate(800,800);c.rotate(-.145);c.scale(.94,.94);c.translate(-240,-565);
   function stitch(x,y,id,angle=0) {
     const tile=yarn[id][Math.floor(random()*8)];
     c.save(); c.translate(x+random()*1.6,y+random()*1.5);
@@ -67,21 +67,21 @@ export function stocking(canvas,grid,colors) {
     const x=632+Math.cos(a)*52-Math.sin(a)*40, y=-41+Math.sin(a)*113;
     for(let k=-1;k<=1;k++) stitch(x+Math.cos(a)*16*k,y+Math.sin(a)*16*k,0,a);
   }
-  // Illustrative foot only. The downloadable panel ends at the last stripe.
-  const foot=[
-    [0,34],[0,34],[0,34],[0,34],[-1,34],[-3,34],[-6,34],[-10,34],
-    [-13,34],[-16,34],[-18,34],[-20,34],[-21,34],[-22,34],[-23,34],
-    [-23,34],[-23,34],[-23,33],[-23,33],[-23,32],[-23,31],[-23,29],
-    [-22,27],[-22,24],[-21,21],[-20,17],[-19,13],[-18,9],[-16,5],
-    [-14,1],[-11,-3]
-  ];
+  // The foot uses the same rows as the chart, so the preview is the shape you make.
   foot.forEach(([l,r],i)=>{
-    for(let x=l;x<=r;x++) {
-      const toe=x<=-15+(i-9)*.48, heel=x>=33-Math.sqrt(Math.max(0,12**2-(i-14)**2)) && i>2 && i<24;
-      const stripe=x===Math.floor(-12+(i-9)*.48) && i>=9;
-      stitch(10+x*20,9+(height+i)*18,toe||heel||stripe?1:0);
-    }
+    for(let x=l;x<=r;x++) stitch(10+x*20,9+(height+i)*18,footColor(x,i));
   });
+  // Soft volume on the foot: darker under the sole, behind the heel and at the toe tip.
+  const top=height*18, base=top+foot.length*18;
+  c.save(); c.globalCompositeOperation='source-atop';
+  const sole=c.createLinearGradient(0,top,0,base+10);
+  sole.addColorStop(0,'#2b011300');sole.addColorStop(.72,'#2b011300');sole.addColorStop(1,'#2b011346');
+  c.fillStyle=sole;c.fillRect(-520,top,1300,base-top+30);
+  const side=c.createLinearGradient(-490,0,750,0);
+  side.addColorStop(0,'#31000e3c');side.addColorStop(.1,'#31000e00');
+  side.addColorStop(.93,'#2b011300');side.addColorStop(1,'#2b01133d');
+  c.fillStyle=side;c.fillRect(-520,top+60,1300,base-top);
+  c.restore();
   // Cast subtle shade along the edges of the leg.
   grid.forEach((row,y)=>{
     if(y<11) return;

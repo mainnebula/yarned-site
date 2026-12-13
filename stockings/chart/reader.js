@@ -1,34 +1,46 @@
 import {delivery} from '../delivery.js';
-import {graph,rows,usedColors} from './graph.js';
+import {graph,rows,footRows,usedColors} from './graph.js?v=foot1';
 const el=id=>document.getElementById(id);
 
 function show({word,motif,palette,grid}){
+  if(!Array.isArray(grid)||grid.length!==37||grid.some(row=>row?.length!==35)) throw Error();
   const hand=()=>document.querySelector('[name=hand]:checked').value==='left';
   function render(){
     const left=hand();
     el('rowtitle').textContent=word?word+' · '+motif:motif+' stocking';
     graph(el('workGrid'),grid,palette,left,true,word);
-    el('instructions').textContent='Start at the bottom '+(left?'left':'right')+' with the front facing you. Each square is one US single crochet. Start each row at its number and turn at the end. Keep turning chains outside the 35 stitches.';
+    el('instructions').textContent='Start at the bottom '+(left?'left':'right')+' of the name and motif panel, at row 1, with the front facing you. Each square is one US single crochet. Start each row at its number and turn at the end. Keep turning chains outside the 35 stitches.';
+    el('footStart').textContent='Turn the finished panel upside down and join the main color at the corner under the left edge of the chart, with the '+(left?'back':'front')+' of the panel facing you. Work row F1 into the other side of the starting chain.';
     el('key').replaceChildren(...usedColors(grid).map(i=>{
       const item=document.createElement('span'),dot=document.createElement('i');
       dot.style.background=palette.colors[i];item.append(dot,'ABCD'[i]+' · '+palette.yarns[i]);return item;
     }));
-    el('lines').replaceChildren(...rows(grid,left).map(({number,fromRight,runs})=>{
+    const written=({fromRight,runs},label,note='')=>{
       const line=document.createElement('li'),heading=document.createElement('strong');
-      heading.textContent='Row '+number+(fromRight?' ←  ':' →  ');
-      heading.setAttribute('aria-label','Row '+number+' from the '+(fromRight?'right':'left'));
-      line.append(heading,runs.map(({count,id})=>count+' '+palette.yarns[id]).join(', '));return line;
-    }));
+      heading.textContent=label+(fromRight?' ←  ':' →  ');
+      heading.setAttribute('aria-label',label+' from the '+(fromRight?'right':'left'));
+      const one=({count,id})=>count+' '+palette.yarns[id];
+      // Checkered rows read better as one repeat than as 35 single stitches.
+      const pairs=Math.floor(runs.length/2);
+      const checker=pairs>2&&runs.every(({count,id},i)=>count===1&&id===runs[i%2].id);
+      line.append(heading,checker?'('+one(runs[0])+', '+one(runs[1])+') × '+pairs+(runs.length%2?', '+one(runs.at(-1)):''):runs.map(one).join(', '));
+      if(note){const small=document.createElement('small');small.textContent=note;line.append(small);}
+      return line;
+    };
+    el('lines').replaceChildren(...rows(grid,left).map(row=>written(row,'Row '+row.number)));
+    el('footLines').replaceChildren(...footRows().map(row=>written(row,'Row F'+row.number,
+      row.stitches+' stitches'+(row.shaping.length?'. To shape: '+row.shaping.join(', and ')+'.':''))));
   }
   for(const input of document.querySelectorAll('[name=hand]')) input.onchange=render;
   el('download').onclick=()=>{
     const a=document.createElement('a');
     a.href=el('workGrid').toDataURL('image/png');
-    a.download='yarned-'+motif.toLowerCase()+'-chart.png';
+    a.download='yarned-'+motif.toLowerCase()+'-stocking-chart.png';
     document.body.append(a);a.click();a.remove();
   };
-  el('print').onclick=()=>{el('written').open=true;window.print();};
-  window.addEventListener('beforeprint',()=>{el('written').open=true;});
+  const openAll=()=>{el('written').open=el('footWritten').open=true;};
+  el('print').onclick=()=>{openAll();window.print();};
+  window.addEventListener('beforeprint',openAll);
   render();
   el('gate').hidden=true;el('rows').hidden=false;
 }

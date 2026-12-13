@@ -7,7 +7,9 @@
   #rows{display:block;padding:0}
   #rowtitle{font-size:20pt}
   #rows p,#rows li,#rows .key{font-size:10pt;line-height:1.2;margin:5pt 0}
-  #workGrid{margin:12pt auto;max-width:5.65in;break-inside:avoid}
-  #written{break-before:page}
-  #written li{break-inside:avoid;padding:2pt 0}
+  #workGrid{margin:12pt auto;max-width:6.4in;break-inside:avoid}
+  #written,#footWritten{break-before:page}
+  #written li,#footWritten li{break-inside:avoid;padding:2pt 0}
 }
+#rows .details p.draft{font-weight:400;color:var(--muted);background:var(--honey-soft);border-radius:12px;padding:10px 12px}
+.work li small{display:block;color:var(--muted);font-size:.9rem;margin-top:2px}
