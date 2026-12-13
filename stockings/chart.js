@@ -6,17 +6,22 @@ export const width = 35, height = 37;
 // [first column, last column], counted from the panel's left edge. Odd rows
 // start at the toe and even rows at the heel, so a row never grows by more
 // than a few chains at its start or by one stitch at its end.
+// Proportions follow the sock directions in the Khaki Knitting Book (Allies
+// Special Aid, 1917, public domain): the heel sits on the back half of the
+// stitches, and a wedge toe narrows evenly on both sides to a blunt tip about
+// 40% of the foot's depth. The foot is shortened to a Christmas stocking's.
 export const foot = [
   [0,34],[0,34],[0,34],[-1,34],[-1,34],[-2,34],[-3,35],[-4,35],[-7,35],[-8,35],
-  [-11,35],[-12,35],[-16,35],[-17,35],[-19,36],[-20,36],[-21,36],[-22,36],
-  [-23,36],[-23,36],[-23,36],[-24,36],[-24,36],[-24,36],[-24,36],[-24,36],
-  [-23,36],[-23,35],[-23,35],[-22,34],[-22,34],[-21,33],[-19,31],[-16,28]
+  [-11,35],[-12,35],[-15,35],[-16,35],[-18,36],[-19,36],[-22,36],[-23,36],
+  [-24,36],[-25,36],[-25,36],[-25,36],[-25,36],[-25,36],[-25,36],[-25,36],
+  [-25,36],[-23,35],[-22,35],[-20,34],[-18,34],[-17,33],[-15,31],[-13,29]
 ];
-// Contrast toe and heel caps, measured on the preview's 20 by 18 stitch.
+// Contrast toe (13 stitches deep) and heel (17 stitches wide at the sole,
+// 21 rows tall, with a slanted front edge like a gusset line).
 export function footColor(x,i) {
-  const px=(x+.5)*20, py=(i+.5)*18, base=foot.length*18;
-  return Math.hypot(px-420,py-base+190)>690 || Math.hypot(px-770,py-base-40)<330 ? 1 : 0;
+  return x<-12 || (i>12 && x+.5>18+(foot.length-i-.5)*17/22) ? 1 : 0;
 }
+
 export const palettes = [
   {name: 'Cranberry', yarns: ['Cranberry', 'Ivory', 'Pine', 'Gold'], colors: ['#ba203d','#fff4db','#126048','#f7b932']},
   {name: 'Evergreen', yarns: ['Pine', 'Ivory', 'Cranberry', 'Gold'], colors: ['#126048','#fff4db','#ba203d','#f7b932']},
