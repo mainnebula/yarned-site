@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Your private crochet chart · Yarned</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/assets/site.css?v=20261213b">
+<link rel="stylesheet" href="../stockings.css?v=reader1">
+<link rel="stylesheet" href="./reader.css">
+<script type="module" src="./reader.js"></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><img src="/apple-touch-icon.png" alt="" width="40" height="40">Yarned</a>
+<nav aria-label="Main"><a href="../">Design another stocking</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="invite" id="gate">
+    <h1>Your stocking chart</h1>
+    <div>
+      <p role="status" id="state">Checking your email link…</p>
+      <noscript>Enable JavaScript to open your chart.</noscript>
+      <a href="../">Request a new chart</a>
+    </div>
+  </section>
+  <section id="rows" hidden aria-labelledby="rowtitle">
+    <div class="details">
+      <h1 id="rowtitle">Your stocking chart</h1>
+      <p>35 stitches × 37 rows · US single crochet</p>
+      <p>This chart covers the name and motif. Work it flat as a swatch or fit it into a stocking pattern you already use. Check your gauge first. Heel, toe and assembly instructions are separate.</p>
+      <fieldset><legend>Which hand holds your hook?</legend>
+        <div class="hands">
+          <label><input type="radio" name="hand" value="right" checked> Right</label>
+          <label><input type="radio" name="hand" value="left"> Left</label>
+        </div>
+      </fieldset>
+      <p id="instructions"></p>
+      <div class="key" id="key"></div>
+      <button class="btn save" id="download" type="button">Download chart (PNG)</button>
+      <button class="print" id="print" type="button">Print chart and written rows</button>
+    </div>
+    <div class="work">
+      <canvas id="workGrid" role="img" aria-label="Colorwork panel for the current design"></canvas>
+      <details id="written" open>
+        <summary>Written color changes</summary>
+        <p>Each number tells you how many single crochets to work in that color. Follow the list in order.</p>
+        <ol id="lines"></ol>
+      </details>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+#rowtitle{font-size:clamp(2rem,4vw,3.5rem);overflow-wrap:anywhere}
+#rows .print{cursor:pointer;background:none;border:0;text-decoration:underline;color:var(--plum-text);font-weight:800;width:100%;min-height:48px}
+@media print {
+  body{background:#fff}
+  .site-header nav,#rows button,#rows fieldset,.site-header img{display:none}
+  .wrap{width:auto;margin:0}
+  #rows{display:block;padding:0}
+  #rowtitle{font-size:20pt}
+  #rows p,#rows li,#rows .key{font-size:10pt;line-height:1.2;margin:5pt 0}
+  #workGrid{margin:12pt auto;max-width:5.65in;break-inside:avoid}
+  #written{break-before:page}
+  #written li{break-inside:avoid;padding:2pt 0}
+}
