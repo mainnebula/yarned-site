@@ -1,4 +1,4 @@
-import {width,height,foot,footColor} from '../chart.js?v=foot1';
+import {width,height,foot,footColor} from '../chart.js?v=keepsake1';
 
 // Work the panel up from the starting chain, turning after every row. Keep
 // the chart face stationary and reverse the color order on alternate passes.
@@ -27,15 +27,19 @@ export function footRows() {
     const cells=Array.from({length:r-l+1},(_,k)=>footColor(l+k,i));
     const start=fromRight?r-pr:pl-l, end=fromRight?pl-l:r-pr;
     const shaping=[];
-    if(start>0) shaping.push('before turning into this row, chain '+start+' more and work into '+(start>1?'them':'it'));
-    if(start<0) shaping.push('slip stitch across the first '+some(-start));
+    if(start>0) shaping.push('chain '+(start+1)+' in total, turn and work from the second chain');
+    if(start<0) shaping.push('turn, slip stitch across the first '+some(-start)+', chain 1 and start in the next stitch');
     if(end>0) shaping.push(end>1?'add '+end+' foundation single crochets at the end':'2 sc in the last stitch');
     if(end<0) shaping.push('leave the last '+some(-end)+' unworked');
-    return {number:i+1,fromRight,left:l,right:r,stitches:r-l+1,shaping,runs:runs(fromRight?cells.reverse():cells)};
+    return {number:i+1,fromRight,start,end,left:l,right:r,stitches:r-l+1,shaping,runs:runs(fromRight?cells.reverse():cells)};
   });
 }
 const some=n=>n>1?n+' stitches':'stitch';
 
+export function darkYarn(hex){
+  const n=parseInt(hex.slice(1),16);
+  return ((n>>16)*.299+((n>>8)&255)*.587+(n&255)*.114)<143;
+}
 const letters='ABCD';
 const ink='#2a2310';
 export function usedColors(g) {
@@ -54,7 +58,7 @@ export function graph(canvas,grid,palette,left=false,download=false,name='') {
     c.textAlign=align;c.textBaseline='middle';c.fillText(str,x,y);
   }
   if(download) {
-    text('Yarned   /   '+(name?name+'   /   ':'')+'Stocking chart',edge,70,48,'left');
+    text('Yarned   /   '+(name?name+'   /   ':'')+'The Keepsake Stocking',edge,70,48,'left');
     text('35 stitches wide at the top   •   US single crochet   •   '+(left?'Left':'Right')+'-handed   •   Worked flat',edge,126,32,'left');
   }
   // Every row of the stocking as [first column, cells], top to bottom.
@@ -64,7 +68,7 @@ export function graph(canvas,grid,palette,left=false,download=false,name='') {
   const has=(x,y)=>y>=0&&y<tall&&x>=lines[y][0]&&x<lines[y][0]+lines[y][1].length;
   lines.forEach(([l,cells],y)=>cells.forEach((id,k)=>{
     c.fillStyle=palette.colors[id];c.fillRect(px(l+k),py(y),size,size);
-    if(download) text(letters[id],px(l+k)+size/2,py(y)+size/2+1,21,'center',[0,2].includes(id)?'#fff':ink);
+    if(download) text(letters[id],px(l+k)+size/2,py(y)+size/2+1,21,'center',darkYarn(palette.colors[id])?'#fff':ink);
   }));
   // Grid lines, heavier every 5 stitches and every 5 rows counted from the starting chain.
   lines.forEach(([l,cells],y)=>cells.forEach((_,k)=>{
@@ -94,10 +98,10 @@ export function graph(canvas,grid,palette,left=false,download=false,name='') {
     text('F'+row.number,row.fromRight?px(row.right+1)+12:px(row.left)-12,py(y)+size/2,28,row.fromRight?'left':'right','#7a3aa8');
   });
   if(download) {
-    const x=px(0)-120;
+    const x=px(0)-105;
     text('Rows 1 to '+height+': name and motif  ↑',x,py(height)-70,30,'right');
     text('Starting chain',x,py(height),30,'right','#7a3aa8');
-    text('Rows F1 to F'+foot.length+': lower leg and foot  ↓',x,py(height)+70,30,'right','#7a3aa8');
+    text('F1–F'+foot.length+'   Lower leg and foot  ↓',x,py(height)+70,30,'right','#7a3aa8');
   }
   if(!download) return;
   const base=top+tall*size;
@@ -109,6 +113,6 @@ export function graph(canvas,grid,palette,left=false,download=false,name='') {
   text('One square = 1 sc. Start each row at the side where its number is printed. Turn after each row.',edge,base+142,33,'left');
   text('Rows 1 to '+height+' work up from the starting chain. Turning chains are outside the chart. Swatch to check size.',edge,base+192,33,'left');
   text('Rows F1 to F'+foot.length+' work down from the other side of the starting chain for the lower leg and foot.',edge,base+242,33,'left');
-  text('The lower leg and foot are a draft shape that has not been test crocheted yet. Seaming and finishing are separate.',edge,base+292,33,'left');
+  text('Draft pattern, not yet test crocheted. See your PDF for the back, seams and hanging loop.',edge,base+292,33,'left');
   text('getyarned.com/stockings/',edge,base+348,31,'left','#7a3aa8');
 }

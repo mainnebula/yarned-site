@@ -1,5 +1,5 @@
 import {delivery} from '../delivery.js';
-import {graph,rows,footRows,usedColors} from './graph.js?v=foot1';
+import {graph,rows,footRows,usedColors} from './graph.js?v=keepsake1';
 const el=id=>document.getElementById(id);
 
 function show({word,motif,palette,grid}){
@@ -32,6 +32,29 @@ function show({word,motif,palette,grid}){
       row.stitches+' stitches'+(row.shaping.length?'. To shape: '+row.shaping.join(', and ')+'.':''))));
   }
   for(const input of document.querySelectorAll('[name=hand]')) input.onchange=render;
+  const pdf=el('pattern'),state=el('pdfStatus');
+  pdf.onclick=async()=>{
+    const left=hand(),radios=document.querySelectorAll('[name=hand]');
+    radios.forEach(input=>input.disabled=true);
+    pdf.disabled=true;
+    state.textContent='Preparing your eight-page guide…';
+    try {
+      const {patternPDF}=await import('./pdf/tutorial.js');
+      const file=await patternPDF({word,motif,palette,grid,left});
+      const a=document.createElement('a');
+      const url=URL.createObjectURL(file);
+      a.href=url;
+      a.download=['yarned',word,motif,palette.name,left?'left':'right'].filter(Boolean)
+        .join('-').toLowerCase().replace(/[^a-z0-9-]+/g,'-')+'.pdf';
+      document.body.append(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),60000);
+      state.textContent='';
+    } catch {
+      state.textContent='Couldn’t create the PDF. Reload to try again or print the rows below.';
+    } finally {
+      pdf.disabled=false;radios.forEach(input=>input.disabled=false);
+    }
+  };
   el('download').onclick=()=>{
     const a=document.createElement('a');
     a.href=el('workGrid').toDataURL('image/png');

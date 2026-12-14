@@ -2,23 +2,26 @@
 // The preview, counted rows and downloadable graph share this one panel.
 export const width = 35, height = 37;
 
-// The lower leg and foot hang below the panel. Each entry is one row, top to
-// bottom: [first column, last column], counted from the panel's left edge.
-// A dozen plain rows lengthen the leg, then the top of the foot slopes at an
-// even two stitches a row and the toe and heel round off like a classic
-// stocking: leg about one and a third widths long, toe cap about a third wide.
+// Each pair is the first and last occupied stitch, zero-based. The toe
+// travels diagonally away from the ankle, with a separately rounded heel.
+// Preserve the 35 by 37 letter panel used in previously issued chart links.
 export const foot = [
-  [0,34],[0,34],[0,34],[0,34],[0,34],[0,34],[0,34],[0,34],[0,34],
-  [0,34],[0,34],[0,34],[-1,34],[-2,34],[-3,34],[-5,34],[-7,34],[-9,34],
-  [-11,34],[-13,34],[-15,34],[-17,34],[-18,34],[-19,34],[-20,34],[-20,34],[-21,34],
-  [-21,34],[-21,34],[-21,34],[-21,34],[-21,34],[-21,34],[-21,34],[-21,34],[-21,34],
-  [-21,34],[-20,34],[-20,34],[-20,34],[-19,34],[-19,34],[-18,34],[-17,33],[-16,32],
-  [-14,31],[-12,29]
+  [0,34],[0,34],[0,34],[0,34],[0,34],[0,34],
+  [0,34],[0,34],[0,34],[0,34],[0,34],[0,34],
+  [-1,34],[-1,34],[-2,34],[-2,34],[-3,34],[-4,34],
+  [-4,34],[-5,34],[-5,34],[-6,34],[-7,34],[-7,34],
+  [-8,34],[-9,34],[-9,34],[-10,34],[-11,34],[-12,33],
+  [-13,33],[-14,32],[-15,31],[-16,30],[-16,29],[-17,27],
+  [-18,25],[-18,22],[-19,19],[-19,18],[-19,17],[-19,16],
+  [-19,15],[-19,14],[-19,13],[-19,12],[-19,11],[-18,10],
+  [-18,9],[-18,8],[-17,7],[-17,6],[-16,5],[-15,4],
+  [-14,2],[-12,0],[-10,-3]
 ];
-// Contrast caps: the toe follows an arc and the heel is a rounded patch in
-// the back corner. Rows are a little shorter than stitches are wide (.9).
 export function footColor(x,i) {
-  return (x<0 && Math.hypot(x+.5-18,(i-31.5)*.9)>28.5) || Math.hypot(x+.5-36,(i-foot.length-.5)*.9)<15.5 ? 1 : 0;
+  const row = i+1;
+  const toe = x + .5 <= -16.6 + (row-34)*.70;
+  const heel = row>=17 && x>=Math.round(15+Math.max(0,row-24)**2/42);
+  return toe||heel?1:0;
 }
 
 export const palettes = [
@@ -26,7 +29,8 @@ export const palettes = [
   {name: 'Evergreen', yarns: ['Pine', 'Ivory', 'Cranberry', 'Gold'], colors: ['#126048','#fff4db','#ba203d','#f7b932']},
   {name: 'Midnight', yarns: ['Midnight', 'Ice', 'Juniper', 'Honey'], colors: ['#213662','#f4f6ff','#23817e','#ffbe57']},
   {name: 'Sugarplum', yarns: ['Mulberry', 'Blush', 'Grape', 'Honey'], colors: ['#8f3867','#ffebeb','#4d235f','#ffc652']},
-  {name: 'Gingerbread', yarns: ['Cinnamon', 'Oatmeal', 'Pine', 'Apricot'], colors: ['#974322','#fff0d6','#185144','#ffc47d']}
+  {name: 'Gingerbread', yarns: ['Cinnamon', 'Oatmeal', 'Pine', 'Apricot'], colors: ['#974322','#fff0d6','#185144','#ffc47d']},
+  {name:'Hollyberry', yarns:['Sage','Berry','Pine','Gold'], colors:['#b5bf98','#bd1032','#154d37','#f8b72f']}
 ];
 
 // Each integer encodes one row of a hand-drawn block letter.
@@ -85,6 +89,7 @@ function stamp(lines) {
   return g;
 }
 export const motifs={
+  Plain:blank(),
   Tree:tree(), Snowflake:snowflake(),
   Heart:stamp([
     '00111100000111100','01111110001111110','11111111011111111','11131111111111111',
@@ -108,11 +113,13 @@ export const motifs={
 
 export function panel(input,motif) {
   const g=Array.from({length:height},(_,i)=>Array(width).fill(i<11||i===35?1:0));
+  if(motif===motifs.Plain)g[35].fill(0);
   const word=lettering(input), large=word.length<=5, w=large?5:3;
   const start=Math.floor((width+1-word.length*(w+1))/2);
   [...word].forEach((c,k)=>(large?wide:narrow)[c].forEach((mask,y)=>{
     for(let x=0;x<w;x++) if(mask & (1<<(w-1-x))) g[y+(large?2:3)][start+k*(w+1)+x]=0;
   }));
+  if(motif===motifs.Plain)return g;
   for(let x=0;x<width;x++) if(x%2===1) {g[12][x]=1;g[34][x]=1;}
   for(const x of [4,30]) for(const y of [16,23,30]){
     const r=y===23?2:1;

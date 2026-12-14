@@ -1,10 +1,12 @@
-import {panel,motifs,palettes,lettering} from './chart.js?v=foot1';
-import {stocking} from './render.js?v=foot1';
+import {panel,motifs,palettes,lettering} from './chart.js?v=keepsake1';
+import {stocking} from './render.js?v=keepsake1';
+import {wool} from './wool.js';
 import {delivery} from './delivery.js';
 
 const el = id => document.getElementById(id);
 const nameField=el('name');
-let motif='Tree', palette=palettes[0];
+let preview=stocking;
+let motif='Tree', palette=palettes.at(-1);
 const visited=new Set();
 function eventOnce(event) {
   if(visited.has(event)) return;
@@ -18,15 +20,15 @@ function option(parent,title,select) {
   btn.type='button';
   btn.title=title;
   btn.setAttribute('aria-label',title);
-  btn.setAttribute('aria-pressed',String(!parent.childElementCount));
+  btn.setAttribute('aria-pressed',String(title===(parent.id==='colors'?palette.name:motif)));
   btn.addEventListener('click',()=>{
     for (const other of parent.children) other.setAttribute('aria-pressed',String(other===btn));
-    select(); eventOnce('customize'); render();
+    select(); if(status.classList.contains('ok')) say(''); eventOnce('customize'); render();
   });
   parent.append(btn);
   return btn;
 }
-for(const [label,cells] of Object.entries(motifs)) {
+for(const [label,cells] of [...Object.entries(motifs).slice(1),['Plain',motifs.Plain]]) {
   const btn=option(el('motifs'),label,()=>{motif=label;});
   const icon=document.createElement('canvas');
   icon.width=icon.height=19;
@@ -37,10 +39,14 @@ for(const [label,cells] of Object.entries(motifs)) {
     c.fillStyle=['',main[label],label==='Tree'?'#116345':'#352218','#f5b319'][id];
     c.fillRect(x,y,1,1);
   }));
+  if(label==='Plain'){
+    c.fillStyle='#bed0a1';c.fillRect(7,5,9,11);c.fillRect(3,12,7,5);
+    c.fillStyle='#bd1032';c.fillRect(6,1,11,4);c.fillRect(13,13,3,4);c.fillRect(1,13,4,4);
+  }
   icon.setAttribute('aria-hidden','true');
   btn.append(icon,label);
 }
-for(const p of palettes) {
+for(const p of [palettes.at(-1),...palettes.slice(0,-1)]) {
   const b=option(el('colors'),p.name,()=>{palette=p;});
   const stripe=document.createElement('span');
   stripe.className='swatch';
@@ -48,20 +54,19 @@ for(const p of palettes) {
   b.append(stripe);
 }
 function render(){
-  if (status?.classList.contains('ok')) say('');
   const word=lettering(nameField.value);
   el('nameNote').textContent=word!==nameField.value.toUpperCase().trim()?
     'Block letters use A–Z, spaces, hyphens and apostrophes. '+(word?'The chart reads '+word+'.':'The name band is blank.'):'';
   const design=panel(word,motifs[motif]);
   el('colorName').textContent=palette.name;
-  el('sock').setAttribute('aria-label',palette.name+' stocking with a '+motif.toLowerCase()+(word?' and the name '+word:''));
-  stocking(el('sock'),design,palette.colors);
+  el('sock').setAttribute('aria-label',palette.name+' stocking, '+motif.toLowerCase()+(word?', '+word:''));
+  preview(el('sock'),design,palette.colors);
 }
 
 const form=el('join'),status=form.querySelector('.status'),submit=form.querySelector('button');
 const updates=el('updates'),tester=el('tester'),emailField=el('email');
 function say(msg,kind=''){ status.textContent=msg;status.className='status '+kind; }
-nameField.addEventListener('input',()=>{render();eventOnce('customize');});
+nameField.addEventListener('input',()=>{if(status.classList.contains('ok')) say('');render();eventOnce('customize');});
 nameField.addEventListener('focus',()=>nameField.select());
 updates.onchange=()=>{
   el('offer').hidden=!updates.checked;
@@ -71,6 +76,12 @@ updates.onchange();
 emailField.oninput=()=>say('');
 render();
 submit.disabled=false;
+wool().then(draw=>{
+  preview=draw;
+  render();
+  el('caption').textContent='3D preview';
+  el('sock').closest('figure').classList.add('wool');
+}).catch(()=>{ /* Keep the lightweight stitch view if the light pass fails. */ });
 
 form.addEventListener('submit',async e=>{
   e.preventDefault();

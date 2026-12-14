@@ -27,7 +27,7 @@ legend span{margin-left:6px}
 #nameNote{margin:5px 0 0;font-size:.925rem;color:var(--muted)}
 #nameNote:empty,.status:empty{display:none}
 fieldset{border:0;margin:17px 0 0;padding:0;min-inline-size:0}
-.motifs,.colors{display:grid;gap:7px;grid-template-columns:repeat(5,1fr)}
+.motifs,.colors{display:grid;gap:7px;grid-template-columns:repeat(6,minmax(0,1fr))}
 .motifs button,.colors button{background:var(--white);border:var(--outline);border-radius:12px;display:grid;place-items:center;font-weight:800;gap:5px;padding:8px 0;font-size:clamp(.66rem,2.98vw,.855rem);line-height:1.1;min-height:47px}
 .motifs canvas{width:32px;height:32px;image-rendering:pixelated}
 .colors button{padding:6px 5px}
@@ -121,3 +121,37 @@ h2{font-size:clamp(1.8rem,3vw,2.4rem);margin:0 0 10px;line-height:1.05}
 .delivery-note{margin:24px 0 0;color:var(--muted);font-size:.96rem}
 .delivery-note summary{cursor:pointer;font-weight:800;min-height:44px;line-height:1.45;padding:12px 0}
 .delivery-note p{max-width:74ch;margin:0 0 10px}
+
+/* A fixed view of the 3D stitches keeps the whole toe and hanger visible. */
+.preview.wool{align-self:center;justify-self:center;position:relative;width:100%;max-width:500px;padding:0;background:var(--paper)}
+.wool .art{height:auto;aspect-ratio:4/5;margin:0;min-height:0;flex:none}
+.wool #sock{height:100%;width:100%;max-height:none;filter:none;transform:none;position:static}
+.wool .snow{display:none}
+.wool figcaption{position:absolute;top:4%;left:5%;font-size:.8rem;color:var(--ink);font-weight:800}
+@media(max-width:779px){.preview.wool{max-width:min(100%,34svh);min-width:min(250px,100%)}.wool figcaption{font-size:.72rem}}
+
+.vintage{display:inline-block;font:700 clamp(.86rem,1.3vw,1rem)/1.4 var(--accent);margin:0 0 6px;color:#74374c;box-shadow:inset 0 -.4em var(--honey-soft)}
+.studio h1{max-width:13ch;font-size:clamp(2.45rem,4.55vw,3.8rem)}
+.studio h1 em{display:block}
+.intro p{text-wrap:balance}
+.delivery-note+.delivery-note{margin-top:0}
+@media(max-width:779px){
+ .studio h1{margin-inline:auto;font-size:clamp(2.1rem,8.8vw,2.6rem)}
+ .intro p{font-size:1rem}
+ .motifs button{font-size:clamp(.61rem,2.67vw,.82rem)}
+ .motifs{gap:4px}
+ .studio{gap:12px}
+}
+@media(max-width:410px),(min-width:780px) and (max-width:969px){
+ .motifs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .motifs button{display:flex;align-items:center;justify-content:center;gap:4px;font-size:.78rem;min-height:41px;padding:6px 1px}
+ .motifs canvas{width:22px;height:22px}
+}
+.motifs{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.motifs button{display:flex;align-items:center;justify-content:center;min-height:44px;gap:6px;font-size:.9rem;padding:6px 0}
+.motifs canvas{width:24px;height:24px}
+@media(max-width:480px),(min-width:780px) and (max-width:890px){
+  .motifs button{gap:4px;font-size:.77rem}
+  .motifs canvas{width:19px;height:19px}
+}
+@media(max-width:345px){.motifs button{font-size:.71rem;gap:2px}.motifs canvas{width:16px;height:16px}}
