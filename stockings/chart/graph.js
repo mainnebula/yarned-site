@@ -97,7 +97,7 @@ export function graph(canvas,grid,palette,left=false,download=false,name='') {
     const x=px(0)-120;
     text('Rows 1 to '+height+': name and motif  ↑',x,py(height)-70,30,'right');
     text('Starting chain',x,py(height),30,'right','#7a3aa8');
-    text('Rows F1 to F'+foot.length+': foot  ↓',x,py(height)+70,30,'right','#7a3aa8');
+    text('Rows F1 to F'+foot.length+': lower leg and foot  ↓',x,py(height)+70,30,'right','#7a3aa8');
   }
   if(!download) return;
   const base=top+tall*size;
@@ -108,7 +108,7 @@ export function graph(canvas,grid,palette,left=false,download=false,name='') {
   });
   text('One square = 1 sc. Start each row at the side where its number is printed. Turn after each row.',edge,base+142,33,'left');
   text('Rows 1 to '+height+' work up from the starting chain. Turning chains are outside the chart. Swatch to check size.',edge,base+192,33,'left');
-  text('Rows F1 to F'+foot.length+' work down from the other side of the starting chain to shape the foot.',edge,base+242,33,'left');
-  text('The foot is a draft shape that has not been test crocheted yet. Seaming and finishing are separate.',edge,base+292,33,'left');
+  text('Rows F1 to F'+foot.length+' work down from the other side of the starting chain for the lower leg and foot.',edge,base+242,33,'left');
+  text('The lower leg and foot are a draft shape that has not been test crocheted yet. Seaming and finishing are separate.',edge,base+292,33,'left');
   text('getyarned.com/stockings/',edge,base+348,31,'left','#7a3aa8');
 }

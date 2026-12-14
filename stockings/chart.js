@@ -2,20 +2,23 @@
 // The preview, counted rows and downloadable graph share this one panel.
 export const width = 35, height = 37;
 
-// The foot hangs below the panel. Each entry is one row, top to bottom:
-// [first column, last column], counted from the panel's left edge. The top of
-// the foot slopes at an even two stitches a row, so the outline reads as a
-// clean diagonal, and the toe and heel are rounded like a classic stocking.
+// The lower leg and foot hang below the panel. Each entry is one row, top to
+// bottom: [first column, last column], counted from the panel's left edge.
+// A dozen plain rows lengthen the leg, then the top of the foot slopes at an
+// even two stitches a row and the toe and heel round off like a classic
+// stocking: leg about one and a third widths long, toe cap about a third wide.
 export const foot = [
+  [0,34],[0,34],[0,34],[0,34],[0,34],[0,34],[0,34],[0,34],[0,34],
   [0,34],[0,34],[0,34],[-1,34],[-2,34],[-3,34],[-5,34],[-7,34],[-9,34],
-  [-11,34],[-13,34],[-15,34],[-17,34],[-19,34],[-21,34],[-22,34],[-23,34],[-23,34],
-  [-24,34],[-24,34],[-24,34],[-24,34],[-24,34],[-24,34],[-24,34],[-24,34],[-24,34],
-  [-24,34],[-23,34],[-23,34],[-22,33],[-21,32],[-20,31],[-18,29]
+  [-11,34],[-13,34],[-15,34],[-17,34],[-18,34],[-19,34],[-20,34],[-20,34],[-21,34],
+  [-21,34],[-21,34],[-21,34],[-21,34],[-21,34],[-21,34],[-21,34],[-21,34],[-21,34],
+  [-21,34],[-20,34],[-20,34],[-20,34],[-19,34],[-19,34],[-18,34],[-17,33],[-16,32],
+  [-14,31],[-12,29]
 ];
 // Contrast caps: the toe follows an arc and the heel is a rounded patch in
 // the back corner. Rows are a little shorter than stitches are wide (.9).
 export function footColor(x,i) {
-  return (x<0 && Math.hypot(x+.5-15,(i-23.5)*.9)>28.5) || Math.hypot(x+.5-36,(i-34.5)*.9)<15.5 ? 1 : 0;
+  return (x<0 && Math.hypot(x+.5-18,(i-31.5)*.9)>28.5) || Math.hypot(x+.5-36,(i-foot.length-.5)*.9)<15.5 ? 1 : 0;
 }
 
 export const palettes = [

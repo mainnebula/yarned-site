@@ -54,7 +54,7 @@ export function stocking(canvas,grid,colors) {
   c.clearRect(0,0,canvas.width,canvas.height);
   c.save();
   c.scale(canvas.width/1500,canvas.height/1580);
-  c.translate(800,800);c.rotate(-.145);c.scale(.94,.94);c.translate(-240,-565);
+  c.translate(735,800);c.rotate(-.145);c.scale(.82,.82);c.translate(-150,-690);
   function stitch(x,y,id,angle=0) {
     const tile=yarn[id][Math.floor(random()*8)];
     c.save(); c.translate(x+random()*1.6,y+random()*1.5);
