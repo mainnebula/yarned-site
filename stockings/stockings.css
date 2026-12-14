@@ -102,8 +102,6 @@ h2{font-size:clamp(1.8rem,3vw,2.4rem);margin:0 0 10px;line-height:1.05}
   .invite{padding:22px 28px}
 }
 
-.signup .volunteer{display:flex;gap:8px;align-items:center;font-size:1rem;font-weight:700;line-height:1.3;min-height:44px;cursor:pointer;margin:0 0 5px}
-.volunteer input{appearance:auto;accent-color:var(--plum-text);width:20px;height:20px;flex-shrink:0;margin:0}
 .invite .fine a{color:var(--ink)}
 .site-header a.jump:focus-visible{outline-color:var(--plum-text)}
 
@@ -111,7 +109,6 @@ h2{font-size:clamp(1.8rem,3vw,2.4rem);margin:0 0 10px;line-height:1.05}
 #join .row{gap:9px}
 #join .row input{flex:1 1 154px;padding:11px}
 #join .row .btn{flex:1 1 auto;width:auto;padding:12px}
-#join .volunteer{font-size:.94rem;margin:6px 0 0;padding-top:3px}
 #join .fine{margin-top:3px}
 #join .status{font-size:1rem;line-height:1.4}
 #join .ok{background:#e5f4e9;padding:12px;border-radius:12px}

@@ -76,16 +76,11 @@ function render(){
 }
 
 const form=el('join'),status=form.querySelector('.status'),submit=form.querySelector('button');
-const updates=el('updates'),tester=el('tester'),emailField=el('email');
+const emailField=el('email');
 function say(msg,kind=''){ status.textContent=msg;status.className='status '+kind; }
 nameField.addEventListener('input',()=>{if(status.classList.contains('ok')) say('');render();eventOnce('customize');});
 for(const input of document.querySelectorAll('[name=level]'))input.onchange=()=>{say('');render();eventOnce('customize');};
 nameField.addEventListener('focus',()=>nameField.select());
-updates.onchange=()=>{
-  el('offer').hidden=!updates.checked;
-  if(!updates.checked) tester.checked=false;
-};
-updates.onchange();
 emailField.oninput=()=>say('');
 render();
 submit.disabled=false;
@@ -104,7 +99,7 @@ form.addEventListener('submit',async e=>{
     say('Please enter a complete email address.','err');emailField.focus();return;
   }
   const payload={email,word:lettering(nameField.value),level:level(),motif:selectedMotif(),color:palettes.indexOf(palette),
-    updates:updates.checked,tester:updates.checked&&tester.checked,company:''};
+    updates:false,tester:false,company:''};
   if(nameField.value.trim()&&!payload.word){
     say('Use A–Z for your name, or clear it for a blank band.','err');nameField.focus();return;
   }
@@ -119,11 +114,8 @@ form.addEventListener('submit',async e=>{
       body:JSON.stringify(payload),signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
     const data=await res.json().catch(()=>null);
     if(res.ok && data?.ok===true) {
-      let msg=data.recent?'We sent this chart recently. Check your inbox or spam folder.':'Check your inbox for your chart link. It may take a few minutes.';
-      if(payload.updates&&!data.signup) msg+=' We couldn’t save your waitlist preference.';
+      const msg=data.recent?'We sent this chart recently. Check your inbox or spam folder.':'Check your inbox for your chart link. It may take a few minutes.';
       say(msg,'ok'); eventOnce('chart-request');
-      if(data.signup) eventOnce('signup');
-      if(data.signup&&payload.tester) eventOnce('tester');
     } else if(res.status===429) say('Please wait a minute before requesting another chart.','err');
     else if(res.status===400) say('Check your email and design, then try again.','err');
     else say('We couldn’t send your chart. Please try again or contact support@yarned.app.','err');
