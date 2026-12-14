@@ -3,23 +3,19 @@
 export const width = 35, height = 37;
 
 // The foot hangs below the panel. Each entry is one row, top to bottom:
-// [first column, last column], counted from the panel's left edge. Odd rows
-// start at the toe and even rows at the heel, so a row never grows by more
-// than a few chains at its start or by one stitch at its end.
-// Proportions follow the sock directions in the Khaki Knitting Book (Allies
-// Special Aid, 1917, public domain): the heel sits on the back half of the
-// stitches, and a wedge toe narrows evenly on both sides to a blunt tip about
-// 40% of the foot's depth. The foot is shortened to a Christmas stocking's.
+// [first column, last column], counted from the panel's left edge. The top of
+// the foot slopes at an even two stitches a row, so the outline reads as a
+// clean diagonal, and the toe and heel are rounded like a classic stocking.
 export const foot = [
-  [0,34],[0,34],[0,34],[-1,34],[-1,34],[-2,34],[-3,35],[-4,35],[-7,35],[-8,35],
-  [-11,35],[-12,35],[-15,35],[-16,35],[-18,36],[-19,36],[-22,36],[-23,36],
-  [-24,36],[-25,36],[-25,36],[-25,36],[-25,36],[-25,36],[-25,36],[-25,36],
-  [-25,36],[-23,35],[-22,35],[-20,34],[-18,34],[-17,33],[-15,31],[-13,29]
+  [0,34],[0,34],[0,34],[-1,34],[-2,34],[-3,34],[-5,34],[-7,34],[-9,34],
+  [-11,34],[-13,34],[-15,34],[-17,34],[-19,34],[-21,34],[-22,34],[-23,34],[-23,34],
+  [-24,34],[-24,34],[-24,34],[-24,34],[-24,34],[-24,34],[-24,34],[-24,34],[-24,34],
+  [-24,34],[-23,34],[-23,34],[-22,33],[-21,32],[-20,31],[-18,29]
 ];
-// Contrast toe (13 stitches deep) and heel (17 stitches wide at the sole,
-// 21 rows tall, with a slanted front edge like a gusset line).
+// Contrast caps: the toe follows an arc and the heel is a rounded patch in
+// the back corner. Rows are a little shorter than stitches are wide (.9).
 export function footColor(x,i) {
-  return x<-12 || (i>12 && x+.5>18+(foot.length-i-.5)*17/22) ? 1 : 0;
+  return (x<0 && Math.hypot(x+.5-15,(i-23.5)*.9)>28.5) || Math.hypot(x+.5-36,(i-34.5)*.9)<15.5 ? 1 : 0;
 }
 
 export const palettes = [

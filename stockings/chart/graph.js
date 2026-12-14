@@ -18,8 +18,8 @@ export function rows(grid,left=false) {
   });
 }
 // The foot is worked down from the other side of the starting chain. Odd rows
-// always start at the toe, whichever hand holds the hook, so the shape only
-// grows by chains at the start of a row or by one stitch at its end.
+// always start at the toe, whichever hand holds the hook. An edge grows by
+// chains at the start of a row, or by an increase or foundation stitches at its end.
 export function footRows() {
   return foot.map(([l,r],i)=>{
     const [pl,pr]=i?foot[i-1]:[0,width-1];
@@ -29,7 +29,7 @@ export function footRows() {
     const shaping=[];
     if(start>0) shaping.push('before turning into this row, chain '+start+' more and work into '+(start>1?'them':'it'));
     if(start<0) shaping.push('slip stitch across the first '+some(-start));
-    if(end>0) shaping.push('2 sc in the last stitch');
+    if(end>0) shaping.push(end>1?'add '+end+' foundation single crochets at the end':'2 sc in the last stitch');
     if(end<0) shaping.push('leave the last '+some(-end)+' unworked');
     return {number:i+1,fromRight,left:l,right:r,stitches:r-l+1,shaping,runs:runs(fromRight?cells.reverse():cells)};
   });
