@@ -156,7 +156,8 @@ h2{font-size:clamp(1.8rem,3vw,2.4rem);margin:0 0 10px;line-height:1.05}
 }
 @media(max-width:345px){.motifs button{font-size:.71rem;gap:2px}.motifs canvas{width:16px;height:16px}}
 
-.colors{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.colors{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+@media(max-width:425px),(min-width:780px) and (max-width:905px){.colors{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .controls .level{margin:0 0 16px}
 .level-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .level-options label{position:relative;cursor:pointer}

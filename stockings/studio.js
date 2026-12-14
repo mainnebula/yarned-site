@@ -1,4 +1,4 @@
-import {designPanel,motifs,palettes,lettering} from './chart.js?v=level2';
+import {designPanel,motifs,palettes,lettering} from './chart.js?v=redwhite';
 import {stocking} from './render.js?v=level2';
 import {wool} from './wool.js?v=level2';
 import {delivery} from './delivery.js';
@@ -6,7 +6,9 @@ import {delivery} from './delivery.js';
 const el = id => document.getElementById(id);
 const nameField=el('name');
 let preview=stocking;
-let motif='Tree', palette=palettes.at(-1);
+// The palette order in chart.js is part of each saved email link.
+const swatches=[palettes[6],palettes[7],...palettes.filter((p,i)=>i!==6&&i!==7)];
+let motif='Tree', palette=swatches[new URLSearchParams(location.search).get('color')==='red-white'?1:0];
 const level=()=>document.querySelector('input[name="level"]:checked').value;
 const selectedMotif=()=>level()==='Beginner'?'Plain':motif;
 const visited=new Set();
@@ -48,11 +50,10 @@ for(const [label,cells] of [...Object.entries(motifs).slice(1),['Plain',motifs.P
   icon.setAttribute('aria-hidden','true');
   btn.append(icon,label);
 }
-for(const p of [palettes.at(-1),...palettes.slice(0,-1)]) {
+for(const p of swatches) {
   const b=option(el('colors'),p.name,()=>{palette=p;});
   const stripe=document.createElement('span');
   stripe.className='swatch';
-  stripe.style.background='linear-gradient(115deg,'+p.colors[0]+' 45%,'+p.colors[1]+' 45%'+(p.colors[2]?' 69%,'+p.colors[2]+' 69%':'')+')';
   b.append(stripe);
 }
 function render(){
@@ -63,8 +64,10 @@ function render(){
   el('motifSet').hidden=basic;
   el('levelHint').textContent=basic?'Crochet plain panels in two colors. Stitch the name on afterward or leave the cuff blank.':'Crochet the name and motif as you go, following your color chart or written rows.';
   for(const [i,b] of [...el('colors').children].entries()){
-    const p=[palettes.at(-1),...palettes.slice(0,-1)][i];
-    b.firstChild.style.background='linear-gradient(115deg,'+p.colors[0]+' 45%,'+p.colors[1]+' 45%'+(!basic&&p.colors[2]?' 69%,'+p.colors[2]+' 69%':'')+')';
+    const {colors}=swatches[i];
+    b.firstChild.style.background=basic||colors.length===2
+      ? 'linear-gradient(115deg,'+colors[0]+' 65%,'+colors[1]+' 65%)'
+      : 'linear-gradient(115deg,'+colors[0]+' 45%,'+colors[1]+' 45% 69%,'+colors[2]+' 69%)';
   }
   const design=designPanel(word,selectedMotif(),palette);
   el('colorName').textContent=palette.name;

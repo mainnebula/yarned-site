@@ -31,7 +31,8 @@ export const palettes = [
   {name: 'Sugarplum', yarns: ['Mulberry', 'Blush', 'Grape', 'Honey'], colors: ['#8f3867','#ffebeb','#4d235f','#ffc652']},
   {name: 'Gingerbread', yarns: ['Cinnamon', 'Oatmeal', 'Pine', 'Apricot'], colors: ['#974322','#fff0d6','#185144','#ffc47d']},
   {name:'Hollyberry', yarns:['Sage','Berry','Pine','Gold'], colors:['#b5bf98','#bd1032','#154d37','#f8b72f']},
-  {name:'White & Red', yarns:['White','Red'], colors:['#fffdf9','#c4102e']}
+  {name:'White & Red', yarns:['White','Red'], colors:['#fffdf9','#c4102e']},
+  {name:'Red & White', yarns:['Red','White'], colors:['#c4102e','#fffdf9']}
 ];
 
 // Each integer encodes one row of a hand-drawn block letter.
