@@ -7,8 +7,8 @@ const el = id => document.getElementById(id);
 const nameField=el('name');
 let preview=stocking;
 // The palette order in chart.js is part of each saved email link.
-const swatches=[palettes[6],palettes[7],...palettes.filter((p,i)=>i!==6&&i!==7)];
-let motif='Tree', palette=swatches[new URLSearchParams(location.search).get('color')==='red-white'?1:0];
+const swatches=[palettes[7],palettes[6],...palettes.filter((p,i)=>i!==6&&i!==7)];
+let motif='Tree', palette=swatches[new URLSearchParams(location.search).get('color')==='white-red'?1:0];
 const level=()=>document.querySelector('input[name="level"]:checked').value;
 const selectedMotif=()=>level()==='Beginner'?'Plain':motif;
 const visited=new Set();
