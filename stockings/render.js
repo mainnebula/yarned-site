@@ -1,4 +1,4 @@
-import {height,foot,footColor} from './chart.js?v=foot1';
+import {height,foot} from './chart.js?v=foot1';
 
 function surface(w,h) {
   const dst=document.createElement('canvas');
@@ -67,12 +67,57 @@ export function stocking(canvas,grid,colors) {
     const x=632+Math.cos(a)*52-Math.sin(a)*40, y=-41+Math.sin(a)*113;
     for(let k=-1;k<=1;k++) stitch(x+Math.cos(a)*16*k,y+Math.sin(a)*16*k,0,a);
   }
-  // The foot uses the same rows as the chart, so the preview is the shape you make.
-  foot.forEach(([l,r],i)=>{
-    for(let x=l;x<=r;x++) stitch(10+x*20,9+(height+i)*18,footColor(x,i));
-  });
+  // The foot follows the chart's rows. Stitches are laid a little past the
+  // outline in both yarns, then trimmed to smooth curves, so the edge and the
+  // toe and heel caps read as rounded fabric rather than stair steps.
+  const top=height*18, base=top+foot.length*18, ox=600, oy=40-top;
+  const layer=id=>{
+    const s=surface(1420,base-top+100), k=s.getContext('2d');
+    k.translate(ox,oy);
+    [...foot,foot.at(-1)].forEach(([l,r],i)=>{
+      for(let x=l-2;x<=r+2;x++) {
+        const tile=yarn[id][Math.floor(random()*8)];
+        k.save(); k.translate(10+x*20+random()*1.6,9+(height+i)*18+random()*1.5);
+        k.rotate(.076*(random()-.5)); k.drawImage(tile,-20,-18); k.restore();
+      }
+    });
+    return [s,k];
+  };
+  const [body,b]=layer(0), [caps,k]=layer(1);
+  // Contrast caps: everything left of the toe arc, plus the heel patch.
+  k.globalCompositeOperation='destination-in';
+  const cut=surface(caps.width,caps.height), m=cut.getContext('2d');
+  m.translate(ox,oy);
+  m.fillRect(-ox,top-40,ox-12,base-top+100);
+  m.globalCompositeOperation='destination-out';
+  m.beginPath(); m.arc(18*20,top+31.5*18,28.5*20,0,7); m.fill();
+  m.globalCompositeOperation='source-over';
+  m.beginPath(); m.ellipse(36*20,base+9,15.5*20,15.5*20,0,0,7); m.fill();
+  k.setTransform(1,0,0,1,0,0); k.drawImage(cut,0,0);
+  b.setTransform(1,0,0,1,0,0);
+  b.globalCompositeOperation='destination-out'; b.drawImage(cut,0,0);
+  b.globalCompositeOperation='source-over'; b.drawImage(caps,0,0);
+  // Trim to a smooth outline through the row ends.
+  const soft=side=>{
+    let xs=foot.map(row=>row[side]);
+    for(let pass=0;pass<3;pass++) xs=xs.map((x,i)=>i&&i<xs.length-1?(xs[i-1]+2*x+xs[i+1])/4:x);
+    return xs;
+  };
+  const left=soft(0), right=soft(1), last=foot.length-1;
+  const edge=[[-3,top-40],
+    ...left.map((l,i)=>[l*20-3-Math.min(6,-l*6),top+i*18+9]),
+    [(left[last]+2.5)*20,base+8],[(right[last]-1.5)*20,base+8],
+    ...right.map((r,i)=>[(r+1)*20+2,top+i*18+9]).reverse(),
+    [702,top-40]];
+  b.globalCompositeOperation='destination-in';
+  b.translate(ox,oy); b.beginPath(); b.moveTo(...edge[0]);
+  for(let i=1;i<edge.length-1;i++) {
+    const [x,y]=edge[i], [nx,ny]=edge[i+1];
+    b.quadraticCurveTo(x,y,(x+nx)/2,(y+ny)/2);
+  }
+  b.lineTo(...edge.at(-1)); b.closePath(); b.fill();
+  c.drawImage(body,-ox,-oy);
   // Soft volume on the foot: darker under the sole, behind the heel and at the toe tip.
-  const top=height*18, base=top+foot.length*18;
   c.save(); c.globalCompositeOperation='source-atop';
   const sole=c.createLinearGradient(0,top,0,base+10);
   sole.addColorStop(0,'#2b011300');sole.addColorStop(.72,'#2b011300');sole.addColorStop(1,'#2b011346');
