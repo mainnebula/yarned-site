@@ -155,3 +155,14 @@ h2{font-size:clamp(1.8rem,3vw,2.4rem);margin:0 0 10px;line-height:1.05}
   .motifs canvas{width:19px;height:19px}
 }
 @media(max-width:345px){.motifs button{font-size:.71rem;gap:2px}.motifs canvas{width:16px;height:16px}}
+
+.colors{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.controls .level{margin:0 0 16px}
+.level-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.level-options label{position:relative;cursor:pointer}
+.level-options input{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.level-options span{display:grid;place-items:center;font-weight:800;min-height:44px;padding:5px;border:var(--outline);border-radius:12px;background:white}
+.level-options input:checked+span{background:var(--plum-soft);border-color:var(--plum-text);color:var(--plum-text);box-shadow:2px 2px var(--plum-text)}
+.level-options input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+#levelHint{font-size:.95rem;color:var(--muted);line-height:1.35;margin:10px 0 0}
+@media(max-width:480px){.colors button{padding:4px 3px}.colors{gap:4px}.level-options span{font-size:.95rem}.controls .level{margin-bottom:11px}#levelHint{font-size:.88rem}}

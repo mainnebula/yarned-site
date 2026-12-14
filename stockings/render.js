@@ -1,4 +1,4 @@
-import {height,foot,footColor} from './chart.js?v=keepsake1';
+import {height,foot,footColor} from './chart.js?v=level2';
 
 function surface(w,h) {
   const dst=document.createElement('canvas');

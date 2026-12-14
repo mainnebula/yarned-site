@@ -15,7 +15,7 @@ async function light(){
   return ctx.getImageData(0,0,W,H).data;
 }
 async function indices(){
-  const response=await fetch(new URL('./wool.map.gz',import.meta.url));
+  const response=await fetch(new URL('./wool.map.gz?v=level2',import.meta.url));
   if(!response.ok)throw Error('No stitch map');
   const data=await response.arrayBuffer();
   const bytes=data.byteLength===W*H*4?data:await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();

@@ -30,7 +30,8 @@ export const palettes = [
   {name: 'Midnight', yarns: ['Midnight', 'Ice', 'Juniper', 'Honey'], colors: ['#213662','#f4f6ff','#23817e','#ffbe57']},
   {name: 'Sugarplum', yarns: ['Mulberry', 'Blush', 'Grape', 'Honey'], colors: ['#8f3867','#ffebeb','#4d235f','#ffc652']},
   {name: 'Gingerbread', yarns: ['Cinnamon', 'Oatmeal', 'Pine', 'Apricot'], colors: ['#974322','#fff0d6','#185144','#ffc47d']},
-  {name:'Hollyberry', yarns:['Sage','Berry','Pine','Gold'], colors:['#b5bf98','#bd1032','#154d37','#f8b72f']}
+  {name:'Hollyberry', yarns:['Sage','Berry','Pine','Gold'], colors:['#b5bf98','#bd1032','#154d37','#f8b72f']},
+  {name:'White & Red', yarns:['White','Red'], colors:['#fffdf9','#c4102e']}
 ];
 
 // Each integer encodes one row of a hand-drawn block letter.
@@ -129,4 +130,22 @@ export function panel(input,motif) {
   for(const x of [2,6,28,32]) for(const y of [19,27]) g[y][x]=1;
   motif.forEach((row,y)=>row.forEach((id,x)=>{g[14+y][8+x]=id;}));
   return g;
+}
+
+// Two-color charts retain a crisp silhouette, using white for facial
+// details and tree ornaments. Map the original panel only once.
+export function designPanel(word,motif,palette){
+  const g=panel(word,motifs[motif]);
+  if(palette.colors.length===2){
+    for(let y=14;y<33;y++)for(let x=8;x<27;x++){
+      const id=g[y][x];
+      if(id===2)g[y][x]=motif==='Tree'?1:0;
+      if(id===3)g[y][x]=motif==='Snowflake'||(motif==='Tree'&&(y<17||y>30))?1:0;
+    }
+  }
+  return g;
+}
+// Crochet first, embroider later. The preview grid retains the lettering.
+export function workPanel(grid,level){
+  return level==='Beginner'?panel('',motifs.Plain):grid;
 }

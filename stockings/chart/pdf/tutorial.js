@@ -1,9 +1,9 @@
 import './jspdf.umd.min.js';
 import {heading,body,bold} from './type.js';
-import {rows,footRows,usedColors,darkYarn} from '../graph.js?v=keepsake1';
-import {foot,footColor} from '../../chart.js?v=keepsake1';
-import {stocking} from '../../render.js?v=keepsake1';
-import {wool} from '../../wool.js';
+import {rows,footRows,usedColors,darkYarn} from '../graph.js?v=level2';
+import {foot,footColor,workPanel} from '../../chart.js?v=level2';
+import {stocking} from '../../render.js?v=level2';
+import {wool} from '../../wool.js?v=level2';
 
 const ink='#2A2310', plum='#73329D', muted='#645B4E', sand='#EBE1D4', cream='#FFFAF0';
 const lilac='#F1EAFF', honey='#FFCA32', butter='#FFF2C7', pink='#FFE3EE', white='#FFFFFF';
@@ -22,9 +22,10 @@ const written=runs=>{
   }
   return compact.join('  ');
 };
-export async function patternPDF({word,motif,palette,grid,left=false}) {
+export async function patternPDF({word,motif,palette,grid,left=false,level='Intermediate'}) {
   const hand=left?'Left-handed':'Right-handed', requested=word||'Blank cuff';
-  const panel=rows(grid,left), feet=footRows(), ids=usedColors(grid);
+  const beginner=level==='Beginner', crochet=workPanel(grid,level);
+  const panel=rows(crochet,left), feet=footRows(), ids=usedColors(grid);
   const footGrid=foot.map(([l,r],i)=>Array.from({length:r+1-l},(_,k)=>footColor(l+k,i)));
   if(panel.length!==37||feet.length!==57||grid.some(row=>row.length!==35))throw Error('Unexpected chart size');
   const image=document.createElement('canvas');
@@ -42,7 +43,7 @@ export async function patternPDF({word,motif,palette,grid,left=false}) {
   for(const [name,data] of Object.entries({heading,body,bold})){
     d.addFileToVFS(name+'.ttf',data);d.addFont(name+'.ttf',name,'normal');
   }
-  d.setProperties({title:[requested,motif,palette.name,'The Keepsake Stocking',hand].join(' · '),author:'Yarned',subject:'US crochet pattern · Test edition'});
+  d.setProperties({title:[requested,motif,palette.name,level,'The Keepsake Stocking',hand].join(' · '),author:'Yarned',subject:'US crochet pattern · Test edition'});
   const font=(face,size)=>{d.setFont(face,'normal');d.setFontSize(size);};
   function text(str,x,y,size=12,face='body',color=ink,align='left',width=0){
     str=String(str);font(face,size);
@@ -134,7 +135,7 @@ export async function patternPDF({word,motif,palette,grid,left=false}) {
     });
   }
   // 1. The same artwork, color indices and normalized word as the reader.
-  page(1,'CHRISTMAS COLLECTION     /     US CROCHET');
+  page(1,level.toUpperCase()+'     /     US CROCHET');
   d.addImage(image.toDataURL('image/jpeg',.94),'JPEG',280,90,290,362.5);
   label('INSPIRED BY 1917',42,114);
   text('The Keepsake',40,166,45,'heading',ink,'left',226);
@@ -142,18 +143,18 @@ export async function patternPDF({word,motif,palette,grid,left=false}) {
   text(requested,42,264,25,'heading',ink,'left',224);
   text(motif+'   /   '+palette.name,42,289,13.5,'bold',plum);
   para('A sock in the 1917 Khaki Knitting Book inspired the shape. Crochet this modern version in two flat pieces, then sew them together.',42,329,210,12.7,17.5);
-  text(hand+'   /   Intermediate',42,446,11.2,'bold',muted);
+  text(hand+'   /   '+level,42,446,11.2,'bold',muted);
   // The plain motif drops the stripe from both panels.
   // and the hanging strip is two rows of 20. Omit chains, seams and slips.
   const plain=motif==='Plain';
   const counts=[35*(plain?26:25),35*(plain?11:12)+40,0,0];
-  for(const id of grid.flat())counts[id]++;
+  for(const id of crochet.flat())counts[id]++;
   for(const id of footGrid.flat())counts[id]+=2;
   label('YARN KEY    /    STITCHES FOR BOTH SIDES AND LOOP',42,481);
   key(42,505);
   ids.forEach((id,i)=>text(counts[id].toLocaleString('en-US')+' stitches',62+i*Math.min(520/ids.length,140),523,10.25,'body',muted));
   line(42,544,570,544);
-  for(const [i,t] of ['Materials & first stitches','Name & motif','Lower leg, heel & toe','Back, seam & hanging loop'].entries()){
+  for(const [i,t] of ['Materials & first stitches',beginner?'Plain panel & cuff':'Name & motif','Lower leg, heel & toe','Back, seam & hanging loop'].entries()){
     const x=42+(i%2)*269,y=578+Math.floor(i/2)*34;
     text(['02','03–04','05–07','08'][i],x,y,11.8,'bold',plum);
     text(t,x+49,y,12.2,'bold');
@@ -178,11 +179,13 @@ export async function patternPDF({word,motif,palette,grid,left=false}) {
   step(2,'Make a swatch',42,419);
   para('Chain 23. Starting in the second chain, work 22 sc across. Chain 1 and turn for each new row. Make 24 rows total. Count the center 4 inches. More than 16 sc? Try a larger hook. Fewer? Try a smaller one.',42,442,527,12.4,16.6);
   para('To estimate yarn per color, multiply the length used for 10 sc by its page 1 count divided by 10. Add extra for color changes, seams, chains and tails.',42,500,524,11.25,14.3,'bold',plum);
-  step(3,'Start at the line between the two charts',42,550);
+  step(3,beginner?'Make the starting chain':'Start at the line between the two charts',42,550);
   para('With A ('+palette.yarns[0]+'), chain 36 loosely. For row 1, work 1 single crochet in the back bump of the second chain from the hook and each remaining chain (35). Save the free loops underneath for F1. Mark the '+(left?'first':'last')+' stitch as the toe side. The face toward you is the front.',42,573,525,12.4,16.6);
   box(42,645,528,79,lilac,10);
   label('HOW TO SINGLE CROCHET  /  SC',57,667);
   para('Insert the hook, yarn over and pull up a loop. Yarn over again and pull through both loops. After row 1, use both top loops of each stitch. The turning chain never counts.',57,688,496,12,15.8);
+  function band(y,h){box(42,y,528,h,plum,4);}
+  if(!beginner){
   // 3. Vector symbols remain visible in black and white.
   page(3,'FRONT PANEL     /     CHART',plain?'The plain panel and cuff':word?'The name and motif':'The motif and blank cuff');
   para('Row 1 is already done. Read up from the bottom '+(left?'left':'right')+'. Start each row at its number. One square is one sc. Use this chart or the written rows on page 4.',42,132,525,12.2,16);
@@ -193,7 +196,7 @@ export async function patternPDF({word,motif,palette,grid,left=false}) {
   page(4,'FRONT PANEL     /     WRITTEN ROWS','One row at a time');
   para('Work each list in order. For example, 3A means 3 sc in '+palette.yarns[0]+'. The arrow shows your path on the chart. Change color on the last pull-through of the previous stitch.',42,131,526,12.15,16);
   key(42,173);
-  function band(y,h){box(42,y,528,h,plum,4);}
+
   const cols=[51,85,123];
   band(190,20);
   ['ROW','GO','WORK IN THIS ORDER     /     35 STITCHES'].forEach((t,i)=>text(t,cols[i],204,9.4,'bold',white));
@@ -205,6 +208,58 @@ export async function patternPDF({word,motif,palette,grid,left=false}) {
     text(written(r.runs),123,y+9.65,10.25,'bold',ink,'left',437);
   });
   para('Carry short color changes under your stitches. Use separate small balls for distant areas and twist the strands at each join. After row 37, fasten off and weave in the tails on the inside.',42,703,527,11.65,15);
+  }else{
+    page(3,'BEGINNER     /     FRONT PANEL','Two colors, one stitch');
+    para('No chart is needed for the crochet. You have already made row 1 on page 2. Finish the front first, then use page 8 to make a matching back.',42,137,524);
+    key(43,187);
+    step(1,'Rows 2–26   /   '+palette.yarns[0],42,234);
+    para('Chain 1 and turn. Make a single crochet in the first stitch, then in every stitch across. Count 35. Put a marker in the first stitch of each row so you can find it on the way back. Move that marker as you work.',42,260,525);
+    step(2,'Change to '+palette.yarns[1],42,344);
+    para('Pause with two loops on the hook in the last stitch of row 26. Leave a 6-inch tail of B. Pull B through both loops. Cut A with another 6-inch tail. Weave the tails into the inside of the fabric with a yarn needle.',42,370,525);
+    step(3,'Rows 27–37   /   The cuff',42,451);
+    para('In B, chain 1 and turn. Work 35 single crochets. Repeat for 11 cuff rows in all. After row 37 cut the yarn, pull the end through the loop and weave it in. Leave the cuff upright.',42,478,526);
+    box(42,544,528,173,cream,10);
+    label('CHECK OFF EACH FINISHED ROW',57,568);
+    for(let i=0;i<37;i++){
+      const x=60+(i%13)*38,y=587+Math.floor(i/13)*35;
+      d.setLineWidth(.65);d.setDrawColor(ink);d.rect(x,y,10,10);
+      text(i+1,x+13,y+9,10.2,'bold',i<26?ink:plum);
+    }
+    text('Rows 1–26 use A. The last 11 rows use B. Keep the toe marker on row 1.',57,698,11.45,'bold',plum);
+    page(4,'BEGINNER     /     FINISH THE CUFF',word?'Stitch the name on':'Your plain cuff');
+    para(word?'Lay the front face up, cuff at the top. Use extra A and a yarn needle. The letters go on after crocheting, so you can skip them if you prefer a plain cuff.':'Keep all 11 cuff rows in B. There is no lettering to add. Lay your panel face up with the cuff at the top, then check each edge before you start the foot.',42,137,525);
+    const cw=14.4,ox=54,oy=205;
+    for(let j=0;j<11;j++){
+      text(37-j,47,oy+j*cw+10.5,9,'bold',plum,'right');
+      grid[j].forEach((id,k)=>{
+        const x=ox+k*cw,y=oy+j*cw;
+        box(x,y,cw,cw,palette.colors[1]);
+        if(id===0){line(x+2,y+2,x+cw-2,y+cw-2,palette.colors[0],1.9);line(x+2,y+cw-2,x+cw-2,y+2,palette.colors[0],1.9);}
+      });
+    }
+    for(let k=0;k<=35;k++){
+      const x=ox+k*cw;
+      line(x,oy,x,oy+11*cw,'#A68A87',k%5===0?.9:.27);
+      if(k&&k%5===0)text(k,x-cw/2,oy-6,9,'bold',plum,'center');
+    }
+    for(let j=0;j<=11;j++)line(ox,oy+j*cw,ox+35*cw,oy+j*cw,'#A68A87',.36);
+    para(word?'Each X covers one crochet stitch. Count from the left as shown, whichever hand you use. The top line is row 37. Keep the letters upright.':'Each square is one sc in B. Count 35 stitches across and 11 rows down. The top line is row 37. Both panels have this same plain cuff.',42,392,523,12,16);
+    if(word){
+      step(1,'Place the first letter',42,461);
+      para('Find the first X in the top row that has letters. Count the empty stitches before it. Bring the needle up from behind at the lower left of that stitch. Leave a tail on the inside.',42,485,523);
+      step(2,'Make a cross stitch',42,560);
+      para('Take the needle down at the upper right. Come up at the lower right and go down at the upper left. Keep the yarn loose enough that the cuff stays flat. Repeat for every X.',42,585,523);
+      step(3,'Finish the name',42,662);
+      para('Weave the ends into the inside of the cuff. Use a fresh length for a distant letter. You can use the same technique to add a name later.',42,688,523,12.2);
+    }else{
+      step(1,'Check the width',42,463);
+      para('The two long edges should be straight. An extra stitch at a turn can make the cuff flare. Count the last row again before fastening off.',42,487,525);
+      step(2,'Mark the starting chain',42,564);
+      para('With the cuff upright, the toe marker belongs at the bottom left of the panel. Place a second marker at the opposite end to mark the heel.',42,590,523);
+      step(3,'Get ready for the foot',42,663);
+      para('Turn the panel upside down. Page 5 shows where to join A and start F1. You can use the written directions on pages 6 and 7 for the remaining rows.',42,688,525,12.1);
+    }
+  }
   // 5. The chart keeps the stocking upright, even when the maker rotates it.
   page(5,'LOWER LEG & FOOT     /     CHART','From the ankle to the toe');
   para('Rotate the panel so the cuff hangs down. Keep the '+(left?'back':'front')+' facing you. At the marked toe corner, join A with a slip stitch in the unused loops under row 1. Chain 1. Work 1 sc in that same chain and each of the next 34 chains. That completes F1.',42,132,528,12.1,16);
@@ -215,7 +270,7 @@ export async function patternPDF({word,motif,palette,grid,left=false}) {
     dot(x,647,6.5,palette.colors[id],ink);
     text(capitals[id]+'   '+palette.yarns[id],x+15,651,11.5,'bold');
   }
-  para('The picture stays upright. Odd F rows run from toe to heel. Even F rows come back toward the toe. Blank space outside the shape has no stitches. Page 6 explains the edges and page 7 gives the counts.',42,682,526,12.1,16);
+  para(beginner?'You can skip this chart. After F1, read page 6 and follow the written rows on page 7. Each number is a stitch count. A and B are your yarn colors.':'The picture stays upright. Odd F rows run from toe to heel. Even F rows come back toward the toe. Blank space outside the shape has no stitches. Page 6 explains the edges and page 7 gives the counts.',42,682,526,12.1,16);
   // 6. Explicit turning convention and foundation stitch steps.
   page(6,'LOWER LEG & FOOT     /     TECHNIQUES','How to shape the foot');
   para('Read the whole line on page 7 before turning. The color counts include all added stitches. Use the first color in the new row for its turning chain.',42,132,525,12.4,16);

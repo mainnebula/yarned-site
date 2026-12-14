@@ -1,12 +1,14 @@
-import {panel,motifs,palettes,lettering} from './chart.js?v=keepsake1';
-import {stocking} from './render.js?v=keepsake1';
-import {wool} from './wool.js';
+import {designPanel,motifs,palettes,lettering} from './chart.js?v=level2';
+import {stocking} from './render.js?v=level2';
+import {wool} from './wool.js?v=level2';
 import {delivery} from './delivery.js';
 
 const el = id => document.getElementById(id);
 const nameField=el('name');
 let preview=stocking;
 let motif='Tree', palette=palettes.at(-1);
+const level=()=>document.querySelector('input[name="level"]:checked').value;
+const selectedMotif=()=>level()==='Beginner'?'Plain':motif;
 const visited=new Set();
 function eventOnce(event) {
   if(visited.has(event)) return;
@@ -50,16 +52,23 @@ for(const p of [palettes.at(-1),...palettes.slice(0,-1)]) {
   const b=option(el('colors'),p.name,()=>{palette=p;});
   const stripe=document.createElement('span');
   stripe.className='swatch';
-  stripe.style.background='linear-gradient(115deg,'+p.colors[0]+' 45%,'+p.colors[1]+' 45% 69%,'+p.colors[2]+' 69%)';
+  stripe.style.background='linear-gradient(115deg,'+p.colors[0]+' 45%,'+p.colors[1]+' 45%'+(p.colors[2]?' 69%,'+p.colors[2]+' 69%':'')+')';
   b.append(stripe);
 }
 function render(){
   const word=lettering(nameField.value);
   el('nameNote').textContent=word!==nameField.value.toUpperCase().trim()?
     'Block letters use A–Z, spaces, hyphens and apostrophes. '+(word?'The chart reads '+word+'.':'The name band is blank.'):'';
-  const design=panel(word,motifs[motif]);
+  const basic=level()==='Beginner';
+  el('motifSet').hidden=basic;
+  el('levelHint').textContent=basic?'Crochet plain panels in two colors. Stitch the name on afterward or leave the cuff blank.':'Crochet the name and motif as you go, following your color chart or written rows.';
+  for(const [i,b] of [...el('colors').children].entries()){
+    const p=[palettes.at(-1),...palettes.slice(0,-1)][i];
+    b.firstChild.style.background='linear-gradient(115deg,'+p.colors[0]+' 45%,'+p.colors[1]+' 45%'+(!basic&&p.colors[2]?' 69%,'+p.colors[2]+' 69%':'')+')';
+  }
+  const design=designPanel(word,selectedMotif(),palette);
   el('colorName').textContent=palette.name;
-  el('sock').setAttribute('aria-label',palette.name+' stocking, '+motif.toLowerCase()+(word?', '+word:''));
+  el('sock').setAttribute('aria-label',palette.name+' stocking, '+selectedMotif().toLowerCase()+(word?', '+word:''));
   preview(el('sock'),design,palette.colors);
 }
 
@@ -67,6 +76,7 @@ const form=el('join'),status=form.querySelector('.status'),submit=form.querySele
 const updates=el('updates'),tester=el('tester'),emailField=el('email');
 function say(msg,kind=''){ status.textContent=msg;status.className='status '+kind; }
 nameField.addEventListener('input',()=>{if(status.classList.contains('ok')) say('');render();eventOnce('customize');});
+for(const input of document.querySelectorAll('[name=level]'))input.onchange=()=>{say('');render();eventOnce('customize');};
 nameField.addEventListener('focus',()=>nameField.select());
 updates.onchange=()=>{
   el('offer').hidden=!updates.checked;
@@ -90,7 +100,7 @@ form.addEventListener('submit',async e=>{
   if(!emailField.validity.valid||!/^\S+@[^\s@]+\.[^\s@]+$/.test(email)){
     say('Please enter a complete email address.','err');emailField.focus();return;
   }
-  const payload={email,word:lettering(nameField.value),motif,color:palettes.indexOf(palette),
+  const payload={email,word:lettering(nameField.value),level:level(),motif:selectedMotif(),color:palettes.indexOf(palette),
     updates:updates.checked,tester:updates.checked&&tester.checked,company:''};
   if(nameField.value.trim()&&!payload.word){
     say('Use A–Z for your name, or clear it for a blank band.','err');nameField.focus();return;

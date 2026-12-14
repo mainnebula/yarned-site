@@ -1,15 +1,18 @@
+import {workPanel} from '../chart.js?v=level2';
 import {delivery} from '../delivery.js';
-import {graph,rows,footRows,usedColors} from './graph.js?v=keepsake1';
+import {graph,rows,footRows,usedColors} from './graph.js?v=level2';
 const el=id=>document.getElementById(id);
 
-function show({word,motif,palette,grid}){
+function show({word,motif,palette,grid,level='Intermediate'}){
   if(!Array.isArray(grid)||grid.length!==37||grid.some(row=>row?.length!==35)) throw Error();
+  const beginner=level==='Beginner',crochet=workPanel(grid,level);
+  el('levelLabel').textContent=level+' · 94 rows · US single crochet';
   const hand=()=>document.querySelector('[name=hand]:checked').value==='left';
   function render(){
     const left=hand();
-    el('rowtitle').textContent=word?word+' · '+motif:motif+' stocking';
-    graph(el('workGrid'),grid,palette,left,true,word);
-    el('instructions').textContent='Start at the bottom '+(left?'left':'right')+' of the name and motif panel, at row 1, with the front facing you. Each square is one US single crochet. Start each row at its number and turn at the end. Keep turning chains outside the 35 stitches.';
+    el('rowtitle').textContent=beginner?(word?word+' · Keepsake':'Keepsake Stocking'):word?word+' · '+motif:motif+' stocking';
+    graph(el('workGrid'),crochet,palette,left,true,word,beginner);
+    el('instructions').textContent=beginner?'Start with the PDF. Work 26 rows in A and 11 rows in B. '+(word?'Add '+word+' afterward using page 4. The chart here shows the plain crochet underneath.':'Leave the cuff plain. No chart reading is needed.'):'Start at the bottom '+(left?'left':'right')+' of the name and motif panel, at row 1, with the front facing you. Each square is one US single crochet. Start each row at its number and turn at the end. Keep turning chains outside the 35 stitches.';
     el('footStart').textContent='Turn the finished panel upside down and join the main color at the corner under the left edge of the chart, with the '+(left?'back':'front')+' of the panel facing you. Work row F1 into the other side of the starting chain.';
     el('key').replaceChildren(...usedColors(grid).map(i=>{
       const item=document.createElement('span'),dot=document.createElement('i');
@@ -27,7 +30,7 @@ function show({word,motif,palette,grid}){
       if(note){const small=document.createElement('small');small.textContent=note;line.append(small);}
       return line;
     };
-    el('lines').replaceChildren(...rows(grid,left).map(row=>written(row,'Row '+row.number)));
+    el('lines').replaceChildren(...rows(crochet,left).map(row=>written(row,'Row '+row.number)));
     el('footLines').replaceChildren(...footRows().map(row=>written(row,'Row F'+row.number,
       row.stitches+' stitches'+(row.shaping.length?'. To shape: '+row.shaping.join(', and ')+'.':''))));
   }
@@ -39,12 +42,12 @@ function show({word,motif,palette,grid}){
     pdf.disabled=true;
     state.textContent='Preparing your eight-page guide…';
     try {
-      const {patternPDF}=await import('./pdf/tutorial.js');
-      const file=await patternPDF({word,motif,palette,grid,left});
+      const {patternPDF}=await import('./pdf/tutorial.js?v=level2');
+      const file=await patternPDF({word,motif,palette,grid,left,level});
       const a=document.createElement('a');
       const url=URL.createObjectURL(file);
       a.href=url;
-      a.download=['yarned',word,motif,palette.name,left?'left':'right'].filter(Boolean)
+      a.download=['yarned',word,beginner?level:motif,palette.name,left?'left':'right'].filter(Boolean)
         .join('-').toLowerCase().replace(/[^a-z0-9-]+/g,'-')+'.pdf';
       document.body.append(a);a.click();a.remove();
       setTimeout(()=>URL.revokeObjectURL(url),60000);

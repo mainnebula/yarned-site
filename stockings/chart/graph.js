@@ -1,4 +1,4 @@
-import {width,height,foot,footColor} from '../chart.js?v=keepsake1';
+import {width,height,foot,footColor} from '../chart.js?v=level2';
 
 // Work the panel up from the starting chain, turning after every row. Keep
 // the chart face stationary and reverse the color order on alternate passes.
@@ -45,7 +45,7 @@ const ink='#2a2310';
 export function usedColors(g) {
   return [...new Set([...g.flat(),0,1])].sort();
 }
-export function graph(canvas,grid,palette,left=false,download=false,name='') {
+export function graph(canvas,grid,palette,left=false,download=false,name='',beginner=false) {
   const c=canvas.getContext('2d');
   const size=40, edge=110, top=download?182:46;
   const first=Math.min(...foot.map(r=>r[0])), last=Math.max(width-1,...foot.map(r=>r[1]));
@@ -58,7 +58,7 @@ export function graph(canvas,grid,palette,left=false,download=false,name='') {
     c.textAlign=align;c.textBaseline='middle';c.fillText(str,x,y);
   }
   if(download) {
-    text('Yarned   /   '+(name?name+'   /   ':'')+'The Keepsake Stocking',edge,70,48,'left');
+    text('Yarned   /   '+(name?name+'   /   ':'')+'The Keepsake Stocking'+(beginner?'   /   Beginner':''),edge,70,48,'left');
     text('35 stitches wide at the top   •   US single crochet   •   '+(left?'Left':'Right')+'-handed   •   Worked flat',edge,126,32,'left');
   }
   // Every row of the stocking as [first column, cells], top to bottom.
@@ -99,7 +99,7 @@ export function graph(canvas,grid,palette,left=false,download=false,name='') {
   });
   if(download) {
     const x=px(0)-105;
-    text('Rows 1 to '+height+': name and motif  ↑',x,py(height)-70,30,'right');
+    text(beginner?'Rows 1–37   Plain panel  ↑':'Rows 1 to '+height+': name and motif  ↑',x,py(height)-70,30,'right');
     text('Starting chain',x,py(height),30,'right','#7a3aa8');
     text('F1–F'+foot.length+'   Lower leg and foot  ↓',x,py(height)+70,30,'right','#7a3aa8');
   }
@@ -113,6 +113,6 @@ export function graph(canvas,grid,palette,left=false,download=false,name='') {
   text('One square = 1 sc. Start each row at the side where its number is printed. Turn after each row.',edge,base+142,33,'left');
   text('Rows 1 to '+height+' work up from the starting chain. Turning chains are outside the chart. Swatch to check size.',edge,base+192,33,'left');
   text('Rows F1 to F'+foot.length+' work down from the other side of the starting chain for the lower leg and foot.',edge,base+242,33,'left');
-  text('Draft pattern, not yet test crocheted. See your PDF for the back, seams and hanging loop.',edge,base+292,33,'left');
+  text(beginner&&name?'Embroider the name after crocheting. See page 4 of the beginner PDF. Draft, not yet test crocheted.':'Draft pattern, not yet test crocheted. See your PDF for the back, seams and hanging loop.',edge,base+292,33,'left');
   text('getyarned.com/stockings/',edge,base+348,31,'left','#7a3aa8');
 }

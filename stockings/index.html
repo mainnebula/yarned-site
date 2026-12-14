@@ -10,19 +10,19 @@
 <meta property="og:url" content="https://getyarned.com/stockings/">
 <meta property="og:title" content="The Keepsake Stocking · Made for their name">
 <meta property="og:description" content="Design your own crochet stocking and get the free colorwork chart by email. No app needed.">
-<meta property="og:image" content="https://getyarned.com/stockings/share.png?v=keepsake1">
+<meta property="og:image" content="https://getyarned.com/stockings/share.png?v=level2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A sage and red crochet stocking with HOLLY and a Christmas tree">
+<meta property="og:image:alt" content="A white and red crochet stocking with HOLLY on the cuff">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fffbf2">
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=20261213b">
-<link rel="stylesheet" href="./stockings.css?v=keepsake1">
+<link rel="stylesheet" href="./stockings.css?v=level2">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="6751c84b-943f-4e46-bd33-19cda2b29039" data-domains="getyarned.com"></script>
-<script type="module" src="./studio.js?v=keepsake1"></script>
+<script type="module" src="./studio.js?v=level2"></script>
 </head>
 <body>
 <a href="#name" class="skip">Skip to the designer</a>
@@ -63,10 +63,17 @@
     </figure>
     <section class="controls" aria-label="Design your stocking">
       <noscript>Turn on JavaScript to design a stocking and request your chart.</noscript>
+      <fieldset class="level"><legend>Choose your pattern</legend>
+        <div class="level-options">
+          <label><input type="radio" name="level" value="Beginner" checked><span>Beginner</span></label>
+          <label><input type="radio" name="level" value="Intermediate"><span>Intermediate</span></label>
+        </div>
+        <p id="levelHint" aria-live="polite">Crochet plain panels in two colors. Stitch the name on afterward or leave the cuff blank.</p>
+      </fieldset>
       <div class="label"><label for="name">Name or word</label><span id="hint">Up to 8 letters</span></div>
       <input id="name" maxlength="8" value="Holly" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="hint nameNote" placeholder="Add a name">
       <p id="nameNote" role="status"></p>
-      <fieldset><legend>Motif</legend><div class="motifs" id="motifs"></div></fieldset>
+      <fieldset id="motifSet" hidden><legend>Motif</legend><div class="motifs" id="motifs"></div></fieldset>
       <fieldset><legend>Yarn colors <span id="colorName"></span></legend><div class="colors" id="colors"></div></fieldset>
       <form class="signup" id="join" novalidate method="post" action="/stockings/">
         <label for="email">Email address</label>
@@ -84,11 +91,11 @@
   </div>
   <section class="invite" aria-labelledby="included">
     <h2 id="included">What’s in the email?</h2>
-    <p>Your private link opens a printable chart, a yarn key and 94 written rows for either hand. The PDF walks you through both panels, the heel, toe and hanging loop. It’s an intermediate draft that hasn’t been test crocheted yet.</p>
+    <p>Your private link opens a printable chart, a yarn key and 94 written rows for either hand. The PDF walks you through both panels, the heel, toe and hanging loop. Both versions are drafts and haven’t been test crocheted yet.</p>
   </section>
   <details class="delivery-note">
     <summary>Why 1917?</summary>
-    <p>We took inspiration from the heel and toe of a knitted sock in the <a href="https://www.gutenberg.org/files/76611/76611-h/76611-h.htm" rel="noreferrer">1917 Khaki Knitting Book</a>. For this Christmas stocking, Yarned designed two flat crochet panels and a cuff you can personalize. Choose Plain and clear the name for the simplest version.</p>
+    <p>We took inspiration from the heel and toe of a knitted sock in the <a href="https://www.gutenberg.org/files/76611/76611-h/76611-h.htm" rel="noreferrer">1917 Khaki Knitting Book</a>. For this Christmas stocking, Yarned designed two flat crochet panels and a cuff you can personalize. Choose Beginner and clear the name for the simplest version.</p>
   </details>
   <details class="delivery-note">
     <summary>What happens to my design and email?</summary>
