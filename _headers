@@ -1,0 +1,9 @@
+# Response headers for Cloudflare Pages (GitHub Pages ignores this file).
+# CSP starts in Report-Only mode; switch the name to Content-Security-Policy
+# after a week with no breakage reports.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' https://cloud.umami.is https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://cloud.umami.is https://api-gateway.umami.dev https://app.loops.so https://yarned-stocking-charts.robert-1c0.workers.dev; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://app.loops.so
