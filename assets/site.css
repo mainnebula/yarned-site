@@ -216,3 +216,6 @@ h1 em { font-style: normal; color: var(--plum); }
   .faq details { border: 1px solid #000; }
   .hook-chart tr { break-inside: avoid; }
 }
+.post .table-scroll table { margin: 0; }
+.post .table-scroll th, .post .table-scroll td { padding: 9px 12px; }
+.post .table-scroll thead th { background: var(--plum-soft); border-bottom: 2px solid var(--ink); }
