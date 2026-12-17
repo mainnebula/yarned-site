@@ -22,7 +22,7 @@
 <main class="wrap">
 <article class="article">
 <h1>Privacy Policy</h1>
-<p class="meta">Yarned · Effective December 10, 2026</p>
+<p class="meta">Yarned · Effective December 17, 2026</p>
 
 <p>Yarned is an iPhone app that turns a photo of your pet into a crochet color guide. It is made by Clockstoppers LLC ("we", "us"). This policy explains what the app collects, who helps us run it, and the choices you have. The short version: your projects stay on your phone, we don't keep your pet photos, we don't show ads, and we don't track you or sell or share your personal information.</p>
 
@@ -32,8 +32,7 @@
 <h2>Pet photos you match</h2>
 <p>When you ask Yarned to match a pet photo, the app shrinks the photo and sends it over an encrypted connection to our photo service, which runs on Cloudflare. The service asks an AI vision model to describe your pet's coat colors and sends the colors back to the app.</p>
 <ul>
-  <li><strong>Google Gemini API</strong> reads the photo first. We use Google's paid API service, under which Google does not use your photo or its answer to train or improve its models. Google keeps a record of requests for a limited time only to detect abuse and meet legal obligations.</li>
-  <li><strong>OpenAI API</strong> is a backup used only when Gemini is unavailable. OpenAI does not train its models on data sent through its API by default, and may keep it for up to 30 days to detect abuse, then deletes it.</li>
+  <li><strong>OpenAI</strong> reads the photo through its API, only to match the coat colors. It does not write the crochet pattern. OpenAI does not use your photo or its answer to train its models. It may keep them for up to 30 days to check for abuse, or longer if the law requires it. It also scans images for child sexual abuse material, and may keep and review an image its scan flags.</li>
   <li><strong>We don't store the photo.</strong> Our service keeps a short log entry for each match: a one-way fingerprint of the photo (it cannot be turned back into the picture), which model answered, how long it took and whether it worked. We use this to keep the service working and to spot problems.</li>
 </ul>
 <p>Please only send photos of your pets. Don't send photos of people or anything you'd consider sensitive.</p>
@@ -46,7 +45,7 @@
 <p>You can manage or cancel a subscription at any time in iOS Settings → your name → Subscriptions, or from Yarned's Settings → Manage subscription.</p>
 
 <h2>Shopping links</h2>
-<p>The yarn shopping list links to Amazon. As an Amazon Associate, Clockstoppers LLC earns from qualifying purchases. Tapping a link opens Amazon, and Amazon's own privacy notice applies there. We don't send Amazon any personal information from the app.</p>
+<p>The yarn shopping list links to Amazon and Hobbii. As an Amazon Associate, Clockstoppers LLC earns from qualifying purchases. Tapping a link opens the store, and the store's own privacy notice applies there. We don't send either store any personal information from the app.</p>
 
 <h2>Email</h2>
 <p>If you give us your email address, for example to hear when a new pattern is ready, or by writing to us, we use it only for that purpose. Product emails are sent through <strong>Loops</strong>. Every email has an unsubscribe link.</p>
@@ -66,8 +65,7 @@
 <table>
   <tr><th>Provider</th><th>What it does</th><th>What it receives</th></tr>
   <tr><td>Cloudflare</td><td>Hosts the photo service</td><td>Photo in transit, IP address, request logs</td></tr>
-  <tr><td>Google (Gemini API)</td><td>Reads pet coat colors</td><td>The resized photo</td></tr>
-  <tr><td>OpenAI (API)</td><td>Backup for Gemini</td><td>The resized photo, only when used</td></tr>
+  <tr><td>OpenAI (API)</td><td>Reads pet coat colors</td><td>The resized photo</td></tr>
   <tr><td>RevenueCat</td><td>Checks purchases</td><td>Receipt, anonymous user ID, device details</td></tr>
   <tr><td>Apple</td><td>App Store and payments</td><td>Covered by Apple's privacy policy</td></tr>
   <tr><td>Loops</td><td>Sends email</td><td>Your email address, only if you give it</td></tr>
@@ -90,6 +88,7 @@
 
 <h2>Children</h2>
 <p>Yarned is made for adult crafters and is not directed to children. We don't knowingly collect personal information from children under 13. If you think a child has sent us information, email us and we'll delete it.</p>
+<p>If you are under 18, ask a parent or guardian for permission before you match a photo.</p>
 
 <h2>Changes</h2>
 <p>If we change this policy, we'll update the date at the top, and for important changes we'll tell you in the app.</p>
