@@ -216,3 +216,8 @@ h1 em { font-style: normal; color: var(--plum); }
   .faq details { border: 1px solid #000; }
   .hook-chart tr { break-inside: avoid; }
 }
+
+/* Dec 17 SEO pass: WebP <picture> wrappers, one-line definition under the hero headline */
+picture { display: contents; }
+.hero-v3 .hero-def { text-align: center; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.1rem); max-width: 46ch; margin: -6px auto 18px; }
+.cta .fine { font-size: .88rem; color: var(--muted); margin: 0 0 14px; }

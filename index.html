@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yarned · Turn your dog into a crochet plush pattern</title>
-<meta name="description" content="Yarned is an iPhone app that turns a photo of your dog into a crochet loaf plush pattern, with the yarn colors matched for you. Join the waitlist for launch day.">
+<meta name="description" content="Yarned is an iPhone app that turns a photo of your dog or cat into a crochet loaf plush pattern, with yarn colors matched to your photo and a row counter.">
 <link rel="canonical" href="https://getyarned.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://getyarned.com/">
@@ -20,13 +20,20 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=20261217">
+<link rel="stylesheet" href="/assets/site.css?v=20261217b">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="6751c84b-943f-4e46-bd33-19cda2b29039" data-domains="getyarned.com"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://getyarned.com/#org","name":"Yarned","legalName":"Clockstoppers LLC","url":"https://getyarned.com/","logo":{"@type":"ImageObject","url":"https://getyarned.com/apple-touch-icon.png","width":180,"height":180},"email":"support@yarned.app","sameAs":["https://www.instagram.com/yarned.app/","https://www.youtube.com/@getyarned"]},
+{"@type":"WebSite","@id":"https://getyarned.com/#website","name":"Yarned","url":"https://getyarned.com/","publisher":{"@id":"https://getyarned.com/#org"}},
+{"@type":"SoftwareApplication","name":"Yarned","operatingSystem":"iOS","applicationCategory":"LifestyleApplication","description":"Yarned is an iPhone app that turns a photo of your dog or cat into a crochet loaf plush pattern, with yarn colors matched to your photo.","publisher":{"@id":"https://getyarned.com/#org"}}
+]}
+</script>
 </head>
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/apple-touch-icon.png" alt="" width="40" height="40">Yarned</a>
+    <a class="brand" href="/"><picture><source srcset="/assets/img/logo-80.webp" type="image/webp"><img src="/apple-touch-icon.png" alt="" width="40" height="40"></picture>Yarned</a>
     <nav aria-label="Main"><a href="#how">How it works</a><a href="/blog/">Blog</a><a href="/support/">Support</a></nav>
   </div>
 </header>
@@ -34,14 +41,15 @@
 <main>
   <section class="wrap hero hero-v3">
     <h1>Turn your pet into a <em>crochet plush.</em></h1>
+    <p class="hero-def">Yarned is an iPhone app that turns a photo of your dog or cat into a crochet loaf plush pattern, with yarn colors matched to your photo.</p>
     <div class="hv">
       <figure class="hv-card">
-        <img src="/assets/img/gnudi-face.jpg" alt="Photo of Gnudi, a blue heeler" width="640" height="640">
+        <picture><source srcset="/assets/img/gnudi-face.webp" type="image/webp"><img src="/assets/img/gnudi-face.jpg" alt="Photo of Gnudi, a blue heeler" width="640" height="640"></picture>
         <figcaption>Your pup</figcaption>
       </figure>
       <span class="hv-arrow" aria-hidden="true">&rarr;</span>
       <figure class="hv-card hv-after">
-        <img src="/assets/img/heeler-plush-ai.jpg" alt="Mockup of Gnudi as a crocheted loaf plush" width="900" height="900">
+        <picture><source srcset="/assets/img/heeler-plush-ai.webp" type="image/webp"><img src="/assets/img/heeler-plush-ai.jpg" alt="Mockup of Gnudi as a crocheted loaf plush" width="900" height="900"></picture>
         <figcaption>Your loaf! <small>(mockup)</small></figcaption>
       </figure>
     </div>
@@ -83,10 +91,11 @@
 
   <section class="section">
     <div class="wrap cta">
-      <img src="/assets/img/loaf-golden.png" alt="Mockup of a golden dog as a crocheted loaf plush" width="538" height="560" loading="lazy">
+      <picture><source srcset="/assets/img/loaf-golden.webp" type="image/webp"><img src="/assets/img/loaf-golden.png" alt="Mockup of a golden dog as a crocheted loaf plush" width="538" height="560" loading="lazy"></picture>
       <div>
         <h2>Want to try it first?</h2>
         <p class="lead">Join the early testers and we'll email you an invite before launch.</p>
+        <p class="fine">Questions about photos, purchases or refunds? See <a href="/support/">Yarned support</a>.</p>
         <form class="signup" data-loops-form novalidate>
           <label for="email-bottom">Email address</label>
           <div class="row">
