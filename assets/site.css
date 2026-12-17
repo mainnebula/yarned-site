@@ -181,3 +181,38 @@ h1 em { font-style: normal; color: var(--plum); }
   .brand { font-size: 1.35rem; } .brand img { width: 34px; height: 34px; }
   .hero-v3 .hv-card figcaption { font-size: .9rem; }
 }
+
+/* Blog (Dec 17) */
+.post-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; }
+.post-card { display: block; background: #fff; border: 3px solid var(--ink); border-radius: 22px; box-shadow: var(--hard); padding: 22px 24px; color: var(--ink); text-decoration: none; transition: transform .15s; }
+.post-card:hover { transform: translate(-2px, -2px); }
+.post-card h2 { font-size: 1.5rem; margin: 10px 0 6px; }
+.post-card p { margin: 0 0 10px; color: var(--muted); }
+.post-tag { display: inline-block; font: 700 .9rem/1 var(--accent); background: var(--honey); border: 2px solid var(--ink); border-radius: 999px; padding: 5px 11px; }
+.post-date { font-size: .9rem; color: var(--muted); font-weight: 700; }
+.crumbs { font-weight: 700; font-size: .95rem; margin: 0 0 10px; }
+.post h3 { font-size: 1.15rem; margin: 22px 0 6px; }
+.post .note { font-size: .92rem; color: var(--muted); }
+.takeaways { background: var(--honey-soft); border: 2px solid var(--ink); border-radius: 18px; padding: 18px 22px 8px; margin: 0 0 24px; }
+.takeaways h2 { font-size: 1.2rem; margin: 0 0 8px; }
+.takeaways ul { margin: 0; padding-left: 20px; }
+.takeaways li { margin-bottom: 8px; }
+.table-scroll { overflow-x: auto; border: 2px solid var(--ink); border-radius: 16px; background: #fff; margin: 12px 0; }
+.article .hook-chart { margin: 0; font-size: 1rem; }
+.hook-chart th, .hook-chart td { padding: 9px 14px; }
+.hook-chart thead th { background: var(--plum-soft); border-bottom: 2px solid var(--ink); }
+.hook-chart tbody tr:nth-child(even) { background: var(--paper); }
+.hook-chart td:first-child { font-weight: 800; white-space: nowrap; }
+.post-faq { margin-top: 34px; }
+.post-cta { display: grid; grid-template-columns: 140px 1fr; gap: 22px; align-items: center; background: var(--pink-soft); border: 3px solid var(--ink); border-radius: 24px; box-shadow: var(--hard); padding: 22px; margin: 36px 0 18px; }
+.post-cta h2 { margin: 0 0 6px; font-size: 1.5rem; }
+.post-cta p { margin: 0 0 14px; }
+.post-cta .signup { box-shadow: none; padding: 14px; }
+@media (max-width: 640px) { .post-cta { grid-template-columns: 1fr; } .post-cta img { width: 120px; margin: 0 auto; } }
+@media print {
+  .site-header, .site-footer, .post-cta, .crumbs { display: none; }
+  body { background: #fff; font-size: 11pt; }
+  .table-scroll { border: 1px solid #000; overflow: visible; }
+  .faq details { border: 1px solid #000; }
+  .hook-chart tr { break-inside: avoid; }
+}
