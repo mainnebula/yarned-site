@@ -175,3 +175,5 @@
   .socs-head { display: inline-flex; }
   .follow { display: none; }
 }
+.home .soc + .soc + .soc { box-shadow: 3px 3px 0 #c9a5ea; }
+.home .site-footer .soc + .soc + .soc { box-shadow: none; }
