@@ -160,3 +160,18 @@
   .meadow { padding-top: clamp(170px, 14vw, 240px); }
   .hero2 { padding-bottom: clamp(40px, 6vw, 110px); }
 }
+
+/* ---------- social links ---------- */
+.socs { display: inline-flex; gap: 10px; align-items: center; vertical-align: middle; }
+.home .soc { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; height: 44px; padding: 0 10px; border-radius: 999px; background: #fff; border: 2px solid var(--ink); color: var(--ink); text-decoration: none; font-weight: 800; box-shadow: 3px 3px 0 var(--pink); transition: transform .12s, box-shadow .12s; --soc-play: #fff; }
+.home .soc + .soc { box-shadow: 3px 3px 0 var(--honey); }
+.home .soc:hover { transform: translate(-1px, -2px); color: var(--plum-text); text-decoration: none; }
+.socs-head { display: none; }
+.follow { margin: 18px 0 0; font: 700 1.05rem/1 var(--accent); color: var(--muted); display: flex; gap: 12px; align-items: center; justify-content: center; }
+.home .site-footer .soc { background: transparent; border-color: rgba(255, 247, 230, .45); color: #fff7e6; box-shadow: none; padding: 0 14px; --soc-play: #2a2310; }
+.home .site-footer .soc:hover { border-color: var(--honey); color: var(--honey); }
+.home .site-footer nav { align-items: center; }
+@media (min-width: 900px) {
+  .socs-head { display: inline-flex; }
+  .follow { display: none; }
+}
