@@ -23,38 +23,6 @@
     rv.forEach(function (el) { io.observe(el); });
   } else { rv.forEach(function (el) { el.classList.add("in"); }); }
 
-  // Curtain reveal
-  var stage = document.querySelector(".stage2");
-  if (stage) {
-    for (var i = 0; i < 16; i++) {
-      var p = document.createElement("i");
-      p.className = "puff";
-      p.style.setProperty("--x", rand(-150, 150).toFixed(0) + "%");
-      p.style.setProperty("--y", rand(-170, 10).toFixed(0) + "%");
-      p.style.setProperty("--s", rand(1.3, 2.6).toFixed(2));
-      p.style.setProperty("--d", rand(0, .35).toFixed(2) + "s");
-      stage.insertBefore(p, stage.querySelector(".st-cur"));
-    }
-    for (var j = 0; j < 26; j++) {
-      var c = piece(stage, j);
-      c.style.left = rand(8, 88).toFixed(1) + "%";
-      c.style.setProperty("--h", rand(900, 1700).toFixed(0) + "%");
-      c.style.setProperty("--r", rand(-540, 540).toFixed(0) + "deg");
-      c.style.setProperty("--t", rand(1.5, 2.6).toFixed(2) + "s");
-      c.style.setProperty("--d", rand(0, .5).toFixed(2) + "s");
-      stage.insertBefore(c, stage.querySelector(".st-cur"));
-    }
-    var play = function () { stage.classList.remove("play"); void stage.offsetWidth; stage.classList.add("play"); };
-    if ("IntersectionObserver" in window) {
-      var so = new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) { play(); so.disconnect(); }
-      }, { threshold: .6 });
-      so.observe(stage);
-    } else { stage.classList.add("play"); }
-    var again = document.querySelector(".replay");
-    if (again) again.addEventListener("click", function () { play(); if (window.umami) window.umami.track("reveal-replay"); });
-  }
-
   // Confetti when a signup succeeds (waitlist.js sets .status.ok)
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll("form[data-loops-form] .status").forEach(function (status) {
