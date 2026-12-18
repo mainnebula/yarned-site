@@ -21,6 +21,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=20261217b">
+<link rel="stylesheet" href="/assets/home.css?v=20261218a">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="6751c84b-943f-4e46-bd33-19cda2b29039" data-domains="getyarned.com"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -30,92 +31,149 @@
 ]}
 </script>
 </head>
-<body>
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/"><picture><source srcset="/assets/img/logo-80.webp" type="image/webp"><img src="/apple-touch-icon.png" alt="" width="40" height="40"></picture>Yarned</a>
-    <nav aria-label="Main"><a href="#how">How it works</a><a href="/blog/">Blog</a><a href="/support/">Support</a></nav>
-  </div>
-</header>
-
-<main>
-  <section class="wrap hero hero-v3">
-    <h1>Turn your pet into a <em>crochet plush.</em></h1>
-    <p class="hero-def">Yarned is an iPhone app that turns a photo of your dog or cat into a crochet loaf plush pattern, with yarn colors matched to your photo.</p>
-    <div class="hv">
-      <figure class="hv-card">
-        <picture><source srcset="/assets/img/gnudi-face.webp" type="image/webp"><img src="/assets/img/gnudi-face.jpg" alt="Photo of Gnudi, a blue heeler" width="640" height="640"></picture>
-        <figcaption>Your pup</figcaption>
-      </figure>
-      <span class="hv-arrow" aria-hidden="true">&rarr;</span>
-      <figure class="hv-card hv-after">
-        <picture><source srcset="/assets/img/heeler-plush.webp" type="image/webp"><img src="/assets/img/heeler-plush.jpg" alt="Gnudi as a crochet loaf plush" width="900" height="900"></picture>
-        <figcaption>Your loaf!</figcaption>
-      </figure>
+<body class="home">
+<div class="sky">
+  <img class="hang sun" src="/assets/img/scene/sun.webp" alt="" width="560" height="969">
+  <img class="hang cloud" src="/assets/img/scene/cloud-a.webp" alt="" width="520" height="539">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><picture><source srcset="/assets/img/logo-80.webp" type="image/webp"><img src="/apple-touch-icon.png" alt="" width="40" height="40"></picture>Yarned</a>
+      <nav aria-label="Main"><a href="#how">How it works</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a class="head-cta" href="#join">Become an early tester</a></nav>
     </div>
-    <form class="signup signup-hero" id="join" data-loops-form novalidate>
-      <label class="sr" for="email-top">Email address</label>
-      <input id="email-top" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="Your email" maxlength="254">
-      <button class="btn btn-big" type="submit">Become an early tester</button>
-      <label class="trap" aria-hidden="true">Leave blank<input name="company" tabindex="-1" autocomplete="off"></label>
-      <p class="status" role="status" aria-live="polite"></p>
-      <p class="fine">We'll email you an invite to try Yarned on iPhone before launch. <a href="/privacy/">Privacy</a></p>
-    </form>
-    <ul class="chips">
-      <li>Real designer patterns</li>
-      <li>Colors from your photo</li>
-      <li>Dogs &amp; cats</li>
-    </ul>
-  </section>
+  </header>
 
+  <main id="top">
+  <section class="wrap hero2">
+    <div class="hero-head">
+      <h1>Turn your pet into a <em>crochet plush.</em></h1>
+      <p class="hero-def">Yarned is an iPhone app that turns a photo of your dog or cat into a crochet loaf plush pattern, with yarn colors matched to your photo.</p>
+    </div>
+    <div class="hero-pics">
+      <div class="pols">
+        <figure class="pol">
+          <picture><source srcset="/assets/img/gnudi-face.webp" type="image/webp"><img src="/assets/img/gnudi-face.jpg" alt="Photo of Gnudi, a blue heeler" width="640" height="640"></picture>
+          <figcaption>Your pup</figcaption>
+        </figure>
+        <span class="pol-arrow" aria-hidden="true">&rarr;</span>
+        <figure class="pol">
+          <picture><source srcset="/assets/img/heeler-plush.webp" type="image/webp"><img src="/assets/img/heeler-plush.jpg" alt="Gnudi as a crochet loaf plush" width="900" height="900"></picture>
+          <figcaption>Your loaf!</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="hero-form">
+      <form class="signup signup-hero" id="join" data-loops-form novalidate>
+        <label class="sr" for="email-top">Email address</label>
+        <input id="email-top" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="Your email" maxlength="254">
+        <button class="btn btn-big" type="submit">Become an early tester</button>
+        <label class="trap" aria-hidden="true">Leave blank<input name="company" tabindex="-1" autocomplete="off"></label>
+        <p class="status" role="status" aria-live="polite"></p>
+        <p class="fine">We'll email you an invite to try Yarned on iPhone before launch. <a href="/privacy/">Privacy</a></p>
+      </form>
+      <ul class="chips">
+        <li>Real designer patterns</li>
+        <li>Colors from your photo</li>
+        <li>Dogs &amp; cats</li>
+      </ul>
+    </div>
+  </section>
+  </main>
+
+  <div class="hills" aria-hidden="true">
+    <img class="hill-back" src="/assets/img/scene/hills-back.webp" alt="" width="1300" height="517">
+    <img class="bush" src="/assets/img/scene/bush-a.webp" alt="" width="420" height="386">
+    <img class="yarny" src="/assets/img/scene/yarny-wave.webp" alt="" width="480" height="532">
+    <p class="bubble">I turn pets into crochet patterns!</p>
+    <img class="hill-front" src="/assets/img/scene/hills-front.webp" alt="" width="1300" height="438">
+  </div>
+</div>
+<svg class="edge" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26V12c100-14 200-14 300 0s200 14 300 0 200-14 300 0 200 14 300 0v14z" fill="#fffbf2"/></svg>
+
+<div>
   <section class="section" id="how">
     <div class="wrap">
-      <h2 class="section-title">From photo to plush in three steps</h2>
-      <p class="section-sub">No pattern-reading superpowers needed. Yarned walks you through it.</p>
-      <ol class="steps">
-        <li><h3>Snap your pet</h3><p>Pick any clear photo. Yarned reads the coat, muzzle, ears and paws.</p></li>
-        <li><h3>Get your colors</h3><p>See your pet as a loaf plush in yarn shades matched to their coat, plus the list of yarns to buy.</p></li>
-        <li><h3>Crochet it</h3><p>Follow the pattern in the app with a built-in row counter, and tick off each round as you go.</p></li>
+      <h2 class="section-title rv">From photo to plush in three steps</h2>
+      <p class="section-sub rv">No pattern-reading superpowers needed. Yarned walks you through it.</p>
+      <ol class="steps2">
+        <li class="rv"><img src="/assets/img/scene/x-camera.webp" alt="" width="176" height="176" loading="lazy"><div><span class="n">Step 1</span><h3>Snap your pet</h3><p>Pick any clear photo. Yarned reads the coat, muzzle, ears and paws.</p></div></li>
+        <li class="rv" style="--rd:.12s"><img src="/assets/img/scene/struggle-colors.webp" alt="" width="176" height="176" loading="lazy"><div><span class="n">Step 2</span><h3>Get your colors</h3><p>See your pet as a loaf plush in yarn shades matched to their coat, plus the list of yarns to buy.</p></div></li>
+        <li class="rv" style="--rd:.24s"><img src="/assets/img/scene/level-finished.webp" alt="" width="176" height="176" loading="lazy"><div><span class="n">Step 3</span><h3>Crochet it</h3><p>Follow the pattern in the app with a built-in row counter, and tick off each round as you go.</p></div></li>
       </ol>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap features">
-      <div class="feature"><h3>Made from your photo</h3><p>Colors come from your own dog, not a stock breed chart.</p></div>
-      <div class="feature"><h3>Yarn shopping list</h3><p>Know which shades to buy before you start.</p></div>
-      <div class="feature"><h3>Row counter built in</h3><p>Never lose your place mid-round again.</p></div>
-      <div class="feature"><h3>Your projects stay on your phone</h3><p>No account needed, no ads, no tracking.</p></div>
+  <section class="night">
+    <img class="hang moon" src="/assets/img/scene/moon-stars.webp" alt="" width="1000" height="627" loading="lazy">
+    <div class="wrap">
+      <h2>Then the curtain opens.</h2>
+      <p class="section-sub">The best part is seeing your pet in yarn for the first time.</p>
+      <div class="stage2" role="img" aria-label="Stage curtains open on a crochet loaf plush of Gnudi the blue heeler">
+        <img class="st-floor" src="/assets/img/scene/floor.webp" alt="" loading="lazy">
+        <img class="st-spot" src="/assets/img/scene/spotlight.webp" alt="" loading="lazy">
+        <img class="st-ped" src="/assets/img/scene/pedestal.webp" alt="" loading="lazy">
+        <img class="st-loaf" src="/assets/img/scene/heeler-cut.webp" alt="" loading="lazy">
+        <i class="st-seam"></i>
+        <img class="st-cur" src="/assets/img/scene/curtain.webp" alt="" loading="lazy">
+        <img class="st-cur r" src="/assets/img/scene/curtain.webp" alt="" loading="lazy">
+        <img class="st-val" src="/assets/img/scene/valance.webp" alt="" loading="lazy">
+        <i class="st-dim"></i>
+      </div>
+      <div class="tada">
+        <strong>Gnudi got yarned!</strong>
+        <span class="dots" aria-hidden="true"><i style="background:#2b2d33"></i><i style="background:#6d7480"></i><i style="background:#b3b7bd"></i><i style="background:#c99b62"></i></span>
+        <small>Yarn shades picked from the photo.</small>
+        <button class="replay" type="button">Watch again</button>
+      </div>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap cta">
-      <picture><source srcset="/assets/img/loaf-golden.webp" type="image/webp"><img src="/assets/img/loaf-golden.png" alt="A golden dog as a crochet loaf plush" width="538" height="560" loading="lazy"></picture>
-      <div>
+    <div class="wrap">
+      <h2 class="section-title rv" style="margin-bottom:30px">Everything you need to finish it</h2>
+      <div class="feats">
+        <div class="feat rv"><img src="/assets/img/scene/i-keep.webp" alt="" width="155" height="155" loading="lazy"><div><h3>Made from your photo</h3><p>Colors come from your own dog, not a stock breed chart.</p></div></div>
+        <div class="feat rv" style="--rd:.08s"><img src="/assets/img/scene/x-basket.webp" alt="" width="176" height="176" loading="lazy"><div><h3>Yarn shopping list</h3><p>Know which shades to buy before you start.</p></div></div>
+        <div class="feat rv"><img src="/assets/img/scene/res-count.webp" alt="" width="176" height="176" loading="lazy"><div><h3>Row counter built in</h3><p>Never lose your place mid-round again.</p></div></div>
+        <div class="feat rv" style="--rd:.08s"><img src="/assets/img/scene/x-lock.webp" alt="" width="176" height="176" loading="lazy"><div><h3>Your projects stay on your phone</h3><p>No account needed, no ads, no tracking.</p></div></div>
+      </div>
+      <p class="designer rv">Real patterns by a crochet designer.</p>
+    </div>
+  </section>
+
+  <section class="meadow">
+    <img class="hang sun" src="/assets/img/scene/sun.webp" alt="" width="560" height="969" loading="lazy">
+    <div class="wrap">
+      <p class="stat rv"><em>9 in 10</em> crocheters say it makes them feel calmer.</p>
+      <p class="stat-src rv">Survey of 8,391 crocheters. Burns and Van Der Meer, Perspectives in Public Health, 2021.</p>
+      <div class="last rv">
         <h2>Want to try it first?</h2>
         <p class="lead">Join the early testers and we'll email you an invite before launch.</p>
-        <p class="fine">Questions about photos, purchases or refunds? See <a href="/support/">Yarned support</a>.</p>
         <form class="signup" data-loops-form novalidate>
-          <label for="email-bottom">Email address</label>
-          <div class="row">
-            <input id="email-bottom" name="email" type="email" required autocomplete="email" placeholder="you@example.com" maxlength="254">
-            <button class="btn" type="submit">Become an early tester</button>
-          </div>
+          <label class="sr" for="email-bottom">Email address</label>
+          <input id="email-bottom" name="email" type="email" required autocomplete="email" placeholder="Your email" maxlength="254" style="width:100%;font:inherit;font-size:1.1rem;padding:16px;border:2px solid var(--ink);border-radius:16px;background:var(--paper);text-align:center">
+          <button class="btn btn-big" type="submit">Become an early tester</button>
           <label class="trap" aria-hidden="true">Leave blank<input name="company" tabindex="-1" autocomplete="off"></label>
           <p class="status" role="status" aria-live="polite"></p>
         </form>
+        <p class="fine">Questions about photos, purchases or refunds? See <a href="/support/">Yarned support</a>.</p>
       </div>
     </div>
+    <div class="hills" aria-hidden="true">
+      <img class="hill-back" src="/assets/img/scene/hills-back.webp" alt="" width="1300" height="517" loading="lazy">
+      <img class="loaf" src="/assets/img/loaf-golden.webp" alt="" width="538" height="560" loading="lazy">
+      <img class="yarny" src="/assets/img/scene/yarny-calm.webp" alt="" width="480" height="614" loading="lazy">
+      <img class="hill-front" src="/assets/img/scene/hills-front.webp" alt="" width="1300" height="438" loading="lazy">
+    </div>
   </section>
-</main>
+</div>
 
 <footer class="site-footer">
   <div class="wrap">
     <span>© 2026 Clockstoppers LLC</span>
-    <nav aria-label="Policies"><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a><a href="mailto:support@yarned.app">support@yarned.app</a></nav>
+    <nav aria-label="Policies"><a href="https://www.instagram.com/yarned.app/" rel="noopener">Instagram</a><a href="https://www.youtube.com/@getyarned" rel="noopener">YouTube</a><a href="/blog/">Blog</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/support/">Support</a><a href="mailto:support@yarned.app">support@yarned.app</a></nav>
   </div>
 </footer>
 <script src="/assets/waitlist.js" defer></script>
+<script src="/assets/home.js?v=20261218a" defer></script>
 </body>
 </html>
