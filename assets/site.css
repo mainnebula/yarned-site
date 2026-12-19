@@ -224,3 +224,14 @@ h1 em { font-style: normal; color: var(--plum); }
 picture { display: contents; }
 .hero-v3 .hero-def { text-align: center; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.1rem); max-width: 46ch; margin: -6px auto 18px; }
 .cta .fine { font-size: .88rem; color: var(--muted); margin: 0 0 14px; }
+
+/* App Store badge (official Apple artwork, unmodified; keep clear space around it) */
+.appstore { display: inline-block; line-height: 0; border-radius: 10px; }
+.appstore img { width: 180px; height: auto; display: block; }
+.appstore-big img { width: 220px; }
+.appstore:focus-visible { outline: 3px solid var(--plum); outline-offset: 4px; }
+.get-app { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.get-app .fine { font-size: .9rem; color: var(--muted); margin: 0; }
+.last .appstore { margin: 4px auto 0; }
+.post-cta .appstore { margin-top: 6px; }
+@media (min-width: 900px) { .home .get-app { justify-items: start; text-align: left; } .home .last .get-app, .home .last { text-align: center; } }
