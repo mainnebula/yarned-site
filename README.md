@@ -11,7 +11,7 @@ Static marketing site for Yarned (Clockstoppers LLC), served by GitHub Pages fro
 Cloudflare Pages project `yarned-site` builds every push (no build step, output `/`). `main` deploys to yarned-site.pages.dev; other branches get preview URLs. `_headers` sets HSTS and the security headers there (GitHub Pages ignores it). getyarned.com moves over once its nameservers point to Cloudflare.
 
 ## App Store launch (branch app-store-live)
-The App Store links use the placeholder `__APP_ID__`. On launch day, fill in the numeric Apple ID
+App Store links point to id6837708277 (Apple ID filled Dec 20). Merge to main once the app shows in the store.
 (App Store Connect > App Information > Apple ID) and merge to main:
 
     sed -i '' "s/__APP_ID__/1234567890/g" $(grep -rl __APP_ID__ --include=*.html .)
