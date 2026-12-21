@@ -235,3 +235,18 @@ picture { display: contents; }
 .last .appstore { margin: 4px auto 0; }
 .post-cta .appstore { margin-top: 6px; }
 @media (min-width: 900px) { .home .get-app { justify-items: start; text-align: left; } .home .last .get-app, .home .last { text-align: center; } }
+
+/* /get/: sends people to the App Store, or shows TikTok visitors how to leave its browser */
+.get-guide { display: none; padding: 8px 0 40px; }
+.in-tiktok .get-guide { display: block; }
+.in-tiktok .get-store { display: none; }
+.get-arrow { display: block; margin: 0 0 4px auto; color: var(--plum); }
+.get-why { font-size: 1.15rem; color: var(--muted); }
+.get-why b { color: var(--ink); }
+.get-steps { list-style: none; padding: 0; margin: 24px 0; display: grid; gap: 16px; counter-reset: step; }
+.get-steps li { display: flex; align-items: center; gap: 16px; background: #fff; border: 3px solid var(--ink); border-radius: 22px; box-shadow: var(--hard); padding: 18px; font-size: 1.3rem; line-height: 1.35; counter-increment: step; }
+.get-steps li::before { content: counter(step); flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--honey); border: 3px solid var(--ink); font: 800 1.4rem/1 var(--display); }
+.get-steps li:nth-child(2)::before { background: var(--pink); }
+.get-dots { letter-spacing: 2px; }
+.get-store { text-align: center; padding: 64px 0; }
+.get-store > img { margin: 0 auto 20px; border-radius: 22px; }
