@@ -25,7 +25,7 @@
 <main class="wrap">
 <article class="article">
 <h1>Privacy Policy</h1>
-<p class="meta">Yarned · Effective December 18, 2026</p>
+<p class="meta">Yarned · Effective December 22, 2026</p>
 
 <p>Yarned is an iPhone app that turns a photo of your pet into a crochet color guide. It is made by Clockstoppers LLC ("we", "us"). This policy explains what the app collects, who helps us run it, and the choices you have. The short version: your projects stay on your phone, we don't keep your pet photos, we don't show ads, and we don't track you or sell or share your personal information.</p>
 
@@ -46,6 +46,12 @@
 <h2>Purchases</h2>
 <p>Apple handles all payments; we never see your card or Apple Account details. We use <strong>RevenueCat</strong> to check which purchases are active on your phone. RevenueCat receives the App Store receipt, an anonymous app user ID it creates, and basic device details such as model, iOS version, app version and App Store country. We use this only to unlock what you bought and keep your subscription status current.</p>
 <p>You can manage or cancel a subscription at any time in iOS Settings → your name → Subscriptions, or from Yarned's Settings → Manage subscription.</p>
+
+<h2>Anonymous usage stats</h2>
+<p>To see which screens help and where people get stuck, the app sends anonymous usage events to <strong>PostHog</strong>: which screen was opened, which button or answer from a fixed list was tapped (for example "It's a gift" or the plan picked on the offer screen), whether a photo match worked, and whether a purchase finished. Each event carries a random ID made only for these stats, the app version, the platform and whether the app came from the App Store or TestFlight. It never includes your photos, your pet's or your own name, anything you type, your projects, your Apple Account or your advertising ID, and it is not linked to the ID used for photo matching or purchases. We use it only to improve Yarned. You can turn it off any time in Settings, under "Share anonymous usage".</p>
+
+<h2>Stitch videos</h2>
+<p>Some stitch guides include a short video from YouTube. Nothing loads from YouTube until you tap to watch. When you do, YouTube's player opens inside the app, and YouTube (Google) receives your IP address, basic device details and which video you played. <a href="https://policies.google.com/privacy">Google's privacy policy</a> applies there. We don't send YouTube your name, your photos or your projects.</p>
 
 <h2>Shopping links</h2>
 <p>The yarn shopping list links to Amazon and Hobbii. As an Amazon Associate, Clockstoppers LLC earns from qualifying purchases. Tapping a link opens the store, and the store's own privacy notice applies there. We don't send either store any personal information from the app.</p>
@@ -70,6 +76,8 @@
   <tr><td>Cloudflare</td><td>Hosts the photo service and this website</td><td>Photo in transit, IP address, request logs</td></tr>
   <tr><td>OpenAI (API)</td><td>Reads pet coat colors</td><td>The resized photo</td></tr>
   <tr><td>RevenueCat</td><td>Checks purchases</td><td>Receipt, anonymous user ID, device details</td></tr>
+  <tr><td>PostHog</td><td>Anonymous usage stats</td><td>Usage events with a random ID, app version, App Store or TestFlight install, IP address in transit (set not to be stored)</td></tr>
+  <tr><td>YouTube (Google)</td><td>Plays stitch videos, only when you tap one</td><td>IP address, device details, video played</td></tr>
   <tr><td>Apple</td><td>App Store and payments</td><td>Covered by Apple's privacy policy</td></tr>
   <tr><td>Loops</td><td>Sends email</td><td>Your email address, only if you give it</td></tr>
   <tr><td>Umami</td><td>Counts website visits</td><td>Page viewed, referrer, browser, device type, country (no cookies)</td></tr>
@@ -81,6 +89,7 @@
   <li>Pet photos: not stored by us. Providers' limited abuse-monitoring windows apply (see above).</li>
   <li>Photo-match log entries: up to 30 days.</li>
   <li>Daily limit counts: deleted after 2 days.</li>
+  <li>Anonymous usage events: up to 1 year.</li>
   <li>Purchase records: as long as you have an active purchase, and as required for tax and accounting.</li>
   <li>Emails: until you unsubscribe or ask us to delete them.</li>
 </ul>
