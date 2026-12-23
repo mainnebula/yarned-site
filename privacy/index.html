@@ -35,8 +35,9 @@
 <h2>Pet photos you match</h2>
 <p>When you ask Yarned to match a pet photo, the app shrinks the photo and sends it over an encrypted connection to our photo service, which runs on Cloudflare. The service asks an AI vision model to describe your pet's coat colors and sends the colors back to the app.</p>
 <ul>
-  <li><strong>OpenAI</strong> reads the photo through its API, only to match the coat colors. It does not write the crochet pattern. OpenAI does not use your photo or its answer to train its models. It may keep them for up to 30 days to check for abuse, or longer if the law requires it. It also scans images for child sexual abuse material, and may keep and review an image its scan flags.</li>
+  <li><strong>OpenAI</strong> reads the photo through its API, to match the coat colors and to say what kind of pet it shows. It does not write the crochet pattern. OpenAI does not use your photo or its answer to train its models. It may keep them for up to 30 days to check for abuse, or longer if the law requires it. It also scans images for child sexual abuse material, and may keep and review an image its scan flags.</li>
   <li><strong>We don't store the photo.</strong> Our service keeps a short log entry for each match: a one-way fingerprint of the photo (it cannot be turned back into the picture), which model answered, how long it took and whether it worked. If a photo can't be matched, OpenAI is also asked what kind of thing it shows and how clear it is, and the entry keeps the answer, picked from a short fixed list (for example "cat", "toy" or "too dark"). We use this to keep the service working and to spot problems.</li>
+  <li><strong>Daily totals.</strong> To decide which patterns to make next, we count what photos show each day, for example "12 corgis, 3 cats". In app versions that say so before you send a photo, and only while "Share anonymous usage" is on, OpenAI is also asked what kind of dog the photo shows. The totals are only numbers. They hold nothing about a photo, a phone or a person, so we keep them for as long as they are useful.</li>
 </ul>
 <p>Please only send photos of your pets. Don't send photos of people or anything you'd consider sensitive.</p>
 
@@ -48,7 +49,7 @@
 <p>You can manage or cancel a subscription at any time in iOS Settings → your name → Subscriptions, or from Yarned's Settings → Manage subscription.</p>
 
 <h2>Anonymous usage stats</h2>
-<p>To see which screens help and where people get stuck, the app sends anonymous usage events to <strong>PostHog</strong>: which screen was opened, which button or answer from a fixed list was tapped (for example "It's a gift" or the plan picked on the offer screen), whether a photo match worked, and whether a purchase finished. Each event carries a random ID made only for these stats, the app version, the platform and whether the app came from the App Store or TestFlight. It never includes your photos, your pet's or your own name, anything you type, your projects, your Apple Account or your advertising ID, and it is not linked to the ID used for photo matching or purchases. We use it only to improve Yarned. You can turn it off any time in Settings, under "Share anonymous usage".</p>
+<p>To see which screens help and where people get stuck, the app sends anonymous usage events to <strong>PostHog</strong>: which screen was opened, which button or answer from a fixed list was tapped (for example "It's a gift" or the plan picked on the offer screen), whether a photo match worked (and if not, what kind of thing the photo showed, such as "cat" or "toy", from a fixed list), and whether a purchase finished. Each event carries a random ID made only for these stats, the app version, the platform and whether the app came from the App Store or TestFlight. It never includes your photos, your pet's or your own name, anything you type, your projects, your Apple Account or your advertising ID, and it is not linked to the ID used for photo matching or purchases. We use it only to improve Yarned. You can turn it off any time in Settings, under "Share anonymous usage".</p>
 
 <h2>Stitch videos</h2>
 <p>Some stitch guides include a short video from YouTube. Nothing loads from YouTube until you tap to watch. When you do, YouTube's player opens inside the app, and YouTube (Google) receives your IP address, basic device details and which video you played. <a href="https://policies.google.com/privacy">Google's privacy policy</a> applies there. We don't send YouTube your name, your photos or your projects.</p>
@@ -74,7 +75,7 @@
 <table>
   <tr><th>Provider</th><th>What it does</th><th>What it receives</th></tr>
   <tr><td>Cloudflare</td><td>Hosts the photo service and this website</td><td>Photo in transit, IP address, request logs</td></tr>
-  <tr><td>OpenAI (API)</td><td>Reads pet coat colors</td><td>The resized photo</td></tr>
+  <tr><td>OpenAI (API)</td><td>Reads pet coat colors and the kind of pet</td><td>The resized photo</td></tr>
   <tr><td>RevenueCat</td><td>Checks purchases</td><td>Receipt, anonymous user ID, device details</td></tr>
   <tr><td>PostHog</td><td>Anonymous usage stats</td><td>Usage events with a random ID, app version, App Store or TestFlight install, IP address in transit (set not to be stored)</td></tr>
   <tr><td>YouTube (Google)</td><td>Plays stitch videos, only when you tap one</td><td>IP address, device details, video played</td></tr>
