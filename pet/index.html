@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <!-- The web reveal, made for TikTok's own browser. Its scripts are built in mainnebula/plushie (tools/web-reveal).
-     Switches on the html tag, all off until Robert says so:
+     Switches on the html tag, on only for the preview address (the photo service accepts no other):
        data-preview  this is a preview: ?as=tiktok, ?as=android, ?as=store, ?no3d, ?slow and ?fast show each case. Remove to go live.
        data-service  where photos are read, e.g. https://rowmark-vision.robert-1c0.workers.dev/v1/web/classify
        data-check    Cloudflare Turnstile site key
        data-signup   the Loops form address for Android emails
        data-open     yarned://loaf?d=  once the app can open a dog from a link -->
-<html lang="en" data-screen="start" data-preview data-service="" data-check="" data-signup="" data-open=""
+<html lang="en" data-screen="start" data-preview data-service="https://rowmark-vision.robert-1c0.workers.dev/v1/web/classify" data-check="0x4AAAAAAHCl6DnYJvi3FhJL" data-signup="" data-open=""
   data-viewer="/pet/viewer.html?v=1" data-soft="/assets/pet/soft.js?v=1" data-example-photo="/assets/img/gnudi-ears.jpg"
   data-example-dog="1WyJsb2FmLWNvcmdpIix7ljoicGhvdG8tZXhhbXBsZS1nbnVkaSIslzoxLLU6tiy4OjIsuTp0cnVlLLs6e846gizMOoN9LCJzcGVjIjp7mDoiMS4wIiyZOposmzqcLJ06MC45MiyeOlt7nzqALKA6IiNGMERGQzUiLKE6gCyiOjB9LHufOoIsoDoiI0JEOTI3MSIsoTqCLKI6MH0se586hSygOiIjRjlGN0VGIiyhOoUsojowfSx7nzqGLKA6IiMzMDJGMzIiLKE6hiyiOjB9LHufOocsoDoiI0M1QzNCRiIsoTqHLKI6MH0se586iCygOiIjNUE2MjZCIiyhOogsojowfV0sozp7jDqGLI06hiyOOoYsjzqGLJA6iCyROogskjqILJM6iCyUOoYslTqHfSykOlt7ImlkIjoiYmFja19vZl9oZWFkIiyyOqYspTqMLJ86iCyqOi0wLjUsqzotMC4wNSysOjAuNDUsrTowLjN9LHsiaWQiOr0ssjqmLKU6jCyfOocsqTq9LKo6MCyrOi0wLjA2LKw6MC4zLK06MC4xM30seyJpZCI6viyyOqYspTqMLJ86gCyqOjAsqzotMC4zMyysOjAuNDUsrTowLjA5fSx7ImlkIjrBLLI6piylOowsnzqCLKo6LTAuMTUzLKs6LTAuMTMsrDowLjI4MiytOjAuMDl9LHsiaWQiOsIssjqmLKU6jCyfOoIsqjowLjE1MyyrOi0wLjEzLKw6MC4yODIsrTowLjA5fSx7ImlkIjoiY2hpbl90aHJvYXRfYm9keSIssjqmLKU6jSyfOoAsqjowLKs6MC40MiysOjAuNCytOjAuMX0seyJpZCI6xiyyOqYspTqNLJ86iCypOsUsqjowLKs6MCysOjAuNCytOjAuMTd9LHsiaWQiOscssjqmLKU6jSyfOoIsqjowLKs6LTAuMjMsrDowLjQsrTowLjE0fSx7ImlkIjoiZnJvbnRfcGF3c18xIiyyOqcspTqQLJ86hSyzOrQssTowLjN9LHsiaWQiOiJmcm9udF9wYXdzXzIiLLI6pyylOpEsnzqFLLM6tCyxOjAuM31dfX1d">
 <head>
@@ -20,8 +20,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=20261221c">
-<link rel="stylesheet" href="/assets/pet/pet.css?v=2">
-<script defer src="/assets/pet/pet.js?v=2"></script>
+<link rel="stylesheet" href="/assets/pet/pet.css?v=3">
+<script defer src="/assets/pet/pet.js?v=3"></script>
 <!-- The dog travels after the # in the address: it must stay out of the visit counts. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="6751c84b-943f-4e46-bd33-19cda2b29039" data-domains="getyarned.com" data-exclude-hash="true"></script>
 </head>
