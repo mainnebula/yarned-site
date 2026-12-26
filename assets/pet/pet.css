@@ -60,9 +60,9 @@ body.pet { background: radial-gradient(90% 46% at 50% 34%, #ffeeb4 0, rgba(255, 
 .sheet[hidden] { display: none; }
 .sheet-card { width: 100%; max-width: 460px; background: #fff; border-radius: 26px 26px 0 0; padding: 26px 24px calc(14px + env(safe-area-inset-bottom)); text-align: center; animation: pet-rise .28s cubic-bezier(.2, .8, .3, 1); }
 @keyframes pet-rise { from { transform: translateY(40%); opacity: 0; } }
-.sheet-card ol { list-style: none; counter-reset: n; margin: 18px 0 14px; padding: 0; display: grid; gap: 10px; text-align: left; }
-.sheet-card li { counter-increment: n; display: flex; align-items: center; gap: 8px; font-size: 1.12rem; background: var(--paper); border-radius: 14px; padding: 12px 14px; }
-.sheet-card li::before { content: counter(n); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--honey); font: 800 1rem/28px var(--body); text-align: center; }
+.sheet-card ol, .pet-out ol { list-style: none; counter-reset: n; margin: 18px 0 14px; padding: 0; display: grid; gap: 10px; text-align: left; }
+.sheet-card li, .pet-out li { counter-increment: n; display: flex; align-items: center; gap: 8px; font-size: 1.12rem; background: var(--paper); border-radius: 14px; padding: 12px 14px; }
+.sheet-card li::before, .pet-out li::before { content: counter(n); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--honey); font: 800 1rem/28px var(--body); text-align: center; }
 .sheet-card p { margin: 10px 0 0; }
 #notice .sheet-card p { text-align: left; font-size: .95rem; line-height: 1.5; }
 .sheet-card label { display: block; margin: 8px 0 14px; color: var(--muted); }
@@ -72,6 +72,25 @@ body.pet { background: radial-gradient(90% 46% at 50% 34%, #ffeeb4 0, rgba(255, 
 .status.ok { color: #1f7a3d; } .status.err { color: #b3261e; }
 .pet-arrow { position: fixed; top: calc(8px + env(safe-area-inset-top)); right: 14px; color: var(--honey); animation: pet-nudge 1s ease-in-out infinite alternate; }
 @keyframes pet-nudge { to { transform: translate(4px, -7px); } }
+
+/* From /get/ in TikTok: the reveal plays in the top part, and how to leave stays below it. */
+:root:not([data-place]) [data-for=start] :is(h1, .pet-foot) { visibility: hidden; }
+.pet-get { position: absolute; top: calc(4px + env(safe-area-inset-top)); right: 6px; }
+.pet-get[hidden], .pet-out { display: none; }
+[data-teaser] main { display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); height: 100vh; height: 100dvh; min-height: 540px; }
+[data-teaser] .screen { grid-area: 2 / 1; }
+[data-teaser] .screen > :is(h1, h2, .pet-by, .pet-foot) { display: none; }
+[data-teaser][data-screen=making] [data-for=reveal] { position: static; }
+[data-teaser] .pet-hoop { width: min(66vw, 280px, 36vh); margin: 0; }
+[data-teaser] .pet-pair { height: min(38vh, 330px); margin: 0 auto; }
+[data-teaser] .pet-pair .card { width: min(56%, 25vh); }
+[data-teaser] .pet-loaf { width: min(62%, 28vh); }
+[data-teaser] #stage { min-height: 0; }
+[data-teaser] .pet-out { display: block; text-align: center; position: relative; z-index: 1; }
+.pet-out > p { margin: 6px 0 0; }
+.pet-out ol { margin: 12px 0 8px; }
+.pet-out li { background: #fff; border: 1px solid #eadfce; }
+.pet-out .pet-arrow { color: var(--plum); }
 
 /* Short phones, and TikTok's bars take a good part of the screen. */
 @media (max-height: 620px) { .pet-foot { margin-top: 14px; } .pet-pair { height: 34vh; margin: 4px auto 12px; } .pet-pair .card { width: min(50%, 25vh); } .pet-loaf { width: min(56%, 27vh); } .pet h1 { font-size: 2rem; } .pet-btn { min-height: 52px; } #stage { min-height: 190px; } }
