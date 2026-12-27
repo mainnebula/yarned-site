@@ -1,6 +1,6 @@
 // TikTok's iPhone browser refuses App Store links ("Action can't be completed").
 // It also ignores x-safari-https links (tested Dec 21, 2026), so inside it App Store badges lead to
-// /get/, which goes on to /pet/: a dog turns into a loaf there, beside how to open the page in the real browser. Outside TikTok, /get/ goes to the App Store,
+// /get/, where a dog turns into a loaf (assets/pet/pet.js) beside how to open the page in the real browser. Outside TikTok, /get/ goes to the App Store,
 // or to the homepage on Android, where there is no app yet.
 (function () {
   var STORE = "https://apps.apple.com/app/id6837708277";
@@ -12,13 +12,13 @@
   var inTikTok = ios && (/musical_ly|trill_|BytedanceWebview|TikTok/i.test(ua) || (fromTikTok && !/Safari\//.test(ua)));
 
   if (document.documentElement.hasAttribute("data-get")) {
-    // data-preview (off on the live site): ?as=tiktok shows what TikTok visitors see.
-    if (inTikTok || (document.documentElement.hasAttribute("data-preview") && /[?&]as=tiktok\b/.test(location.search))) {
-      // The tag tells /pet/ it is in TikTok: its referrer is this page.
-      var query = new URLSearchParams(location.search);
-      query.set("utm_source", query.get("utm_source") || "tiktok");
-      query.set("via", "get");
-      location.replace("/pet/?" + query);
+    var root = document.documentElement;
+    // data-preview (off on the live site): ?as=tiktok, ?as=android or ?as=store shows that visitor's page anywhere.
+    if (inTikTok || (root.hasAttribute("data-preview") && /[?&]as=/.test(location.search))) {
+      root.classList.add("in-tiktok");
+      var script = document.createElement("script");
+      script.src = root.getAttribute("data-reveal");
+      document.addEventListener("DOMContentLoaded", function () { document.head.appendChild(script); });
       return;
     }
     // Wait briefly so the visit is counted, then go.
