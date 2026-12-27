@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <!-- /get/ is the link in the TikTok bio. TikTok refuses App Store links, so its visitors see the reveal here, then how to leave;
+     Instagram's visitors see it too, then the App Store;
      everyone else goes to the App Store (Android: the homepage). See assets/store-link.js. Its scripts are built in mainnebula/plushie (tools/web-reveal).
      Switches on the html tag. With no data-service, Gnudi plays by itself:
-       data-preview  only on a preview: ?as=tiktok, ?as=android, ?as=store, ?no3d, ?slow and ?fast show each case
+       data-preview  only on a preview: ?as=tiktok, ?as=instagram, ?as=android, ?as=store, ?no3d, ?slow and ?fast show each case
        data-service  where photos are read, e.g. https://rowmark-vision.robert-1c0.workers.dev/v1/web/classify
        data-check    Cloudflare Turnstile site key
        data-signup   the Loops form address for Android emails
        data-open     yarned://loaf?d=  once the app can open a dog from a link -->
-<html lang="en" data-get data-preview data-reveal="/assets/pet/pet.js?v=10" data-screen="start" data-service="https://rowmark-vision.robert-1c0.workers.dev/v1/web/classify" data-check="0x4AAAAAAHCl6DnYJvi3FhJL" data-signup="" data-open=""
+<html lang="en" data-get data-preview data-reveal="/assets/pet/pet.js?v=11" data-screen="start" data-service="https://rowmark-vision.robert-1c0.workers.dev/v1/web/classify" data-check="0x4AAAAAAHCl6DnYJvi3FhJL" data-signup="" data-open=""
   data-viewer="/pet/viewer.html?v=1" data-soft="/assets/pet/soft.js?v=2" data-example-photo="/assets/img/gnudi-ears.jpg"
   data-example-dog="1WyJsb2FmLWNvcmdpIix7ljoicGhvdG8tZXhhbXBsZS1nbnVkaSIslzoxLLU6tiy4OjIsuTp0cnVlLLs6e846gizMOoN9LCJzcGVjIjp7mDoiMS4wIiyZOposmzqcLJ06MC45MiyeOlt7nzqALKA6IiNGMERGQzUiLKE6gCyiOjB9LHufOoIsoDoiI0JEOTI3MSIsoTqCLKI6MH0se586hSygOiIjRjlGN0VGIiyhOoUsojowfSx7nzqGLKA6IiMzMDJGMzIiLKE6hiyiOjB9LHufOocsoDoiI0M1QzNCRiIsoTqHLKI6MH0se586iCygOiIjNUE2MjZCIiyhOogsojowfV0sozp7jDqGLI06hiyOOoYsjzqGLJA6iCyROogskjqILJM6iCyUOoYslTqHfSykOlt7ImlkIjoiYmFja19vZl9oZWFkIiyyOqYspTqMLJ86iCyqOi0wLjUsqzotMC4wNSysOjAuNDUsrTowLjN9LHsiaWQiOr0ssjqmLKU6jCyfOocsqTq9LKo6MCyrOi0wLjA2LKw6MC4zLK06MC4xM30seyJpZCI6viyyOqYspTqMLJ86gCyqOjAsqzotMC4zMyysOjAuNDUsrTowLjA5fSx7ImlkIjrBLLI6piylOowsnzqCLKo6LTAuMTUzLKs6LTAuMTMsrDowLjI4MiytOjAuMDl9LHsiaWQiOsIssjqmLKU6jCyfOoIsqjowLjE1MyyrOi0wLjEzLKw6MC4yODIsrTowLjA5fSx7ImlkIjoiY2hpbl90aHJvYXRfYm9keSIssjqmLKU6jSyfOoAsqjowLKs6MC40MiysOjAuNCytOjAuMX0seyJpZCI6xiyyOqYspTqNLJ86iCypOsUsqjowLKs6MCysOjAuNCytOjAuMTd9LHsiaWQiOscssjqmLKU6jSyfOoIsqjowLKs6LTAuMjMsrDowLjQsrTowLjE0fSx7ImlkIjoiZnJvbnRfcGF3c18xIiyyOqcspTqQLJ86hSyzOrQssTowLjN9LHsiaWQiOiJmcm9udF9wYXdzXzIiLLI6pyylOpEsnzqFLLM6tCyxOjAuM31dfX1d">
 <head>
@@ -22,13 +23,13 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=20261221c">
-<link rel="stylesheet" href="/assets/pet/pet.css?v=8">
-<script src="/assets/store-link.js?v=20261227b"></script>
+<link rel="stylesheet" href="/assets/pet/pet.css?v=9">
+<script src="/assets/store-link.js?v=20261227c"></script>
 <!-- The dog travels after the # in the address: it must stay out of the visit counts. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="6751c84b-943f-4e46-bd33-19cda2b29039" data-domains="getyarned.com" data-exclude-hash="true" data-before-send="yarnedVisit"></script>
 </head>
 <body class="pet">
-<!-- Everyone outside TikTok, for the moment before the App Store opens. -->
+<!-- Everyone outside TikTok and Instagram, for the moment before the App Store opens. -->
 <main class="wrap elsewhere">
   <section class="get-store">
     <img src="/apple-touch-icon.png" alt="" width="96" height="96">
@@ -40,7 +41,7 @@
 
 <main class="reveal">
   <p class="pet-brand"><img src="/assets/img/logo-cheer-128.webp" alt="" width="64" height="64">Yarned</p>
-  <button class="pet-link pet-get" type="button" id="get-app" hidden>Get the app</button>
+  <a class="pet-link pet-get" id="get-app" href="https://apps.apple.com/app/id6837708277" rel="noopener" hidden>Get the app</a>
 
   <section class="screen" data-for="start">
     <div class="pet-pair">
@@ -112,6 +113,16 @@
       <li>Tap <b class="get-dots" role="img" aria-label="the three dots">•••</b> at the top right</li>
       <li>Tap <b>Open in browser</b></li>
     </ol>
+    <p>Or search the App Store for <b>Yarned Crochet</b>.</p>
+    <button class="pet-link" type="button" data-close>Back</button>
+  </div>
+</div>
+
+<!-- Only if the App Store did not open from Instagram. The button is Instagram's own way out to Safari. -->
+<div class="sheet" id="instagram" role="dialog" aria-modal="true" aria-labelledby="instagram-title" hidden>
+  <div class="sheet-card">
+    <h2 id="instagram-title" tabindex="-1">App Store didn’t open?</h2>
+    <a class="btn pet-btn" id="way-out" href="instagram://extbrowser/?url=https%3A%2F%2Fapps.apple.com%2Fapp%2Fid6837708277">Open it in Safari</a>
     <p>Or search the App Store for <b>Yarned Crochet</b>.</p>
     <button class="pet-link" type="button" data-close>Back</button>
   </div>
