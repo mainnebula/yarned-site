@@ -1,8 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" data-get>
+<!-- /get/ is the link in the TikTok bio. TikTok refuses App Store links, so its visitors see the reveal here, then how to leave;
+     everyone else goes to the App Store (Android: the homepage). See assets/store-link.js. Its scripts are built in mainnebula/plushie (tools/web-reveal).
+     Switches on the html tag. With no data-service, Gnudi plays by itself:
+       data-preview  only on a preview: ?as=tiktok, ?as=android, ?as=store, ?no3d, ?slow and ?fast show each case
+       data-service  where photos are read, e.g. https://rowmark-vision.robert-1c0.workers.dev/v1/web/classify
+       data-check    Cloudflare Turnstile site key
+       data-signup   the Loops form address for Android emails
+       data-open     yarned://loaf?d=  once the app can open a dog from a link -->
+<html lang="en" data-get data-reveal="/assets/pet/pet.js?v=8" data-screen="start" data-service="https://rowmark-vision.robert-1c0.workers.dev/v1/web/classify" data-check="0x4AAAAAAHCl6DnYJvi3FhJL" data-signup="" data-open=""
+  data-viewer="/pet/viewer.html?v=1" data-soft="/assets/pet/soft.js?v=1" data-example-photo="/assets/img/gnudi-ears.jpg"
+  data-example-dog="1WyJsb2FmLWNvcmdpIix7ljoicGhvdG8tZXhhbXBsZS1nbnVkaSIslzoxLLU6tiy4OjIsuTp0cnVlLLs6e846gizMOoN9LCJzcGVjIjp7mDoiMS4wIiyZOposmzqcLJ06MC45MiyeOlt7nzqALKA6IiNGMERGQzUiLKE6gCyiOjB9LHufOoIsoDoiI0JEOTI3MSIsoTqCLKI6MH0se586hSygOiIjRjlGN0VGIiyhOoUsojowfSx7nzqGLKA6IiMzMDJGMzIiLKE6hiyiOjB9LHufOocsoDoiI0M1QzNCRiIsoTqHLKI6MH0se586iCygOiIjNUE2MjZCIiyhOogsojowfV0sozp7jDqGLI06hiyOOoYsjzqGLJA6iCyROogskjqILJM6iCyUOoYslTqHfSykOlt7ImlkIjoiYmFja19vZl9oZWFkIiyyOqYspTqMLJ86iCyqOi0wLjUsqzotMC4wNSysOjAuNDUsrTowLjN9LHsiaWQiOr0ssjqmLKU6jCyfOocsqTq9LKo6MCyrOi0wLjA2LKw6MC4zLK06MC4xM30seyJpZCI6viyyOqYspTqMLJ86gCyqOjAsqzotMC4zMyysOjAuNDUsrTowLjA5fSx7ImlkIjrBLLI6piylOowsnzqCLKo6LTAuMTUzLKs6LTAuMTMsrDowLjI4MiytOjAuMDl9LHsiaWQiOsIssjqmLKU6jCyfOoIsqjowLjE1MyyrOi0wLjEzLKw6MC4yODIsrTowLjA5fSx7ImlkIjoiY2hpbl90aHJvYXRfYm9keSIssjqmLKU6jSyfOoAsqjowLKs6MC40MiysOjAuNCytOjAuMX0seyJpZCI6xiyyOqYspTqNLJ86iCypOsUsqjowLKs6MCysOjAuNCytOjAuMTd9LHsiaWQiOscssjqmLKU6jSyfOoIsqjowLKs6LTAuMjMsrDowLjQsrTowLjE0fSx7ImlkIjoiZnJvbnRfcGF3c18xIiyyOqcspTqQLJ86hSyzOrQssTowLjN9LHsiaWQiOiJmcm9udF9wYXdzXzIiLLI6pyylOpEsnzqFLLM6tCyxOjAuM31dfX1d">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Get Yarned on the App Store</title>
 <meta name="description" content="Download Yarned for iPhone.">
 <meta name="robots" content="noindex">
@@ -10,12 +20,16 @@
 <meta name="theme-color" content="#fffbf2">
 <link rel="icon" type="image/png" href="/favicon.png?v=cheer">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=20261221c">
-<script src="/assets/store-link.js?v=20261226"></script>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="6751c84b-943f-4e46-bd33-19cda2b29039" data-domains="getyarned.com"></script>
+<link rel="stylesheet" href="/assets/pet/pet.css?v=8">
+<script src="/assets/store-link.js?v=20261227"></script>
+<!-- The dog travels after the # in the address: it must stay out of the visit counts. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="6751c84b-943f-4e46-bd33-19cda2b29039" data-domains="getyarned.com" data-exclude-hash="true"></script>
 </head>
-<body class="get">
-<main class="wrap">
+<body class="pet">
+<!-- Everyone outside TikTok, for the moment before the App Store opens. -->
+<main class="wrap elsewhere">
   <section class="get-store">
     <img src="/apple-touch-icon.png" alt="" width="96" height="96">
     <h1>Opening the App Store</h1>
@@ -23,6 +37,107 @@
     <a class="appstore appstore-big" href="https://apps.apple.com/app/id6837708277" rel="noopener" data-umami-event="app-store-click" data-umami-event-where="get"><img src="/assets/img/app-store-badge.svg" alt="Download on the App Store" width="200" height="67"></a>
   </section>
 </main>
-<script src="/assets/store-link.js?v=20261226" defer></script>
+
+<main class="reveal">
+  <p class="pet-brand"><img src="/assets/img/logo-cheer-128.webp" alt="" width="64" height="64">Yarned</p>
+  <button class="pet-link pet-get" type="button" id="get-app" hidden>Get the app</button>
+
+  <section class="screen" data-for="start">
+    <div class="pet-pair">
+      <figure class="card"><picture><source srcset="/assets/img/gnudi-ears.webp" type="image/webp"><img loading="lazy" src="/assets/img/gnudi-ears.jpg" alt="Gnudi, a blue heeler" width="800" height="800"></picture></figure>
+      <img loading="lazy" class="pet-loaf" src="/assets/pet/gnudi-plush.webp" alt="Gnudi as a crochet loaf" width="512" height="535">
+    </div>
+    <h1>Let’s yarn <em>your dog.</em></h1>
+    <div class="pet-foot">
+      <button class="btn pet-btn" type="button" data-pick>Add a photo</button>
+      <button class="pet-link" type="button" data-example>No photo handy? Try Gnudi</button>
+      <p class="pet-tiny">Your photo goes to OpenAI. <button type="button" id="details">Details</button></p>
+    </div>
+  </section>
+
+  <section class="screen" data-for="making" aria-live="polite">
+    <div class="card pet-hoop"><canvas id="stitching" role="img" aria-label="Your photo, turning into crochet stitches"></canvas></div>
+    <h2 id="making-title">Yarning your dog…</h2>
+    <div id="check"></div>
+  </section>
+
+  <section class="screen" data-for="reveal">
+    <div id="stage">
+      <iframe id="loaf" title="Your dog as a crochet loaf in 3D" tabindex="-1"></iframe>
+      <canvas id="picture" role="img" aria-label="Your dog as a crochet loaf"></canvas>
+      <img loading="lazy" id="plush" src="/assets/pet/gnudi-plush.webp" alt="Gnudi as a crochet loaf" width="512" height="535">
+      <button class="card pet-before" id="compare" type="button" aria-pressed="false" aria-label="See the photo and the loaf side by side"><img id="before" alt="" width="240" height="240"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5M19 5l-6 6M10 19H5v-5M5 19l6-6"/></svg></button>
+      <span class="pet-turn" aria-hidden="true">Drag to turn</span>
+    </div>
+    <h1 id="title">Your dog, yarned.</h1>
+    <p class="pet-by">A real pattern by a crochet designer.</p>
+    <div class="pet-foot">
+      <a class="btn pet-btn" id="get" href="https://apps.apple.com/app/id6837708277" rel="noopener">Get the pattern</a>
+      <a class="pet-link" id="open" hidden>I have the app. Open my dog</a>
+      <button class="pet-link" type="button" data-pick>Yarn another photo</button>
+      <p class="pet-tiny only-iphone">Free to download on iPhone. The Loaf Pack and Yarned+ are in-app purchases.</p>
+    </div>
+  </section>
+
+  <section class="screen" data-for="sorry" role="alert">
+    <img loading="lazy" class="pet-yarny" src="/assets/img/scene/yarny-calm.webp" alt="" width="480" height="614">
+    <h2 id="problem"></h2>
+    <div class="pet-foot">
+      <button class="btn pet-btn" type="button" data-pick>Try another photo</button>
+      <button class="pet-link" type="button" id="insist" hidden>This is my dog</button>
+      <button class="pet-link" type="button" data-example>Try Gnudi</button>
+    </div>
+  </section>
+
+  <!-- While photos are switched off: Gnudi plays above, the way out stays put. -->
+  <section class="pet-out" aria-labelledby="out-title">
+    <svg class="pet-arrow" viewBox="0 0 90 110" width="58" height="70" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 102C50 94 72 62 72 12"/><path d="M52 30 72 10l14 24"/></svg>
+    <h1 id="out-title">Now yarn <em>your dog.</em></h1>
+    <p>Get the free iPhone app</p>
+    <ol>
+      <li>Tap <b class="get-dots" role="img" aria-label="the three dots">•••</b> at the top right</li>
+      <li>Tap <b>Open in browser</b></li>
+    </ol>
+    <p class="pet-tiny">Or search the App Store for <b>Yarned Crochet</b>.</p>
+  </section>
+</main>
+<div id="confetti" aria-hidden="true"></div>
+<input id="photo" type="file" accept="image/*" hidden>
+
+<div class="sheet" id="tiktok" role="dialog" aria-modal="true" aria-labelledby="tiktok-title" hidden>
+  <svg class="pet-arrow" viewBox="0 0 90 110" width="72" height="88" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 102C50 94 72 62 72 12"/><path d="M52 30 72 10l14 24"/></svg>
+  <div class="sheet-card">
+    <h2 id="tiktok-title" tabindex="-1">Two taps to your pattern</h2>
+    <ol>
+      <li>Tap <b class="get-dots" role="img" aria-label="the three dots">•••</b> at the top right</li>
+      <li>Tap <b>Open in browser</b></li>
+    </ol>
+    <p>Or search the App Store for <b>Yarned Crochet</b>.</p>
+    <button class="pet-link" type="button" data-close>Back</button>
+  </div>
+</div>
+
+<div class="sheet" id="android" role="dialog" aria-modal="true" aria-labelledby="android-title" hidden>
+  <form class="sheet-card" id="signup" novalidate>
+    <h2 id="android-title" tabindex="-1">Android is on the way</h2>
+    <label for="email">We’ll email you when your pattern is ready to open.</label>
+    <input id="email" type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required>
+    <input class="trap" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn pet-btn" type="submit">Tell me</button>
+    <p class="status" id="status" role="status"></p>
+    <p class="pet-tiny">One email, about the Android app. <a href="/privacy/">Privacy</a></p>
+    <button class="pet-link" type="button" data-close>Back to my dog</button>
+  </form>
+</div>
+
+<div class="sheet" id="notice" role="dialog" aria-modal="true" aria-labelledby="notice-title" hidden>
+  <div class="sheet-card">
+    <h2 id="notice-title" tabindex="-1">How this works</h2>
+    <p>A small copy of your photo goes through our server to OpenAI, which reads what it shows and its colors. Our server doesn’t save it, but logs a few details about it and your request. OpenAI may keep it for up to 30 days, or longer in some cases.</p>
+    <p>Under 18? Ask a parent or guardian first.</p>
+    <p><a href="/privacy/">Privacy policy</a></p>
+    <button class="pet-link" type="button" data-close>Close</button>
+  </div>
+</div>
 </body>
 </html>
