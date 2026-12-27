@@ -8,8 +8,23 @@
   var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var android = /Android/.test(ua);
   // In-app browsers leave "Safari/" out; the source tag or referrer covers TikTok builds with a new name.
-  var fromTikTok = /[?&]utm_source=tiktok\b/i.test(location.search) || /tiktok/i.test(document.referrer);
+  // /pet is the short address for the TikTok bio (the same page as /get/, see _redirects).
+  var short = /^\/pet\/?$/i.test(location.pathname) && !/Instagram|FBAN|FBAV|Barcelona|Pinterest|Snapchat|GSA\/|CriOS|FxiOS/.test(ua);
+  var tagged = /[?&]utm_source=/i.test(location.search);
+  var fromTikTok = /[?&]utm_source=tiktok\b/i.test(location.search) || /tiktok/i.test(document.referrer) || (short && !tagged);
   var inTikTok = ios && (/musical_ly|trill_|BytedanceWebview|TikTok/i.test(ua) || (fromTikTok && !/Safari\//.test(ua)));
+
+  // Visits to /pet from TikTok are counted as TikTok's, with nothing extra in the address people see.
+  window.yarnedVisit = function (type, payload) {
+    if (short && inTikTok && !tagged && payload && payload.url) {
+      try {
+        var seen = new URL(payload.url, location.origin);
+        seen.searchParams.set("utm_source", "tiktok");
+        payload.url = /^https?:/.test(payload.url) ? seen.href : seen.pathname + seen.search;
+      } catch (e) {}
+    }
+    return payload;
+  };
 
   if (document.documentElement.hasAttribute("data-get")) {
     var root = document.documentElement;
