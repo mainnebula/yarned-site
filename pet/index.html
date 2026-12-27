@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <!-- The web reveal, made for TikTok's own browser. Its scripts are built in mainnebula/plushie (tools/web-reveal).
-     Switches on the html tag, on only for the preview address (the photo service accepts no other):
-       data-preview  this is a preview: ?as=tiktok, ?as=android, ?as=store, ?no3d, ?slow and ?fast show each case. Remove to go live.
+     Switches on the html tag. With no data-service, Gnudi's reveal plays for TikTok visitors and everyone else goes to /get/:
+       data-preview  only on a preview: ?as=tiktok, ?as=android, ?as=store, ?no3d, ?slow and ?fast show each case
        data-service  where photos are read, e.g. https://rowmark-vision.robert-1c0.workers.dev/v1/web/classify
        data-check    Cloudflare Turnstile site key
        data-signup   the Loops form address for Android emails
        data-open     yarned://loaf?d=  once the app can open a dog from a link -->
-<html lang="en" data-screen="start" data-preview data-service="https://rowmark-vision.robert-1c0.workers.dev/v1/web/classify" data-check="0x4AAAAAAHCl6DnYJvi3FhJL" data-signup="" data-open=""
+<html lang="en" data-screen="start" data-service="" data-check="" data-signup="" data-open=""
   data-viewer="/pet/viewer.html?v=1" data-soft="/assets/pet/soft.js?v=1" data-example-photo="/assets/img/gnudi-ears.jpg"
   data-example-dog="1WyJsb2FmLWNvcmdpIix7ljoicGhvdG8tZXhhbXBsZS1nbnVkaSIslzoxLLU6tiy4OjIsuTp0cnVlLLs6e846gizMOoN9LCJzcGVjIjp7mDoiMS4wIiyZOposmzqcLJ06MC45MiyeOlt7nzqALKA6IiNGMERGQzUiLKE6gCyiOjB9LHufOoIsoDoiI0JEOTI3MSIsoTqCLKI6MH0se586hSygOiIjRjlGN0VGIiyhOoUsojowfSx7nzqGLKA6IiMzMDJGMzIiLKE6hiyiOjB9LHufOocsoDoiI0M1QzNCRiIsoTqHLKI6MH0se586iCygOiIjNUE2MjZCIiyhOogsojowfV0sozp7jDqGLI06hiyOOoYsjzqGLJA6iCyROogskjqILJM6iCyUOoYslTqHfSykOlt7ImlkIjoiYmFja19vZl9oZWFkIiyyOqYspTqMLJ86iCyqOi0wLjUsqzotMC4wNSysOjAuNDUsrTowLjN9LHsiaWQiOr0ssjqmLKU6jCyfOocsqTq9LKo6MCyrOi0wLjA2LKw6MC4zLK06MC4xM30seyJpZCI6viyyOqYspTqMLJ86gCyqOjAsqzotMC4zMyysOjAuNDUsrTowLjA5fSx7ImlkIjrBLLI6piylOowsnzqCLKo6LTAuMTUzLKs6LTAuMTMsrDowLjI4MiytOjAuMDl9LHsiaWQiOsIssjqmLKU6jCyfOoIsqjowLjE1MyyrOi0wLjEzLKw6MC4yODIsrTowLjA5fSx7ImlkIjoiY2hpbl90aHJvYXRfYm9keSIssjqmLKU6jSyfOoAsqjowLKs6MC40MiysOjAuNCytOjAuMX0seyJpZCI6xiyyOqYspTqNLJ86iCypOsUsqjowLKs6MCysOjAuNCytOjAuMTd9LHsiaWQiOscssjqmLKU6jSyfOoIsqjowLKs6LTAuMjMsrDowLjQsrTowLjE0fSx7ImlkIjoiZnJvbnRfcGF3c18xIiyyOqcspTqQLJ86hSyzOrQssTowLjN9LHsiaWQiOiJmcm9udF9wYXdzXzIiLLI6pyylOpEsnzqFLLM6tCyxOjAuM31dfX1d">
 <head>
