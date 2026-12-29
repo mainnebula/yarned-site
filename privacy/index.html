@@ -25,19 +25,21 @@
 <main class="wrap">
 <article class="article">
 <h1>Privacy Policy</h1>
-<p class="meta">Yarned · Effective December 27, 2026</p>
+<p class="meta">Yarned · Effective December 29, 2026</p>
 
 <p>Yarned is an iPhone app that turns a photo of your pet into a crochet color guide. It is made by Clockstoppers LLC ("we", "us"). This policy explains what the app collects, who helps us run it, and the choices you have. The short version: your projects stay on your phone, we don't keep your pet photos, we don't show ads, and we don't track you or sell or share your personal information.</p>
 
 <h2>What stays on your phone</h2>
-<p>Your projects, row counts, stash, notes, settings and any photos you add to a saved project are stored only on your device. We don't receive them. Deleting the app deletes them.</p>
+<p>Your projects, row counts, stash, notes and settings are stored on your phone, and we don't receive them. If you add a photo to a saved project, Yarned keeps its own copy of it on your phone. These, and your saved photo matches, may be included in your iCloud or computer backups. Deleting the app removes them from your phone, but not from backups you already have.</p>
 
 <h2>Pet photos you match</h2>
 <p>When you ask Yarned to match a pet photo, the app shrinks the photo and sends it over an encrypted connection to our photo service, which runs on Cloudflare. The service asks an AI vision model to describe your pet's coat colors and sends the colors back to the app.</p>
 <ul>
-  <li><strong>OpenAI</strong> reads the photo through its API, to match the coat colors and to say what kind of pet it shows. It does not write the crochet pattern. OpenAI does not use your photo or its answer to train its models. It may keep them for up to 30 days to check for abuse, or longer if the law requires it. It also scans images for child sexual abuse material, and may keep and review an image its scan flags.</li>
-  <li><strong>We don't store the photo.</strong> Our service keeps a short log entry for each match: a one-way fingerprint of the photo (it cannot be turned back into the picture), which model answered, how long it took and whether it worked. If a photo can't be matched, OpenAI is also asked what kind of thing it shows and how clear it is, and the entry keeps the answer, picked from a short fixed list (for example "cat", "toy" or "too dark"). We use this to keep the service working and to spot problems.</li>
+  <li><strong>OpenAI</strong> reads the photo through its API, to match the coat colors and to say what kind of pet it shows. It does not write the crochet pattern. Under its API policy, OpenAI doesn't use your photo or its answer to train its models by default. It may keep them for up to 30 days to check for abuse, or longer if the law requires it. It also scans images for child sexual abuse material, and may keep and review an image its scan flags.</li>
+  <li><strong>We don't store the photo.</strong> Our service keeps a short log entry for each match: a one-way fingerprint of the photo (it cannot be turned back into the picture), which model answered, the size of the request, how long it took, whether it worked, any error, why a photo was turned away, and whether you tapped "This is my dog". If a photo can't be matched, OpenAI is also asked what kind of thing it shows and how clear it is, and the entry keeps the answer, picked from a short fixed list (for example "cat", "toy" or "too dark"). We use this to keep the service working and to spot problems.</li>
   <li><strong>Daily totals.</strong> To decide which patterns to make next, we count what photos show each day, for example "12 corgis, 3 cats". In app versions that say so before you send a photo, and only while "Share anonymous usage" is on, OpenAI is also asked what kind of dog the photo shows. The totals are only numbers. They hold nothing about a photo, a phone or a person, so we keep them for as long as they are useful.</li>
+  <li><strong>Copies on your phone.</strong> To match a photo, the app makes working copies of it on your phone. From version 1.4, Yarned deletes the copies it makes of a photo from your library once they're no longer needed, or the next time you open the app. A photo you take inside the app isn't added to your photo library. Its file stays in the app's temporary storage until your phone clears it or you delete the app. Some other copies, such as ones from older versions, can stay there too.</li>
+  <li><strong>Your saved match.</strong> The app keeps what the service read, such as coat colors, markings, ear shape and the photo's fingerprint, but not the picture. It can keep this after you delete the loaf, so the same photo gets the same yarn colors again.</li>
 </ul>
 <p>Please only send photos of your pets. Don't send photos of people or anything you'd consider sensitive.</p>
 
@@ -48,11 +50,13 @@
 <p>You can also see your dog as a crochet loaf at getyarned.com, without the app. Your browser shrinks the photo, removes its location and camera details, and sends it to the same photo service. Everything above about OpenAI, the log and the daily totals applies. We don't store the photo.</p>
 <p>The website doesn't make a random ID. It counts photos by a scrambled (hashed) form of your IP address, and deletes those counts after two days. To keep out bots, <strong>Cloudflare Turnstile</strong> checks that a person sent the photo, using your IP address and technical details about your browser. <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Cloudflare's Turnstile privacy notice</a> applies there.</p>
 <h2>Purchases</h2>
-<p>Apple handles all payments; we never see your card or Apple Account details. We use <strong>RevenueCat</strong> to check which purchases are active on your phone. RevenueCat receives the App Store receipt, an anonymous app user ID it creates, and basic device details such as model, iOS version, app version and App Store country. We use this only to unlock what you bought and keep your subscription status current.</p>
+<p>Apple handles all payments; we never see your card or Apple Account details. We use <strong>RevenueCat</strong> to check which purchases are active on your phone. RevenueCat receives the App Store receipt, an anonymous app user ID it creates, and basic device details such as model, iOS version, app version and App Store country. We use this to unlock what you bought, to keep your subscription status current, to count which links and ads lead to sales, to understand who buys Yarned, and to contact you if you asked us to.</p>
+<p>From version 1.4, if "Share anonymous usage" is on, RevenueCat also keeps what brought you to Yarned, as one word such as "pets" or "learning". In the US, Apple may tell RevenueCat which of our App Store ads led to your install. This doesn't include your name or an advertising ID.</p>
+<p>After you buy, we ask what made you get Yarned and offer to email you. Both are optional. If you answer, RevenueCat keeps your answer with your purchase. If you give your email, it also keeps your email and your pet's name there. If "Share anonymous usage" is on, it also keeps who the loaf is for, your crochet level and your loaf's yarn colors.</p>
 <p>You can manage or cancel a subscription at any time in iOS Settings → your name → Subscriptions, or from Yarned's Settings → Manage subscription.</p>
 
 <h2>Anonymous usage stats</h2>
-<p>To see which screens help and where people get stuck, the app sends anonymous usage events to <strong>PostHog</strong>: which screen was opened, which button or answer from a fixed list was tapped (for example "It's a gift" or the plan picked on the offer screen), whether a photo match worked (and if not, what kind of thing the photo showed, such as "cat" or "toy", from a fixed list), and whether a purchase finished. Each event carries a random ID made only for these stats, the app version, the platform and whether the app came from the App Store or TestFlight. It never includes your photos, your pet's or your own name, anything you type, your projects, your Apple Account or your advertising ID, and it is not linked to the ID used for photo matching or purchases. We use it only to improve Yarned. You can turn it off any time in Settings, under "Share anonymous usage".</p>
+<p>To see which screens help and where people get stuck, the app sends anonymous usage events to <strong>PostHog</strong>: which screen was opened, which button or answer from a fixed list was tapped (for example "It's a gift", what brought you to Yarned, the plan picked on the offer screen or what stopped you there), whether a photo could be opened (and if not, which step failed), whether a photo match worked (and if not, what kind of thing the photo showed, such as "cat" or "toy", from a fixed list), and whether a free week or purchase started or finished. Each event carries a random ID made only for these stats, the app version, the platform and whether the app came from the App Store or TestFlight. It never includes your photos, your pet's or your own name, anything you type, your projects, your Apple Account or your advertising ID, and it is not linked to the ID used for photo matching or purchases. We use it only to improve Yarned. You can turn it off any time in Settings, under "Share anonymous usage".</p>
 
 <h2>Stitch videos</h2>
 <p>Some stitch guides include a short video from YouTube. Nothing loads from YouTube until you tap to watch. When you do, YouTube's player opens inside the app, and YouTube (Google) receives your IP address, basic device details and which video you played. <a href="https://policies.google.com/privacy">Google's privacy policy</a> applies there. We don't send YouTube your name, your photos or your projects.</p>
@@ -61,29 +65,34 @@
 <p>The yarn shopping list links to Amazon and Hobbii. As an Amazon Associate, Clockstoppers LLC earns from qualifying purchases. Tapping a link opens the store, and the store's own privacy notice applies there. We don't send either store any personal information from the app.</p>
 
 <h2>Email</h2>
-<p>If you give us your email address, for example to hear when a new pattern is ready, or by writing to us, we use it only for that purpose. Product emails are sent through <strong>Loops</strong>. Every email has an unsubscribe link.</p>
+<p>If you give us your email address, for example to hear when a new pattern is ready, or by writing to us, we use it for that purpose. Our emails are sent through <strong>Loops</strong>. Every news email has an unsubscribe link.</p>
+<p><strong>If you ask us to email your pet's yarn list.</strong> We use your email address and your pet's name to send you the list and the picture Yarned made. Loops sends the email for us and keeps a record of it. We keep the picture, without your name or address, for 30 days so the email can show it. If you asked only for the list, we don't save your address on our servers, and your phone keeps it only until the list is sent, for up to a week. To limit misuse, we count sends with shortened, scrambled copies of the email address and IP address, and delete those counts after two days.</p>
+<p><strong>If you also agree to news.</strong> In the US, asking for the list also signs you up for occasional Yarned news, as the line beside the button says. Elsewhere you choose it with a switch. You can also sign up after buying, or ask to hear when a pattern for your pet is ready. We keep your email address with your answers in the app, your pet's name, your yarn colors and anything you buy. RevenueCat stores this record, and we may copy it to Loops, which sends the emails. You can change or remove your address in Settings, under "Yarned news by email". News is for makers 18 and over.</p>
+
+<h2>Notifications</h2>
+<p>Notifications are optional, and iOS asks you first. Reminders about your free week or a loaf you've started are scheduled by your phone, not by us. If you say yes to Yarned news as a notification, RevenueCat keeps your phone's notification address, and the pet you're waiting for, so we can send it. You can turn notifications off any time in your phone's Settings.</p>
 
 <h2>This website</h2>
 <p>getyarned.com is hosted on Cloudflare Pages. Like any web host, Cloudflare processes your IP address and basic request details to deliver the pages and keep them secure. The site sets no cookies and shows no ads. We count visits with <strong>Umami</strong>, a privacy-friendly analytics service that uses no cookies, doesn't identify you, and doesn't track you across other sites. It sees which pages are viewed, the referring site, and your browser, device type and country, and we use it only to see how many people visit and what they tap, such as the App Store button. If you joined our waitlist before the app came out, your email address is with <strong>Loops</strong> and is used only for Yarned launch and product emails.</p>
 
 <h2>What we don't do</h2>
 <ul>
-  <li>No advertising, no ad networks and no advertising ID.</li>
+  <li>No ads inside Yarned, no third-party ad networks and no advertising ID.</li>
   <li>No tracking across other companies' apps or websites.</li>
   <li>No selling or sharing of personal information, as those terms are used in California law.</li>
-  <li>We don't use your photos to train AI models, and our providers don't either under the terms described above.</li>
+  <li>We don't use your photos to train AI models, and our providers don't by default under the terms described above.</li>
 </ul>
 
 <h2>Service providers</h2>
 <table>
   <tr><th>Provider</th><th>What it does</th><th>What it receives</th></tr>
-  <tr><td>Cloudflare</td><td>Hosts the photo service and this website, and checks that a person sent a website photo</td><td>Photo in transit, IP address, browser details, request logs</td></tr>
+  <tr><td>Cloudflare</td><td>Hosts the photo service, the yarn list email service and this website, and checks that a person sent a website photo</td><td>Photo in transit, IP address, browser details, request logs. For a yarn list: your email, pet's name and list in transit, and the loaf's picture for 30 days</td></tr>
   <tr><td>OpenAI (API)</td><td>Reads pet coat colors and the kind of pet</td><td>The resized photo</td></tr>
-  <tr><td>RevenueCat</td><td>Checks purchases</td><td>Receipt, anonymous user ID, device details</td></tr>
+  <tr><td>RevenueCat</td><td>Checks purchases, and keeps what you chose to tell us</td><td>Receipt, anonymous user ID, device details, what brought you to Yarned, which App Store ad led to your install, and your answers. Only if you give them: your email, pet's name and notification address</td></tr>
   <tr><td>PostHog</td><td>Anonymous usage stats</td><td>Usage events with a random ID, app version, App Store or TestFlight install, IP address in transit (set not to be stored)</td></tr>
   <tr><td>YouTube (Google)</td><td>Plays stitch videos, only when you tap one</td><td>IP address, device details, video played</td></tr>
   <tr><td>Apple</td><td>App Store and payments</td><td>Covered by Apple's privacy policy</td></tr>
-  <tr><td>Loops</td><td>Sends email</td><td>Your email address, only if you give it</td></tr>
+  <tr><td>Loops</td><td>Sends email</td><td>Only if you give your email address: the address, your pet's name, your yarn list, your answers and what you bought</td></tr>
   <tr><td>Umami</td><td>Counts website visits</td><td>Page viewed, referrer, browser, device type, country (no cookies)</td></tr>
 </table>
 <p>These providers are based in the United States and process data there.</p>
@@ -95,7 +104,9 @@
   <li>Daily limit counts: deleted after 2 days.</li>
   <li>Anonymous usage events: up to 1 year.</li>
   <li>Purchase records: as long as you have an active purchase, and as required for tax and accounting.</li>
-  <li>Emails: until you unsubscribe or ask us to delete them.</li>
+  <li>Answers you gave us: with your purchase record, until you ask us to delete them.</li>
+  <li>Emails: until you remove yours in Settings, unsubscribe or ask us to delete it.</li>
+  <li>The loaf's picture in a yarn list email: 30 days.</li>
 </ul>
 
 <h2>Your choices and rights</h2>
