@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- getyarned.com/slop: where people from the "Is it SLOP?!" videos send a pattern to be checked.
+     Switches on the html tag:
+       data-preview  only on a preview: the address may end in ?full to show the "full for today" screen
+       data-service  where patterns are sent. Empty = nothing is sent or kept, and the thank-you screen says so.
+     Don't publish with an empty data-service. -->
+<html lang="en" data-screen="form" data-preview data-service="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Is yours slop?! · Yarned</title>
+<meta name="description" content="Send us a crochet pattern and we'll email you the results.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fdd34b">
+<link rel="icon" type="image/png" href="/favicon.png?v=cheer">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=20261221c">
+<link rel="stylesheet" href="/assets/slop/slop.css?v=1">
+<script defer src="/assets/slop/slop.js?v=1"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="6751c84b-943f-4e46-bd33-19cda2b29039" data-domains="getyarned.com"></script>
+</head>
+<body class="slop">
+<main>
+  <section data-for="form">
+    <h1 class="shout">is YOURS <b>SLOP?!</b></h1>
+    <div class="pair">
+      <figure class="polaroid"><img src="/assets/slop/picture.webp" alt="A pretty AI picture of a crochet flamingo" width="516" height="588"><figcaption>the picture</figcaption></figure>
+      <figure class="polaroid"><img src="/assets/slop/got.webp" alt="What the pattern really makes: a stack of tubes with a beak" width="516" height="588"><figcaption>what we got</figcaption><span class="stamp" aria-hidden="true">SLOP</span></figure>
+    </div>
+    <form id="send" novalidate>
+      <label class="drop" id="drop">
+        <input type="file" id="files" accept="image/*,application/pdf" multiple>
+        <svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 23V5M9 12l8-8 8 8M4 22v8h26v-8"/></svg>
+        <img id="thumb" alt="" hidden>
+        <span><strong id="drop-title">Upload the pattern</strong><small id="drop-note">Photo, screenshot or PDF</small></span>
+      </label>
+      <textarea id="pasted" rows="2" aria-label="A link, or the pattern itself" placeholder="Paste a link or the pattern" hidden></textarea>
+      <button class="swap" type="button" id="swap">or paste a link</button>
+      <input id="email" type="email" autocomplete="email" inputmode="email" aria-label="Your email" placeholder="Your email">
+      <label class="tick"><input type="checkbox" id="video-ok"> I had AI make this. OK to show it in a video</label>
+      <p class="oops" id="oops" role="alert"></p>
+      <button class="go" type="submit">Check a pattern</button>
+      <p class="promise">We'll email you the results!</p>
+      <p class="small"><a href="/privacy/">Privacy</a></p>
+    </form>
+  </section>
+
+  <section data-for="sent">
+    <h2 class="shout" tabindex="-1">got it.</h2>
+    <img class="yarny" src="/assets/slop/yarny.webp" alt="" width="520" height="520">
+    <p class="tape">We'll email you the results!</p>
+    <button class="go plain" type="button" id="tell-me">Tell me if the app can check patterns one day</button>
+    <p class="small" id="not-sent" hidden>Preview: nothing was sent.</p>
+  </section>
+
+  <section data-for="full">
+    <h2 class="shout" tabindex="-1">full for today</h2>
+    <img class="yarny" src="/assets/slop/yarny.webp" alt="" width="520" height="520">
+    <p class="tape">Back tomorrow!</p>
+  </section>
+
+  <aside class="dog">
+    <h2>Want a real pattern?</h2>
+    <div>
+      <img class="snap" src="/assets/img/gnudi-ears.webp" alt="Gnudi, a blue heeler" width="800" height="800">
+      <img src="/assets/pet/gnudi-plush.webp" alt="Gnudi as a crochet loaf" width="512" height="535">
+    </div>
+    <a class="go" href="/pet" data-umami-event="slop-to-dog">See your dog in yarn</a>
+  </aside>
+</main>
+</body>
+</html>

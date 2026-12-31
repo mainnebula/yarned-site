@@ -1,0 +1,66 @@
+/* getyarned.com/slop. The look of the "Is it SLOP?!" videos: yellow, thick outlines, taped paper. */
+@font-face { font-family: "Permanent Marker"; font-display: swap; src: url(../fonts/permanent-marker-latin-400-normal.woff2) format("woff2"); }
+[hidden] { display: none !important; }
+body.slop { --sun: #fdd34b; --card: #fffdf6; --stamp: #e0244f; --marker: "Permanent Marker", cursive; background: var(--sun); min-height: 100vh; min-height: 100dvh; font-weight: 700; line-height: 1.35; }
+/* The stamp starts big: clip it, or phones zoom the whole page out to fit it. */
+.slop main { overflow: hidden; overflow: clip; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.slop section { display: none; width: 100%; max-width: 430px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom)); flex-direction: column; align-items: center; }
+[data-screen=form] [data-for=form], [data-screen=sent] [data-for=sent], [data-screen=full] [data-for=full] { display: flex; }
+[data-screen=sent] section, [data-screen=full] section { flex: 1; justify-content: center; gap: 0; }
+
+.shout { margin: 0; text-align: center; font: 800 clamp(40px, 12vw, 50px)/.92 var(--display); letter-spacing: -1px; color: #fff; -webkit-text-stroke: 11px var(--ink); paint-order: stroke fill; stroke-linejoin: round; }
+.shout b { display: block; font-size: 1.55em; font-weight: 800; }
+[data-for=sent] .shout, [data-for=full] .shout { font-size: clamp(46px, 15vw, 62px); outline: none; }
+
+.pair { display: flex; justify-content: center; gap: 10px; margin: 6px 0 20px; }
+.polaroid { position: relative; margin: 0; width: clamp(118px, 38.5vw, 156px); padding: 8px 8px 4px; background: #fff; border-radius: 7px; box-shadow: 0 10px 22px #7a4a1055; transform: rotate(-4deg); text-align: center; font: 400 clamp(13px, 4.2vw, 17px)/1.3 var(--marker); white-space: nowrap; }
+.polaroid + .polaroid { transform: translateY(8px) rotate(3.5deg); }
+.polaroid img { border-radius: 3px; margin-bottom: 4px; }
+.stamp { position: absolute; right: -4px; bottom: 34px; padding: 3px 9px 6px; background: #fffdf6e8; border: 5px solid var(--stamp); border-radius: 10px; color: var(--stamp); font: 800 32px/1 var(--display); transform: rotate(-16deg); }
+
+form, [data-for=sent] .go { width: 100%; }
+#send { display: grid; gap: 10px; }
+.drop { position: relative; display: flex; align-items: center; justify-content: center; gap: 16px; min-height: 86px; padding: 10px 14px; border: 3px dashed var(--ink); border-radius: 16px; background: var(--card); cursor: pointer; }
+.drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.drop:focus-within { outline: 3px solid var(--plum); outline-offset: 3px; }
+.drop.has { border-style: solid; }
+.drop svg, #thumb { flex: none; }
+#thumb { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; border: 2px solid var(--ink); }
+.drop span { min-width: 0; }
+.drop strong { display: block; font: 800 22px/1.15 var(--display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drop small { font-size: 15px; color: var(--muted); }
+#pasted, #email { width: 100%; border: 3px solid var(--ink); border-radius: 16px; background: var(--card); color: var(--ink); font: 700 17px/1.35 var(--body); padding: 13px 15px; -webkit-appearance: none; appearance: none; }
+#pasted { min-height: 86px; resize: none; display: block; }
+#pasted::placeholder, #email::placeholder { color: #6d6248; opacity: 1; }
+#pasted:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; }
+.swap { justify-self: center; min-height: 44px; margin: -8px 0; padding: 0 14px; border: 0; background: none; color: var(--ink); font: 700 15px var(--body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.tick { display: flex; align-items: center; gap: 9px; min-height: 34px; font-size: clamp(13px, 3.75vw, 15px); cursor: pointer; }
+.tick input { flex: none; width: 26px; height: 26px; margin: 0; border: 3px solid var(--ink); border-radius: 8px; background: var(--card); -webkit-appearance: none; appearance: none; cursor: pointer; }
+.tick input:checked { background: var(--plum) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11l4 4 8-10'/%3E%3C/svg%3E") center/18px no-repeat; }
+.oops { margin: 0; text-align: center; font-size: 16px; font-weight: 800; }
+.oops:empty { display: none; }
+.go { display: grid; place-items: center; min-height: 58px; padding: 10px 14px; border: 3px solid var(--ink); border-radius: 16px; background: var(--plum); color: #fff; box-shadow: 0 5px 0 var(--ink); font: 800 23px/1.15 var(--display); text-align: center; text-decoration: none; cursor: pointer; }
+.go:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+.go[disabled] { cursor: default; }
+.go.plain { background: var(--card); color: var(--ink); font-size: 19px; padding: 11px 40px; }
+.promise { margin: 8px 0 0; text-align: center; font-size: 17px; font-weight: 800; }
+.small { margin: 0; text-align: center; font-size: 13px; }
+.small a { color: inherit; display: inline-block; padding: 12px; margin: -10px 0; }
+
+.yarny { width: 170px; margin: 10px 0 -22px; }
+.tape { position: relative; margin: 0 0 24px; padding: 9px 26px 10px; background: #fff6dc; font: 400 19px/1.25 var(--marker); text-align: center; transform: rotate(-1.5deg); clip-path: polygon(0 4%, 2% 22%, 0 40%, 2% 60%, 0 80%, 1% 100%, 99% 97%, 100% 78%, 98% 58%, 100% 38%, 98% 18%, 100% 0); }
+[data-for=sent] .small { margin-top: 16px; }
+
+.dog { display: none; border-top: 3px solid var(--ink); background: var(--paper); padding: 16px 18px calc(18px + env(safe-area-inset-bottom)); }
+[data-screen=sent] .dog, [data-screen=full] .dog { display: block; }
+.dog > * { max-width: 394px; margin-left: auto; margin-right: auto; }
+.dog h2 { margin-top: 0; margin-bottom: 8px; text-align: center; font: 800 27px/1.15 var(--display); }
+.dog div { display: flex; align-items: center; justify-content: center; gap: 24px; }
+.dog div img { width: 146px; }
+.dog .snap { width: 122px; padding: 8px; background: #fff; border-radius: 7px; box-shadow: 0 8px 18px #7a4a1040; transform: rotate(-4deg); }
+.dog .go { font-size: 20px; min-height: 54px; margin-top: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-screen=form] .stamp { animation: slam .32s .45s cubic-bezier(.2, .9, .3, 1.1) both; }
+  @keyframes slam { from { transform: rotate(-30deg) scale(3); opacity: 0; } }
+}
