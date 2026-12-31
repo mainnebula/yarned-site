@@ -5,7 +5,7 @@
        data-service  where patterns go, e.g. https://yarned-slop.robert-1c0.workers.dev (mainnebula/plushie, apps/slop-worker).
                      Empty = nothing is sent or kept, and the thank-you screen says so. Don't publish it empty.
        data-check    Cloudflare Turnstile site key, the same one as /get/
-       data-signup   the Loops form address for "Tell me if the app can check patterns one day" -->
+       data-signup   the Loops form address for "Want this in the app one day?" -->
 <html lang="en" data-screen="form" data-preview data-service="https://yarned-slop.robert-1c0.workers.dev"
   data-check="0x4AAAAAAHLi67DOj1k9crMF" data-signup="https://app.loops.so/api/newsletter-form/cmxdt1q0200920kyfn8jl9too">
 <head>
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=20261221c">
-<link rel="stylesheet" href="/assets/slop/slop.css?v=4">
+<link rel="stylesheet" href="/assets/slop/slop.css?v=5">
 <script defer src="/assets/slop/slop.js?v=3"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="6751c84b-943f-4e46-bd33-19cda2b29039" data-domains="getyarned.com"></script>
 </head>
@@ -56,7 +56,8 @@
     <h2 class="shout" tabindex="-1">got it.</h2>
     <img class="yarny" src="/assets/slop/yarny.webp" alt="" width="520" height="520">
     <p class="tape">We'll email you the results!</p>
-    <button class="go plain" type="button" id="tell-me">Tell me if the app can check patterns one day</button>
+    <p class="want" id="want">Want this in the app one day?</p>
+    <button class="go" type="button" id="tell-me" aria-describedby="want">Yes, tell me</button>
     <p class="small" id="not-sent" hidden>Preview: nothing was sent.</p>
   </section>
 

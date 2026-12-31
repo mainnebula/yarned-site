@@ -51,7 +51,9 @@ form, [data-for=sent] .go { width: 100%; }
 .go[disabled] { cursor: default; opacity: .75; }
 /* One plum button at a time: upload first, then this one. */
 #send:not(.ready) .go { background: var(--card); color: var(--ink); }
-.go.plain { background: var(--card); color: var(--ink); font-size: 19px; padding: 11px 40px; }
+/* Tapped: no longer a button. */
+#tell-me[disabled] { background: var(--card); color: var(--ink); opacity: 1; box-shadow: none; transform: translateY(4px); }
+.want { margin: 0 0 8px; text-align: center; font: 800 19px/1.25 var(--display); }
 .promise { margin: 8px 0 0; text-align: center; font-size: 17px; font-weight: 800; }
 .small { margin: 0; text-align: center; font-size: 13px; }
 .small a { color: inherit; display: inline-block; padding: 12px; margin: -10px 0; }
