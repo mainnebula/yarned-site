@@ -19,6 +19,6 @@ App Store links point to id6837708277 (Apple ID filled Dec 20). Merge to main on
 The badge (`assets/img/app-store-badge.svg`) is Apple's official black US badge, unmodified.
 `assets/waitlist.js` stays in the repo but no page loads it any more.
 
-## Is yours slop?! (branch slop-page)
+## Stop the slop! (branch slop-page)
 `slop/` + `assets/slop/`: where viewers of the "Is it SLOP?!" videos send a pattern. Preview only: with `data-service` empty on the html tag, nothing is sent or kept.
 Before merging: a service that keeps the files, sends the email and enforces the daily limit; a privacy page paragraph; and `data-preview` removed.

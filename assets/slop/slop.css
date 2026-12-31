@@ -12,8 +12,13 @@ body.slop { --sun: #fdd34b; --card: #fffdf6; --stamp: #e0244f; --marker: "Perman
 .shout b { display: block; font-size: 1.55em; font-weight: 800; }
 [data-for=sent] .shout, [data-for=full] .shout { font-size: clamp(46px, 15vw, 62px); outline: none; }
 
+/* Drawn as SVG: outlined page text gets spikes on some letters. */
+.shout-art { margin: 0; }
+.shout-art svg { display: block; width: 240px; }
+.shout-art text { font-family: var(--display); font-weight: 800; letter-spacing: -1px; text-anchor: middle; fill: #fff; stroke: var(--ink); stroke-width: 11px; stroke-linejoin: round; paint-order: stroke fill; }
+.ask { margin: 10px 0 2px; text-align: center; font-size: clamp(13px, 4.35vw, 18px); font-weight: 800; }
 .pair { display: flex; justify-content: center; gap: 10px; margin: 6px 0 20px; }
-.polaroid { position: relative; margin: 0; width: clamp(118px, 38.5vw, 156px); padding: 8px 8px 4px; background: #fff; border-radius: 7px; box-shadow: 0 10px 22px #7a4a1055; transform: rotate(-4deg); text-align: center; font: 400 clamp(13px, 4.2vw, 17px)/1.3 var(--marker); white-space: nowrap; }
+.polaroid { position: relative; margin: 0; width: clamp(112px, 35.5vw, 146px); padding: 8px 8px 4px; background: #fff; border-radius: 7px; box-shadow: 0 10px 22px #7a4a1055; transform: rotate(-4deg); text-align: center; font: 400 clamp(13px, 4.2vw, 17px)/1.3 var(--marker); white-space: nowrap; }
 .polaroid + .polaroid { transform: translateY(8px) rotate(3.5deg); }
 .polaroid img { border-radius: 3px; margin-bottom: 4px; }
 .stamp { position: absolute; right: -4px; bottom: 34px; padding: 3px 9px 6px; background: #fffdf6e8; border: 5px solid var(--stamp); border-radius: 10px; color: var(--stamp); font: 800 32px/1 var(--display); transform: rotate(-16deg); }
