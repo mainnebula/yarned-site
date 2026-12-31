@@ -19,6 +19,5 @@ App Store links point to id6837708277 (Apple ID filled Dec 20). Merge to main on
 The badge (`assets/img/app-store-badge.svg`) is Apple's official black US badge, unmodified.
 `assets/waitlist.js` stays in the repo but no page loads it any more.
 
-## Stop the slop! (branch slop-page)
-`slop/` + `assets/slop/`: where viewers of the "Is it SLOP?!" videos send a pattern. Its service is `apps/slop-worker` in mainnebula/plushie (setup steps there). Preview only: with `data-service` empty on the html tag, nothing is sent or kept.
-To publish: service on, `data-service` set, `data-preview` removed, and the date at the top of `privacy/` updated.
+## Stop the slop!
+`slop/` + `assets/slop/`: where viewers of the "Is it SLOP?!" videos send a pattern. Its service is `apps/slop-worker` in mainnebula/plushie (setup steps there). Live since Dec 31, 2026. To pause it, set `SLOP` to `off` there: the page then says "not right now". On a preview, empty `data-service` on the html tag (nothing is sent or kept) and add `data-preview`.
