@@ -2,7 +2,7 @@
 (function () {
   var root = document.documentElement;
   var SERVICE = root.getAttribute("data-service");
-  var MAX_FILES = 5, MAX_PDF = 5e6, MAX_PICTURE = 25e6; // Pictures are shrunk before sending; PDFs can't be.
+  var MAX_FILES = 5, MAX_PDF = 5e6, MAX_PICTURE = 25e6, MAX_ALL = 15e6; // Pictures are shrunk before sending; PDFs can't be.
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   var $ = function (id) { return document.getElementById(id); };
   var form = $("send"), input = $("files"), pasted = $("pasted"), thumb = $("thumb"), icon = $("drop").querySelector("svg");
@@ -64,14 +64,116 @@
     if (!EMAIL.test(email)) { oops("Where should we send the results?"); $("email").focus(); return; }
     oops();
     if (!SERVICE) { $("not-sent").hidden = false; return show("sent"); }
-    // The sending goes here, with the service: shrink pictures, bot check, daily limit (its "full" answer = show("full")).
-    oops("We can't take patterns yet. Try again soon.");
+    send(email);
   });
 
+  // The picture without its location and camera details, small enough to send and big enough to read.
+  function shrink(file) {
+    return new Promise(function (done, fail) {
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onerror = function () { URL.revokeObjectURL(url); fail(Error("file")); };
+      img.onload = function () {
+        var w = img.naturalWidth, h = img.naturalHeight;
+        // Long screenshots keep their width; 12 million dots is the most an iPhone draws safely.
+        var by = Math.min(1, 1800 / Math.min(w, h), Math.sqrt(12e6 / (w * h)));
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(w * by));
+        canvas.height = Math.max(1, Math.round(h * by));
+        var pen = canvas.getContext("2d");
+        pen.fillStyle = "#fff";
+        pen.fillRect(0, 0, canvas.width, canvas.height);
+        pen.drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        canvas.toBlob(function (blob) { blob ? done(blob) : fail(Error("file")); }, "image/jpeg", .82);
+      };
+      img.src = url;
+    });
+  }
+
+  // Cloudflare's check that a person is sending. It shows a box only when it isn't sure.
+  function person() {
+    return new Promise(function (done, fail) {
+      function render() {
+        var id = window.turnstile.render($("check"), {
+          sitekey: root.getAttribute("data-check"),
+          appearance: "interaction-only",
+          "before-interactive-callback": function () { oops("Tick the box to carry on."); },
+          callback: function (pass) { oops(); window.turnstile.remove(id); done(pass); },
+          "error-callback": function () { window.turnstile.remove(id); fail(Error("check")); return true; }
+        });
+      }
+      if (window.turnstile) return render();
+      var script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.onload = render;
+      script.onerror = function () { script.remove(); fail(Error("check")); };
+      document.head.appendChild(script);
+    });
+  }
+
+  var SAY = {
+    email: "That email doesn't look right.",
+    file: "We couldn't open that one. Try a screenshot.",
+    size: "That's too big. Try fewer files or screenshots.",
+    yours: "That's all we can take from you today. Back tomorrow!",
+    check: "We couldn't check you're a person. Try again."
+  };
+  function closed() {
+    $("full-title").textContent = "not right now";
+    $("full-note").textContent = "We're taking a break.";
+    show("full");
+  }
+  function send(email) {
+    var go = $("go"), words = pasting ? pasted.value.trim() : "", files = pasting ? [] : picked;
+    go.disabled = true;
+    go.textContent = "Sending…";
+    // One at a time: five big photos at once can be too much for an older phone.
+    files.reduce(function (before, f) {
+      return before.then(function (ready) { return (isPdf(f) ? Promise.resolve(f) : shrink(f)).then(function (r) { return ready.concat(r); }); });
+    }, Promise.resolve([])).then(function (ready) {
+      if (ready.reduce(function (n, f) { return n + f.size; }, 0) > MAX_ALL) throw Error("size");
+      return person().then(function (pass) {
+        var body = new FormData();
+        body.append("email", email);
+        body.append("video", $("video-ok").checked ? "yes" : "no");
+        body.append("pasted", words);
+        body.append("check", pass);
+        ready.forEach(function (f, i) { body.append("files", f, "file-" + (i + 1)); });
+        return fetch(SERVICE + "/v1/send", { method: "POST", body: body });
+      });
+    }).then(function (r) {
+      if (r.ok) { track("slop-sent", { how: pasting ? "paste" : "upload" }); return show("sent"); }
+      return r.json().catch(function () { return {}; }).then(function (said) {
+        if (said.why === "full") { track("slop-full"); return show("full"); }
+        if (said.why === "closed") return closed();
+        throw Error(said.why);
+      });
+    }).catch(function (e) {
+      oops(SAY[e.message] || "That didn't send. Try again.");
+    }).then(function () {
+      go.disabled = false;
+      go.textContent = "Check a pattern";
+    });
+  }
+
+  // Say it's full before anyone fills in the form. If this fails, the form stays and sending decides.
+  if (SERVICE) fetch(SERVICE + "/v1/open").then(function (r) { return r.json(); }).then(function (said) {
+    if (said.full) { track("slop-full"); show("full"); } else if (said.open === false) closed();
+  }).catch(function () {});
+
   $("tell-me").addEventListener("click", function () {
-    this.textContent = "We'll tell you!";
-    this.disabled = true;
-    track("slop-wants-checker");
+    var button = this, words = button.textContent;
+    function told() { button.textContent = "We'll tell you!"; track("slop-wants-checker"); }
+    button.disabled = true;
+    if (!SERVICE) return told(); // Preview: nothing is sent.
+    fetch(root.getAttribute("data-signup"), { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: "email=" + encodeURIComponent($("email").value.trim()) + "&userGroup=" + encodeURIComponent("Pattern checker") + "&source=" + encodeURIComponent("getyarned.com/slop") })
+      .then(function (r) { if (!r.ok) throw Error(); told(); })
+      .catch(function () {
+        button.textContent = "Didn't work. Tap to try again";
+        button.disabled = false;
+        setTimeout(function () { if (!button.disabled) button.textContent = words; }, 3000);
+      });
   });
 
   if (root.hasAttribute("data-preview") && /[?&]full\b/.test(location.search)) show("full");

@@ -49,6 +49,12 @@
 <h2>Photos you add on this website</h2>
 <p>You can also see your dog as a crochet loaf at getyarned.com, without the app. Your browser shrinks the photo, removes its location and camera details, and sends it to the same photo service. Everything above about OpenAI, the log and the daily totals applies. We don't store the photo.</p>
 <p>The website doesn't make a random ID. It counts photos by a scrambled (hashed) form of your IP address, and deletes those counts after two days. To keep out bots, <strong>Cloudflare Turnstile</strong> checks that a person sent the photo, using your IP address and technical details about your browser. <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Cloudflare's Turnstile privacy notice</a> applies there.</p>
+<h2 id="patterns">Patterns you send us to check</h2>
+<p>At getyarned.com/slop you can send a crochet pattern and your email address, and we email you what we found. A person at Yarned looks at it, with help from Claude, an AI model made by <strong>Anthropic</strong>, which reads the pattern's written rounds. We don't give Anthropic your email address.</p>
+<p>Your browser shrinks pictures and removes their location and camera details first. A PDF is sent as it is. We keep the pattern, your email address and our answer in private storage at Cloudflare, and delete them after 30 days. We send the answer through Loops, which keeps its own record of the email. Asking for a check doesn't sign you up for news.</p>
+<p>We show a pattern in a video only if you ticked the box and AI made it, and never with your name or email address. If we use it, we keep the pattern for as long as the video is up. You can change your mind by writing to us.</p>
+<p>If you tap "Tell me if the app can check patterns one day", we keep your email address with Loops to tell you that.</p>
+<p>To keep out bots and keep our promise to answer everyone, Cloudflare Turnstile checks that a person sent the pattern, as described above, and we count patterns by scrambled (hashed) forms of your IP address and email address. Those counts are deleted after two days. Please leave out anything private, and don't send photos of people.</p>
 <h2>Purchases</h2>
 <p>Apple handles all payments; we never see your card or Apple Account details. We use <strong>RevenueCat</strong> to check which purchases are active on your phone. RevenueCat receives the App Store receipt, an anonymous app user ID it creates, and basic device details such as model, iOS version, app version and App Store country. We use this to unlock what you bought, to keep your subscription status current, to count which links and ads lead to sales, to understand who buys Yarned, and to contact you if you asked us to.</p>
 <p>From version 1.4, if "Share anonymous usage" is on, RevenueCat also keeps what brought you to Yarned, as one word such as "pets" or "learning". In the US, Apple may tell RevenueCat which of our App Store ads led to your install. This doesn't include your name or an advertising ID.</p>
@@ -86,13 +92,14 @@
 <h2>Service providers</h2>
 <table>
   <tr><th>Provider</th><th>What it does</th><th>What it receives</th></tr>
-  <tr><td>Cloudflare</td><td>Hosts the photo service, the yarn list email service and this website, and checks that a person sent a website photo</td><td>Photo in transit, IP address, browser details, request logs. For a yarn list: your email, pet's name and list in transit, and the loaf's picture for 30 days</td></tr>
+  <tr><td>Cloudflare</td><td>Hosts the photo service, the yarn list email service and this website, and checks that a person sent a website photo</td><td>Photo in transit, IP address, browser details, request logs. For a yarn list: your email, pet's name and list in transit, and the loaf's picture for 30 days. For a pattern check: the pattern, your email address and our answer, for 30 days</td></tr>
+  <tr><td>Anthropic (Claude)</td><td>Reads the written rounds of patterns sent to be checked</td><td>The pattern, without your email address</td></tr>
   <tr><td>OpenAI (API)</td><td>Reads pet coat colors and the kind of pet</td><td>The resized photo</td></tr>
   <tr><td>RevenueCat</td><td>Checks purchases, and keeps what you chose to tell us</td><td>Receipt, anonymous user ID, device details, what brought you to Yarned, which App Store ad led to your install, and your answers. Only if you give them: your email, pet's name and notification address</td></tr>
   <tr><td>PostHog</td><td>Anonymous usage stats</td><td>Usage events with a random ID, app version, App Store or TestFlight install, IP address in transit (set not to be stored)</td></tr>
   <tr><td>YouTube (Google)</td><td>Plays stitch videos, only when you tap one</td><td>IP address, device details, video played</td></tr>
   <tr><td>Apple</td><td>App Store and payments</td><td>Covered by Apple's privacy policy</td></tr>
-  <tr><td>Loops</td><td>Sends email</td><td>Only if you give your email address: the address, your pet's name, your yarn list, your answers and what you bought</td></tr>
+  <tr><td>Loops</td><td>Sends email</td><td>Only if you give your email address: the address, your pet's name, your yarn list, your answers, what you bought and our answer about a pattern</td></tr>
   <tr><td>Umami</td><td>Counts website visits</td><td>Page viewed, referrer, browser, device type, country (no cookies)</td></tr>
 </table>
 <p>These providers are based in the United States and process data there.</p>
@@ -107,6 +114,7 @@
   <li>Answers you gave us: with your purchase record, until you ask us to delete them.</li>
   <li>Emails: until you remove yours in Settings, unsubscribe or ask us to delete it.</li>
   <li>The loaf's picture in a yarn list email: 30 days.</li>
+  <li>Patterns sent to be checked, with the email address and our answer: 30 days, or as long as the video is up if you agreed to one.</li>
 </ul>
 
 <h2>Your choices and rights</h2>

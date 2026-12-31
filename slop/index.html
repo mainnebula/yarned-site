@@ -2,9 +2,12 @@
 <!-- getyarned.com/slop: where people from the "Is it SLOP?!" videos send a pattern to be checked.
      Switches on the html tag:
        data-preview  only on a preview: the address may end in ?full to show the "full for today" screen
-       data-service  where patterns are sent. Empty = nothing is sent or kept, and the thank-you screen says so.
-     Don't publish with an empty data-service. -->
-<html lang="en" data-screen="form" data-preview data-service="">
+       data-service  where patterns go, e.g. https://yarned-slop.robert-1c0.workers.dev (mainnebula/plushie, apps/slop-worker).
+                     Empty = nothing is sent or kept, and the thank-you screen says so. Don't publish it empty.
+       data-check    Cloudflare Turnstile site key, the same one as /get/
+       data-signup   the Loops form address for "Tell me if the app can check patterns one day" -->
+<html lang="en" data-screen="form" data-preview data-service=""
+  data-check="0x4AAAAAAHCl6DnYJvi3FhJL" data-signup="https://app.loops.so/api/newsletter-form/cmxdt1q0200920kyfn8jl9too">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -16,8 +19,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=20261221c">
-<link rel="stylesheet" href="/assets/slop/slop.css?v=2">
-<script defer src="/assets/slop/slop.js?v=1"></script>
+<link rel="stylesheet" href="/assets/slop/slop.css?v=3">
+<script defer src="/assets/slop/slop.js?v=2"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="6751c84b-943f-4e46-bd33-19cda2b29039" data-domains="getyarned.com"></script>
 </head>
 <body class="slop">
@@ -41,10 +44,12 @@
       <input id="email" type="email" autocomplete="email" inputmode="email" aria-label="Your email" placeholder="Your email">
       <label class="tick"><input type="checkbox" id="video-ok"> OK to show it in a video if AI made it</label>
       <p class="oops" id="oops" role="alert"></p>
-      <button class="go" type="submit">Check a pattern</button>
+      <div id="check"></div>
+      <button class="go" type="submit" id="go">Check a pattern</button>
       <p class="promise">We'll email you the results!</p>
-      <p class="small"><a href="/privacy/">Privacy</a></p>
     </form>
+    <p class="by"><a href="/pet" data-umami-event="slop-to-dog"><img src="/assets/img/logo-cheer-128.webp" alt="" width="64" height="64">From Yarned, the app for crocheting your dog</a></p>
+    <p class="small"><a href="/privacy/#patterns">Privacy</a></p>
   </section>
 
   <section data-for="sent">
@@ -56,9 +61,9 @@
   </section>
 
   <section data-for="full">
-    <h2 class="shout" tabindex="-1">full for today</h2>
+    <h2 class="shout" tabindex="-1" id="full-title">full for today</h2>
     <img class="yarny" src="/assets/slop/yarny.webp" alt="" width="520" height="520">
-    <p class="tape">Back tomorrow!</p>
+    <p class="tape" id="full-note">Back tomorrow!</p>
   </section>
 
   <aside class="dog">
