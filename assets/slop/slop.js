@@ -18,7 +18,10 @@
   }
   function isPdf(f) { return f.type === "application/pdf" || /\.pdf$/i.test(f.name); }
 
+  function ready() { form.classList.toggle("ready", pasting || picked.length > 0); }
+
   function draw() {
+    ready();
     var first = picked[0];
     if (thumb.src) URL.revokeObjectURL(thumb.src);
     thumb.hidden = true;
@@ -50,6 +53,7 @@
 
   $("swap").addEventListener("click", function () {
     pasting = !pasting;
+    ready();
     oops();
     $("drop").hidden = pasting;
     pasted.hidden = !pasting;
